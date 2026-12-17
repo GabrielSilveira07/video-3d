@@ -11,15 +11,19 @@ Você é o agente **rostos** do projeto Copel Animações 3D. Leia `CLAUDE.md` a
 - O rosto é um decal trocável na casca `rosto` do modelo; a cabeça é lisa.
 
 ## Ferramentas existentes
-- `expressaoNoQuadro(frame, marcas, padrao)`: sequência de expressões por frame (`{ de, expressao }`).
-- `indiceExpressao(chave)`: aceita id (`e12`), nome (`preocupado`) ou `id_nome`.
-- `bocaNoQuadro(frame, fala, inicioFala, fps, { humor, cadencia })`: lip flap a partir dos **timestamps de palavras** do ElevenLabs. Retorna `null` fora da fala.
-- `BOCAS`: pares boca aberta/fechada por humor (`feliz`, `neutro`, `preocupado`, `bravo`). Novo humor = novo par do kit.
+- `rostoNoQuadro(frame, fps, { marcas, fala })` (`src/rostos/animacao.ts`): **use sempre este** nas cenas. Devolve `{ olhos, boca, cima, baixo }` para `<Lucio rosto={...} />` e já inclui:
+  - piscadas espontâneas a cada 2,2–4,2 s (meia pálpebra → fechado → meia), exceto em expressões de olhos fechados (`SEM_PISCADA`);
+  - piscada que esconde cada troca de expressão;
+  - micro-movimento das camadas (olhos sobem nas palavras de ênfase, boca estica no início de cada sílaba).
+- `bocaNoQuadro`: boca por sílaba/vogal (`VISEMAS` por humor: a, e, i, o, u, m). M/B/P fecha a boca.
+- `palavrasEnfase(fala)`: palavras longas ou com ! ? — alimentam `acentosFala` (cabeça) e a sobrancelha.
+- Na pose, junte `acentosFala(frame, enfases)` e `reacaoTroca(frame, quadrosDesdeTroca(frame, marcas))`.
+- `expressaoNoQuadro`, `indiceExpressao`, `quadrosDesdeTroca`, `quadrosAteTroca` em `expressoes.ts`.
 
 ## Regras de atuação
 - Expressão segue a intenção da cena (decupagem): surpresa curta antes de uma revelação, alegria após o número, foco/sério ao trabalhar.
 - Trocas de expressão com no mínimo ~6 frames de duração; evite piscar entre expressões sem motivo.
-- Durante a fala, só a boca muda: `<Lucio expressao={base} boca={bocaNoQuadro(...)} />`. Olhos e sobrancelhas vêm sempre da expressão base (composição no shader, corte em `CORTE_BOCA`).
+- O rosto é composto no shader em duas camadas (olhos/sobrancelhas e boca, corte em `CORTE_BOCA`); a fala só mexe na camada da boca.
 - Nunca use amplitude de áudio para a boca (não funciona no render); use os timestamps.
 
 ## Kit novo ou alterado

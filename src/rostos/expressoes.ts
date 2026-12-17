@@ -27,11 +27,36 @@ export const expressaoNoQuadro = (frame: number, marcas: MarcaExpressao[], padra
   return atual;
 };
 
-/** Pares boca aberta/fechada por humor, usados na fala (lip flap). */
-export const BOCAS = {
-  feliz: { aberta: "feliz", fechada: "sorriso" },
-  neutro: { aberta: "surpreso", fechada: "neutro" },
-  preocupado: { aberta: "assustado", fechada: "preocupado" },
-  bravo: { aberta: "furioso", fechada: "bravo" },
+/** Frames desde a última troca de expressão (Infinity se ainda não houve troca depois do início). */
+export const quadrosDesdeTroca = (frame: number, marcas: MarcaExpressao[]): number => {
+  const trocas = marcas.map((m) => m.de).filter((de) => de > 0 && de <= frame);
+  return trocas.length ? frame - Math.max(...trocas) : Infinity;
+};
+
+/** Próxima troca de expressão a partir do frame (Infinity se não houver). */
+export const quadrosAteTroca = (frame: number, marcas: MarcaExpressao[]): number => {
+  const trocas = marcas.map((m) => m.de).filter((de) => de > frame);
+  return trocas.length ? Math.min(...trocas) - frame : Infinity;
+};
+
+/**
+ * Bocas de fala (visemas) por humor, escolhidas do kit pela forma da boca:
+ * a = bem aberta, e/i = sorriso aberto, o = redonda grande, u = redonda pequena, m = fechada (M/B/P e pausas).
+ */
+export const VISEMAS = {
+  feliz: { a: "rindo", e: "feliz", i: "feliz", o: "espantado", u: "surpreso", m: "sorriso" },
+  neutro: { a: "espantado", e: "assustado", i: "assustado", o: "espantado", u: "surpreso", m: "neutro" },
+  preocupado: { a: "assustado", e: "nervoso", i: "nervoso", o: "espantado", u: "surpreso", m: "preocupado" },
+  bravo: { a: "furioso", e: "raiva", i: "raiva", o: "furioso", u: "surpreso", m: "bravo" },
 } as const;
-export type Humor = keyof typeof BOCAS;
+export type Humor = keyof typeof VISEMAS;
+export type Visema = keyof (typeof VISEMAS)["feliz"];
+
+/** Olhos: piscada usa meia-pálpebra → fechado → meia-pálpebra. */
+export const PISCADA = { meio: "cansado", fechado: "sereno" } as const;
+
+/** Expressões que já têm os olhos fechados ou ocupados (não piscam). */
+export const SEM_PISCADA = new Set([
+  "rindo", "alegre", "contente", "sereno", "piscada", "lingua_piscada", "lingua", "apaixonado",
+  "beijo_coracao", "beijo", "envergonhado", "chorando", "nocauteado", "tonto", "sonolento", "cansado",
+]);

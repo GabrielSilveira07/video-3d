@@ -11,6 +11,7 @@ import { useLayoutEffect, useMemo } from "react";
 import { staticFile } from "remotion";
 import * as THREE from "three";
 import { PARTES, type Parte, type Pose } from "../movimentos/poses";
+import { CAMADA_NEUTRA, type EstadoRosto } from "../rostos/animacao";
 import { EXPRESSOES, indiceExpressao } from "../rostos/expressoes";
 import { useModelo, type Vec3 } from "./Modelo";
 
@@ -33,14 +34,15 @@ export const Lucio: React.FC<{
   pose?: Pose;
   expressao?: string;
   boca?: string | null;
+  rosto?: EstadoRosto; // estado completo (rostoNoQuadro): substitui expressao/boca
   posicao?: Vec3;
   rotacaoY?: number;
   escala?: number;
-}> = ({ pose = {}, expressao = "neutro", boca = null, posicao = [0, 0, 0], rotacaoY = 0, escala = 1 }) => {
+}> = ({ pose = {}, expressao = "neutro", boca = null, rosto: estado, posicao = [0, 0, 0], rotacaoY = 0, escala = 1 }) => {
   const objeto = useModelo("lucio");
   const texturas = useTexture(EXPRESSOES.map((e) => staticFile(e.arquivo)));
 
-  const { nos, repouso, rosto, mapBoca } = useMemo(() => {
+  const { nos, repouso, rosto, mapBoca, tCima, tBaixo } = useMemo(() => {
     const nos = {} as Record<Parte, THREE.Object3D>;
     const repouso = {} as Record<Parte, Repouso>;
     for (const p of PARTES) {
@@ -52,6 +54,8 @@ export const Lucio: React.FC<{
     // Material do rosto clonado por instância: cada Lúcio pode ter sua expressão
     let rosto: THREE.MeshStandardMaterial | null = null;
     const mapBoca = { value: null as THREE.Texture | null };
+    const tCima = { value: new THREE.Vector4(0, 0, 1, 1) };
+    const tBaixo = { value: new THREE.Vector4(0, 0, 1, 1) };
     objeto.traverse((o) => {
       const m = o as THREE.Mesh;
       // Lente dos óculos desenha depois do rosto (ambos transparentes)
@@ -64,13 +68,17 @@ export const Lucio: React.FC<{
         rosto.polygonOffsetFactor = -2;
         rosto.onBeforeCompile = (shader) => {
           shader.uniforms.mapBoca = mapBoca;
+          shader.uniforms.tCima = tCima;
+          shader.uniforms.tBaixo = tBaixo;
           shader.fragmentShader = shader.fragmentShader
-            .replace("void main() {", "uniform sampler2D mapBoca;\nvoid main() {")
+            .replace("void main() {", "uniform sampler2D mapBoca;\nuniform vec4 tCima;\nuniform vec4 tBaixo;\nvoid main() {")
             .replace(
               "#include <map_fragment>",
               `#ifdef USE_MAP
-                vec4 corCima = texture2D(map, vMapUv);
-                vec4 corBaixo = texture2D(mapBoca, vMapUv);
+                // micro-movimento: cada camada desloca/escala em torno do seu centro (olhos / boca)
+                vec2 cC = vec2(0.5, 0.45), cB = vec2(0.5, 0.80);
+                vec4 corCima = texture2D(map, (vMapUv - cC - tCima.xy) / tCima.zw + cC);
+                vec4 corBaixo = texture2D(mapBoca, (vMapUv - cB - tBaixo.xy) / tBaixo.zw + cB);
                 float k = smoothstep(${(CORTE_BOCA - 0.02).toFixed(3)}, ${(CORTE_BOCA + 0.02).toFixed(3)}, vMapUv.y);
                 diffuseColor *= mix(corCima, corBaixo, k);
               #endif`,
@@ -81,7 +89,7 @@ export const Lucio: React.FC<{
       }
     });
     if (!rosto) throw new Error('lucio.glb sem material "rosto"');
-    return { nos, repouso, rosto: rosto as THREE.MeshStandardMaterial, mapBoca };
+    return { nos, repouso, rosto: rosto as THREE.MeshStandardMaterial, mapBoca, tCima, tBaixo };
   }, [objeto]);
 
   useMemo(() => {
@@ -93,8 +101,10 @@ export const Lucio: React.FC<{
     }
   }, [texturas]);
 
-  const indice = indiceExpressao(expressao);
-  const indiceBoca = boca ? indiceExpressao(boca) : indice;
+  const indice = indiceExpressao(estado?.olhos ?? expressao);
+  const indiceBoca = estado ? indiceExpressao(estado.boca) : boca ? indiceExpressao(boca) : indice;
+  const cima = estado?.cima ?? CAMADA_NEUTRA;
+  const baixo = estado?.baixo ?? CAMADA_NEUTRA;
 
   useLayoutEffect(() => {
     if (rosto.map !== texturas[indice]) {
@@ -103,6 +113,8 @@ export const Lucio: React.FC<{
       if (primeira) rosto.needsUpdate = true;
     }
     mapBoca.value = texturas[indiceBoca];
+    tCima.value.set(cima.x, cima.y, cima.sx, cima.sy);
+    tBaixo.value.set(baixo.x, baixo.y, baixo.sx, baixo.sy);
     for (const p of PARTES) {
       const no = nos[p];
       const r = repouso[p];

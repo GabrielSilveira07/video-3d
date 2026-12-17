@@ -6,12 +6,13 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoCon
 import { usePlanos } from "../camera/camera";
 import { Bairro } from "../cenario/Bairro";
 import { FALAS, quadroDaPalavra } from "../audio/trilhas";
-import { aceno, combinar, concorda, parado, pulo } from "../movimentos/poses";
+import { acentosFala, aceno, combinar, concorda, parado, pulo, reacaoTroca } from "../movimentos/poses";
 import { Contador } from "../numeros/Contador";
 import { PALETA } from "../estilo/tema";
 import { Lucio } from "../personagens/Lucio";
-import { expressaoNoQuadro } from "../rostos/expressoes";
-import { bocaNoQuadro } from "../rostos/fala";
+import { rostoNoQuadro } from "../rostos/animacao";
+import { quadrosDesdeTroca } from "../rostos/expressoes";
+import { palavrasEnfase } from "../rostos/fala";
 import { Cena3D } from "./Cena3D";
 
 export const DEMO_DURACAO = 210;
@@ -26,20 +27,22 @@ export const DemoLucio: React.FC = () => {
   const { fps, width, height } = useVideoConfig();
   const retrato = height > width;
   const PLANOS = usePlanos();
-  const boca = bocaNoQuadro(frame, FALAS.lucioOla, INICIO_FALA, fps, { humor: "feliz" });
-
-  const expressao = expressaoNoQuadro(frame, [
-      { de: 0, expressao: "neutro" },
-      { de: 8, expressao: "sorriso" },
-      { de: NUMERO + 2, expressao: "rindo" },
-      { de: NUMERO + 40, expressao: "alegre" },
-    ]);
+  const marcas = [
+    { de: 0, expressao: "neutro" },
+    { de: 8, expressao: "sorriso" },
+    { de: NUMERO + 2, expressao: "rindo" },
+    { de: NUMERO + 40, expressao: "alegre" },
+  ];
+  const rosto = rostoNoQuadro(frame, fps, { marcas, fala: { fala: FALAS.lucioOla, inicio: INICIO_FALA, humor: "feliz" } });
+  const enfases = palavrasEnfase(FALAS.lucioOla).map((p) => INICIO_FALA + Math.round(p.inicio * fps));
 
   const pose = combinar(
     parado(frame, fps),
     aceno(frame, { inicio: 18, duracao: 50, lado: "dir", fps }),
     concorda(frame, { inicio: 92, vezes: 2 }),
     pulo(frame, { inicio: NUMERO, altura: 0.32 }),
+    acentosFala(frame, enfases),
+    reacaoTroca(frame, quadrosDesdeTroca(frame, marcas)),
   );
 
   const camera = [
@@ -54,7 +57,7 @@ export const DemoLucio: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: PALETA.ceuHorizonte }}>
       <Cena3D camera={camera} foco={[0, 1.25, 0]}>
         <Bairro />
-        <Lucio pose={pose} expressao={expressao} boca={boca} posicao={LUCIO} />
+        <Lucio pose={pose} rosto={rosto} posicao={LUCIO} />
       </Cena3D>
       {/* Reels: números no terço superior livre; horizontal: sobre o céu */}
       <Contador valor={1_200_000} moeda inicio={NUMERO} x={50} y={retrato ? 10 : 16} tamanho={72} cor={PALETA.verde} corTexto={PALETA.branco} />

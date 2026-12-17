@@ -126,3 +126,22 @@ export const andar = (frame: number, o: { inicio: number; duracao: number; passo
 export const virar = (frame: number, o: { inicio: number; duracao: number; de: number; para: number }): Pose => ({
   raiz: { rot: [0, interpolate(progresso(frame, o.inicio, o.duracao), [0, 1], [o.de, o.para]), 0] },
 });
+
+/** Reação de cabeça na troca de expressão: squash & stretch curto e amortecido (~10 frames). */
+export const reacaoTroca = (frame: number, desdeTroca: number): Pose => {
+  if (!(desdeTroca >= 0 && desdeTroca < 12)) return {};
+  const s = 0.07 * Math.sin((desdeTroca / 12) * Math.PI * 2) * Math.exp(-desdeTroca / 5);
+  return { cabeca: { escala: [1 + s, 1 - s, 1 + s] } };
+};
+
+/** Acentos de cabeça na fala: aceno curto + inclinação alternada no início de cada palavra enfática. */
+export const acentosFala = (frame: number, inicios: number[]): Pose => {
+  let x = 0;
+  let z = 0;
+  inicios.forEach((q, i) => {
+    const e = envelope(frame, q - 2, 14, 4, 9);
+    x += 0.07 * e;
+    z += (i % 2 === 0 ? 1 : -1) * 0.05 * e;
+  });
+  return { cabeca: { rot: [x, 0, z] } };
+};
