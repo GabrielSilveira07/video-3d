@@ -20,12 +20,47 @@ export const PALETA = {
   gramado: "#8cc36f",
   gramadoEscuro: "#5f9a4a",
   caminho: "#e6cfa6",
-  caminhoJunta: "#cdb48a",
+  caminhoJunta: "#d6bf96",
   palco: "#f1e4cf",
   folha: "#5f9e4f",
   folhaClara: "#7dbb5e",
   tronco: "#8a5a3c",
   fio: "#3a3f47",
+  // Cenário urbano
+  asfalto: "#62666d",
+  asfaltoEscuro: "#53575e",
+  faixa: "#f2d16b",
+  meioFio: "#ddd8cf",
+  muro: "#ece3d3",
+  porta: "#7a5236",
+  vidro: "#a9cbe3",
+  moldura: "#fbf8f2",
+  predio: "#cdd3d9",
+  morro: "#a3c48f",
+  nuvem: "#ffffff",
+  concreto: "#c9c6bf",
+  isolador: "#e9eef2",
+  lixeira: "#2f7d4f",
+  hidrante: "#d4503f",
+  placaRua: "#2c6e49",
+  // Cenário rural
+  terra: "#a85a42", // terra roxa do Paraná
+  terraEscura: "#8a4733",
+  pasto: "#9bc46e",
+  madeira: "#9a6b45",
+  madeiraClara: "#b98b5e",
+  galpao: "#b5523e",
+  // Escritório
+  piso: "#c89d6f",
+  pisoEscuro: "#b88c60",
+  paredeInterna: "#f3ede3",
+  paredeDestaque: "#d9e4ea",
+  tampoMesa: "#f7f3ec",
+  pernaMesa: "#5b6470",
+  cadeira: "#2f4a6b",
+  telaMonitor: "#1e2a38",
+  telaAcesa: "#e8f1fb",
+  vaso: "#e8dccb",
   // Marca (validar com o manual da Copel)
   copelLaranja: "#f26f21",
   copelAzul: "#1b4f9c",
@@ -36,6 +71,24 @@ export const PALETA = {
   texto: "#14141a",
 } as const;
 
+/** Variações de casas (parede, telhado): sorteadas por semente nos presets. */
+export const CASAS_CORES = {
+  paredes: ["#f4e8d4", "#dde9ee", "#f1d9c9", "#e9e3c6", "#e2ecdc"],
+  telhados: ["#c4653f", "#9b5a43", "#5f6d7c", "#b5503b"],
+} as const;
+
+/**
+ * Clima interno (escritório): janela lateral como luz principal, luz ambiente quente e névoa curta
+ * (a vista da janela fica clara e desfocada). Mesmas regras: luz suave, sombra macia.
+ */
+export const LUZ_INTERNA = {
+  hemisferio: { ceu: "#fff6ea", chao: "#d9c4a8", intensidade: 1.25 },
+  janela: { cor: "#fff3e0", intensidade: 2.4, posicao: [-9, 6, 3] as [number, number, number] },
+  preenchimento: { cor: "#e6eeff", intensidade: 0.6, posicao: [6, 4, 6] as [number, number, number] },
+  luminaria: { cor: "#ffe3bf", intensidade: 6, distancia: 7 },
+  nevoa: { perto: 9, longe: 45 },
+} as const;
+
 /** Luz suave: céu/chão (hemisfério) + chave quente difusa + preenchimento frio + contorno. */
 export const LUZ = {
   hemisferio: { ceu: "#fff4e6", chao: "#c9d9b8", intensidade: 1.0 },
@@ -44,7 +97,7 @@ export const LUZ = {
   chave: { cor: "#fff0da", intensidade: 2.1, posicao: [5, 8, 6] as [number, number, number] },
   preenchimento: { cor: "#d8e6ff", intensidade: 0.85, posicao: [-6, 3, 3] as [number, number, number] },
   contorno: { cor: "#ffe0c2", intensidade: 1.7, posicao: [-3, 5, -7] as [number, number, number] },
-  sombra: { mapa: 2048, area: 12, raio: 6, intensidade: 0.7, bias: -0.0004, normalBias: 0.02 },
+  sombra: { mapa: 2048, area: 16, raio: 6, intensidade: 0.7, bias: -0.0004, normalBias: 0.02 },
 } as const;
 
 /**

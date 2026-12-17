@@ -68,3 +68,38 @@ export const texturaCalcada = (cor: string, junta: string) => {
     return base.clone().offsetHSL(0, 0, tom);
   }, [80 / 3.2, 1]);
 };
+
+/** Asfalto: tom base com manchas largas e grão (desgaste). */
+export const texturaAsfalto = (claro: string, escuro: string) => {
+  const a = hex(claro);
+  const b = hex(escuro);
+  return criar(256, (x, y) => {
+    const m = 0.6 * ruido(x, y, 5, 256, 21) + 0.4 * ruido(x, y, 24, 256, 22);
+    const grao = (aleatorio(x * 7.3 + y * 131.1) - 0.5) * 0.12;
+    return a.clone().lerp(b, Math.min(1, Math.max(0, m + grao)));
+  }, [10, 1]);
+};
+
+/** Terra batida: manchas e grão, para estrada rural. */
+export const texturaTerra = (claro: string, escuro: string) => {
+  const a = hex(claro);
+  const b = hex(escuro);
+  return criar(256, (x, y) => {
+    const m = 0.6 * ruido(x, y, 6, 256, 31) + 0.4 * ruido(x, y, 20, 256, 32);
+    const grao = (aleatorio(x * 3.7 + y * 91.3) - 0.5) * 0.15;
+    return a.clone().lerp(b, Math.min(1, Math.max(0, m * 1.3 - 0.2 + grao)));
+  }, [10, 1]);
+};
+
+/** Piso de madeira: tábuas com tom variado e junta fina. */
+export const texturaPiso = (cor: string, escura: string) => {
+  const a = hex(cor);
+  const b = hex(escura);
+  return criar(256, (x, y) => {
+    const tabua = Math.floor(y / 32);
+    const desloc = (tabua % 2) * 96;
+    if (y % 32 < 1 || (x + desloc) % 192 < 1) return b.clone().multiplyScalar(0.85);
+    const veio = (ruido(x, y * 6, 4, 256, 40 + tabua) - 0.5) * 0.5;
+    return a.clone().lerp(b, Math.min(1, Math.max(0, aleatorio(tabua * 3.1 + Math.floor((x + desloc) / 192)) * 0.6 + veio)));
+  }, [3, 3]);
+};

@@ -6,14 +6,15 @@
 import { ThreeCanvas } from "@remotion/three";
 import { useVideoConfig } from "remotion";
 import { CameraRig, Lente, type QuadroCamera, type Vec3 } from "../camera/camera";
-import { Ambiente } from "../cenario/Ambiente";
+import { Ambiente, type Clima } from "../cenario/Ambiente";
 import { LENTE, RENDERER, fovDoFormato } from "../estilo/tema";
 
 export const Cena3D: React.FC<{
   camera: QuadroCamera[];
   foco: Vec3; // ponto em foco (normalmente a cabeça do personagem)
+  clima?: Clima; // "externo" (urbano/rural) ou "interno" (escritório)
   children: React.ReactNode;
-}> = ({ camera, foco, children }) => {
+}> = ({ camera, foco, clima = "externo", children }) => {
   const { width, height } = useVideoConfig();
   return (
     <ThreeCanvas
@@ -24,7 +25,7 @@ export const Cena3D: React.FC<{
       gl={{ toneMapping: RENDERER.toneMapping, antialias: false, preserveDrawingBuffer: true }}
       camera={{ fov: fovDoFormato(width, height), near: LENTE.perto, far: LENTE.longe, position: camera[0].posicao }}
     >
-      <Ambiente />
+      <Ambiente clima={clima} />
       <CameraRig quadros={camera} />
       {children}
       <Lente foco={foco} />

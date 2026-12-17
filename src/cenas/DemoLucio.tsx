@@ -4,7 +4,7 @@
  */
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { usePlanos } from "../camera/camera";
-import { Bairro } from "../cenario/Bairro";
+import { Urbano } from "../cenario/presets/Urbano";
 import { FALAS, quadroDaPalavra } from "../audio/trilhas";
 import { acentosFala, aceno, combinar, concorda, parado, pulo, reacaoTroca } from "../movimentos/poses";
 import { Contador } from "../numeros/Contador";
@@ -56,7 +56,7 @@ export const DemoLucio: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: PALETA.ceuHorizonte }}>
       <Cena3D camera={camera} foco={[0, 1.25, 0]}>
-        <Bairro />
+        <Urbano />
         <Lucio pose={pose} rosto={rosto} posicao={LUCIO} />
       </Cena3D>
       {/* Reels: números no terço superior livre; horizontal: sobre o céu */}

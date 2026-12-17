@@ -38,3 +38,20 @@ Constantes no código: `VOZ_LUCIO`, `MODELO_VOZ` e `TOM_LUCIO` em `src/audio/tri
 - **Tipografia:** Nunito 900 (local) e números em pt-BR.
 
 Os tokens ficam em `src/estilo/tema.ts` e `src/estilo/materiais.ts`.
+
+## Cenários base (presets), em validação
+Os cenários são montados a partir de peças reutilizáveis (`src/cenario/pecas/`). Cada preset fica em `src/cenario/presets/` e expõe pontos de cena nomeados, para posicionar personagens e câmera sem coordenadas soltas.
+
+| Preset | Componente | Clima | Pontos de cena |
+|---|---|---|---|
+| Urbano | `<Urbano semente />` | externo | `PONTOS_URBANO`: calcada, pe_do_poste, transformador, portao, frente_casa, rua, outro_lado |
+| Rural | `<Rural semente />` | externo | `PONTOS_RURAL`: acostamento, estrada, cerca, casa, galpao |
+| Escritório | `<Escritorio />` | interno | `PONTOS_ESCRITORIO`: centro, mesa, monitor, atras_mesa, janela |
+
+- **Urbano:** rua com asfalto, meio-fio e faixa; calçada; casas variadas (cores sorteadas pela semente) com muro, porta, janelas e padrão de entrada com medidor; rede com isoladores, transformador e ramais até as casas; árvores, mobiliário urbano, prédios na névoa e nuvens.
+- **Rural:** estradinha de chão batido em terra vermelha do Paraná, com faixa de grama no meio; pasto com cerca; casa de sítio; galpão; rede rural em poste de madeira; araucárias; morros em camadas.
+- **Escritório:** a janela lateral é a luz principal e projeta mancha de sol no piso. Tem mesas com monitor, cadeiras, plantas, estante, quadro, luminárias pendentes e piso de madeira.
+
+Para usar um preset: `<Cena3D clima="externo|interno"><Urbano /> ... </Cena3D>`.
+
+Composições de preview para validar cada preset: `Preset-urbano`, `Preset-rural` e `Preset-escritorio`.

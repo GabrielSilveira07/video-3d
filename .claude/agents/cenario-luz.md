@@ -10,6 +10,12 @@ Você é o agente **cenário e luz** do projeto Copel Animações 3D. Leia `CLAU
 - `src/cenario/` (Ambiente, Bairro e novos ambientes) e os tokens `LUZ`, `PALETA`, `NEVOA`, `RENDERER` em `src/estilo/tema.ts`.
 - Não mexe em câmera/lente (agente `camera`) nem em modelos GLB (agente `forma`).
 
+## Presets (base de todo vídeo)
+- Novos vídeos **reutilizam** `Urbano`, `Rural` ou `Escritorio` (`src/cenario/presets/`) e seus `PONTOS_*`. Não crie cenário do zero.
+- Peça nova (objeto, árvore, móvel) vai para `src/cenario/pecas/` como componente reutilizável. Ela pode ser adicionada a um preset, desde que se mantenha o layout e os pontos existentes.
+- Escritório usa `<Cena3D clima="interno">` (`LUZ_INTERNA`); os externos usam o clima padrão.
+- Chão e calçadas usam `meshLambertMaterial`, que não recebe reflexos e mantém as sombras.
+
 ## Regras visuais
 - **Luz suave sempre**: hemisférica como base, chave direcional com sombra suave (`shadow-radius`, `shadow-intensity` ~0.55), preenchimento e contorno. Nunca sombra dura ou preta.
 - **Cores estilizadas**: só tokens de `PALETA`. Saturação média, céu em gradiente, chão com variação sutil.

@@ -4,7 +4,7 @@
 import { useThree } from "@react-three/fiber";
 import { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
-import { LUZ, NEVOA, PALETA } from "../estilo/tema";
+import { LUZ, LUZ_INTERNA, NEVOA, PALETA } from "../estilo/tema";
 
 /** Esfera invertida com gradiente vertical (horizonte quente → céu azul). Não recebe névoa. */
 const Ceu: React.FC = () => {
@@ -110,11 +110,46 @@ const Reflexos: React.FC = () => {
   return null;
 };
 
-export const Ambiente: React.FC = () => (
+/** Luz de interior: janela lateral (com sombra), ambiente quente e preenchimento frio. */
+export const LuzesInternas: React.FC = () => {
+  const { hemisferio, janela, preenchimento } = LUZ_INTERNA;
+  const { sombra } = LUZ;
+  return (
+    <>
+      <hemisphereLight args={[hemisferio.ceu, hemisferio.chao, hemisferio.intensidade]} />
+      <directionalLight
+        color={janela.cor}
+        intensity={janela.intensidade}
+        position={janela.posicao}
+        castShadow
+        shadow-mapSize={[sombra.mapa, sombra.mapa]}
+        shadow-radius={sombra.raio}
+        shadow-intensity={sombra.intensidade}
+        shadow-bias={sombra.bias}
+        shadow-normalBias={sombra.normalBias}
+        shadow-camera-left={-10}
+        shadow-camera-right={10}
+        shadow-camera-top={10}
+        shadow-camera-bottom={-10}
+        shadow-camera-near={0.5}
+        shadow-camera-far={40}
+      />
+      <directionalLight color={preenchimento.cor} intensity={preenchimento.intensidade} position={preenchimento.posicao} />
+    </>
+  );
+};
+
+export type Clima = "externo" | "interno";
+
+export const Ambiente: React.FC<{ clima?: Clima }> = ({ clima = "externo" }) => (
   <>
-    <fog attach="fog" args={[PALETA.nevoa, NEVOA.perto, NEVOA.longe]} />
+    {clima === "externo" ? (
+      <fog attach="fog" args={[PALETA.nevoa, NEVOA.perto, NEVOA.longe]} />
+    ) : (
+      <fog attach="fog" args={[PALETA.nevoa, LUZ_INTERNA.nevoa.perto, LUZ_INTERNA.nevoa.longe]} />
+    )}
     <Ceu />
-    <Luzes />
+    {clima === "externo" ? <Luzes /> : <LuzesInternas />}
     <Reflexos />
   </>
 );

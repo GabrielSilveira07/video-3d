@@ -2,6 +2,7 @@ import { loadFont } from "@remotion/fonts";
 import { Composition, staticFile } from "remotion";
 import { DEMO_DURACAO, DemoLucio } from "./cenas/DemoLucio";
 import { FONTE, FORMATOS, VIDEO } from "./estilo/tema";
+import { PREVIEW_DURACAO, PreviewPreset } from "./cenas/PreviewPresets";
 
 // Fonte empacotada em public/fonts (render offline e determinístico; o Chrome do render não acessa a web)
 loadFont({ family: FONTE.familia, url: staticFile("fonts/Nunito-Black.woff2"), weight: String(FONTE.peso) });
@@ -25,5 +26,18 @@ export const Root: React.FC = () => (
       width={FORMATOS.horizontal.largura}
       height={FORMATOS.horizontal.altura}
     />
+      {/* Presets de cenário (padrão): urbano, rural, escritório */}
+    {(["urbano", "rural", "escritorio"] as const).map((preset) => (
+      <Composition
+        key={preset}
+        id={`Preset-${preset}`}
+        component={PreviewPreset}
+        defaultProps={{ preset }}
+        durationInFrames={PREVIEW_DURACAO}
+        fps={VIDEO.fps}
+        width={VIDEO.largura}
+        height={VIDEO.altura}
+      />
+    ))}
   </>
 );
