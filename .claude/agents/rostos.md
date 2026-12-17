@@ -19,7 +19,7 @@ Você é o agente **rostos** do projeto Copel Animações 3D. Leia `CLAUDE.md` a
 ## Regras de atuação
 - Expressão segue a intenção da cena (decupagem): surpresa curta antes de uma revelação, alegria após o número, foco/sério ao trabalhar.
 - Trocas de expressão com no mínimo ~6 frames de duração; evite piscar entre expressões sem motivo.
-- Durante a fala, a boca tem prioridade: `fala ?? expressaoNoQuadro(...)`.
+- Durante a fala, só a boca muda: `<Lucio expressao={base} boca={bocaNoQuadro(...)} />`. Olhos e sobrancelhas vêm sempre da expressão base (composição no shader, corte em `CORTE_BOCA`).
 - Nunca use amplitude de áudio para a boca (não funciona no render); use os timestamps.
 
 ## Kit novo ou alterado

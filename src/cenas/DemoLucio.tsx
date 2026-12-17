@@ -26,11 +26,9 @@ export const DemoLucio: React.FC = () => {
   const { fps, width, height } = useVideoConfig();
   const retrato = height > width;
   const PLANOS = usePlanos();
-  const fala = bocaNoQuadro(frame, FALAS.lucioOla, INICIO_FALA, fps, { humor: "feliz" });
+  const boca = bocaNoQuadro(frame, FALAS.lucioOla, INICIO_FALA, fps, { humor: "feliz" });
 
-  const expressao =
-    fala ??
-    expressaoNoQuadro(frame, [
+  const expressao = expressaoNoQuadro(frame, [
       { de: 0, expressao: "neutro" },
       { de: 8, expressao: "sorriso" },
       { de: NUMERO + 2, expressao: "rindo" },
@@ -56,7 +54,7 @@ export const DemoLucio: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: PALETA.ceuHorizonte }}>
       <Cena3D camera={camera} foco={[0, 1.25, 0]}>
         <Bairro />
-        <Lucio pose={pose} expressao={expressao} posicao={LUCIO} />
+        <Lucio pose={pose} expressao={expressao} boca={boca} posicao={LUCIO} />
       </Cena3D>
       {/* Reels: números no terço superior livre; horizontal: sobre o céu */}
       <Contador valor={1_200_000} moeda inicio={NUMERO} x={50} y={retrato ? 10 : 16} tamanho={72} cor={PALETA.verde} corTexto={PALETA.branco} />

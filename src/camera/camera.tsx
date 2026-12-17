@@ -3,7 +3,7 @@
  * Regras: lente longa (fov ~28°), movimentos lentos com easing, foco sempre no assunto principal.
  */
 import { useThree } from "@react-three/fiber";
-import { DepthOfField, EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { DepthOfField, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import { useLayoutEffect } from "react";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
@@ -94,11 +94,16 @@ export const CameraRig: React.FC<{ quadros: QuadroCamera[]; respiro?: number }> 
   return null;
 };
 
-/** Pós-processamento padrão: profundidade de campo no assunto, tone mapping neutro, vinheta leve. */
+/**
+ * Pós-processamento padrão: profundidade de campo no assunto, tone mapping neutro, vinheta leve e
+ * SMAA (antisserrilhado). O WebGL por software do render não faz MSAA, então o SMAA é obrigatório.
+ */
 export const Lente: React.FC<{ foco: Vec3 }> = ({ foco }) => (
-  <EffectComposer multisampling={4}>
+  <EffectComposer multisampling={0}>
+    <N8AO aoRadius={0.6} distanceFalloff={0.8} intensity={1.6} quality="medium" halfRes color="#3a4a5a" />
     <DepthOfField target={foco} worldFocusRange={DOF.faixaFoco} bokehScale={DOF.bokeh} resolutionScale={DOF.resolucao} />
     <ToneMapping mode={ToneMappingMode.NEUTRAL} />
     <Vignette offset={0.28} darkness={0.32} />
+    <SMAA />
   </EffectComposer>
 );

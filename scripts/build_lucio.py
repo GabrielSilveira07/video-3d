@@ -72,6 +72,54 @@ def head_shell(head, sx, sy, sz, keep, key, name):
     return o
 
 
+def _ponto_oculos(z, ang, folga):
+    """Ponto na superfície da cabeça (elipsoide) na altura z e ângulo ang (0 = frente, -Y), afastado por folga."""
+    f = math.sqrt(max(0.0, 1 - ((z - HEAD_Z) / RZ) ** 2))
+    return ((RX * f + folga) * math.sin(ang), -(RY * f + folga) * math.cos(ang), z)
+
+
+def oculos(zc, meia, abertura=math.radians(62), folga=0.035, n=40, linhas=8):
+    """Óculos de proteção envolventes: lente paramétrica + aro contínuo exatamente na borda da lente."""
+    import bmesh as _bm
+    # Lente
+    me = bpy.data.meshes.new("viseira")
+    b = _bm.new()
+    grade = [[b.verts.new(_ponto_oculos(zc - meia + 2 * meia * j / linhas, -abertura + 2 * abertura * i / n, folga))
+              for i in range(n + 1)] for j in range(linhas + 1)]
+    for j in range(linhas):
+        for i in range(n):
+            b.faces.new((grade[j][i], grade[j][i + 1], grade[j + 1][i + 1], grade[j + 1][i]))
+    b.to_mesh(me)
+    lente = bpy.data.objects.new("viseira", me)
+    bpy.context.collection.objects.link(lente)
+    bpy.ops.object.select_all(action="DESELECT")
+    lente.select_set(True)
+    bpy.context.view_layer.objects.active = lente
+    bpy.ops.object.shade_smooth()
+    lente = finish(lente, "lente", "viseira", 0)
+    # Aro: contorno fechado (topo, lateral, base, lateral)
+    topo = [_ponto_oculos(zc + meia, -abertura + 2 * abertura * i / n, folga) for i in range(n + 1)]
+    base = [_ponto_oculos(zc - meia, abertura - 2 * abertura * i / n, folga) for i in range(n + 1)]
+    pts = topo + base
+    cu = bpy.data.curves.new("aro", "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = 0.008
+    cu.bevel_resolution = 4
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(pts) - 1)
+    for p, co in zip(sp.points, pts):
+        p.co = (*co, 1)
+    sp.use_cyclic_u = True
+    aro = bpy.data.objects.new("aro", cu)
+    bpy.context.collection.objects.link(aro)
+    bpy.ops.object.select_all(action="DESELECT")
+    aro.select_set(True)
+    bpy.context.view_layer.objects.active = aro
+    bpy.ops.object.convert(target="MESH")
+    aro = finish(aro, "preto", "aro", 0)
+    return [lente, aro]
+
+
 def face_decal(head, expr):
     """Casca frontal da cabeça com UV planar (x,z) e a textura da expressão (PNG com alpha).
     Trocar a expressão = trocar a imagem do material "rosto" (nó Image Texture)."""
@@ -144,7 +192,8 @@ def build():
     head = finish(head, "pele_lucio", "cabeca")
     g["cabeca"].append(head)
     g["cabeca"].append(face_decal(head, EXPR))
-    eye_z = HEAD_Z + 0.09
+    # Altura dos olhos no decal (linhas ~220-300 de 512 no kit): z = FACE_ZC + (0.5 - linha/512) * 2 * FACE_W
+    eye_z = FACE_ZC + (0.5 - 262 / 512) * 2 * FACE_W
 
     # --- Capacete: casca seguindo o crânio + aba larga + emblema
     cut = HEAD_Z + 0.15
@@ -158,19 +207,15 @@ def build():
     g["cabeca"].append(torus("jugular", "preto", (0, -0.02, HEAD_Z + 0.04), 1.0, 0.012,
                              scale=(RX * 1.06, RZ * 1.08, 1), rot=(math.radians(90 + 28), 0, 0),
                              keep=lambda co: co.y < 0.32))
-    # Óculos de proteção: viseira transparente + aro superior
-    vis = head_shell(head, 1.10, 1.12, 1.0,
-                     lambda co: abs(co.z - eye_z) < 0.085 and co.y < -0.12, "lente", "viseira")
-    sol = vis.modifiers.new("esp", "SOLIDIFY")
-    sol.thickness = 0.008
-    bpy.context.view_layer.objects.active = vis
-    bpy.ops.object.modifier_apply(modifier=sol.name)
-    g["cabeca"].append(vis)
+    # Óculos de proteção: lente envolvente na altura dos olhos, afastada do rosto e do capacete,
+    # com aro fino em volta e elástico preto contornando a cabeça.
+    eye_c = eye_z + 0.008
+    g["cabeca"].extend(oculos(eye_c, 0.082))
     lente = mat("lente")
-    lente.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.18
+    lente.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.12
     lente.surface_render_method = "BLENDED"
-    g["cabeca"].append(head_shell(head, 1.115, 1.13, 1.0,
-                                  lambda co: abs(co.z - (eye_z + 0.087)) < 0.008 and co.y < -0.12, "punho", "aro"))
+    g["cabeca"].append(head_shell(head, 1.05, 1.06, 1.0,  # elástico atrás
+                                  lambda co: abs(co.z - eye_c) < 0.03 and co.y >= -0.12, "preto", "elastico"))
 
     # --- Tronco: macacão azul + gola branca
     g["tronco"].append(sphere("tronco", "macacao", (0, 0.02, 0.62), 0.25, scale=(1.0, 0.75, 1.3), seg=32, rings=20))
