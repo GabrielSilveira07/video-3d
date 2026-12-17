@@ -9,6 +9,7 @@ import os
 import sys
 
 import numpy as np
+from scipy import ndimage
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -56,17 +57,38 @@ def main():
             cy, cx = (r0 + r1) / 2, (c0 + c1) / 2
             rad = max(r1 - r0, c1 - c0) / 2
             crop = img[int(cy - rad):int(cy + rad), int(cx - rad):int(cx + rad)]
+            # Amplia ANTES de recortar a pele (bicúbico: sem o anel claro do Lanczos) e calcula o alpha
+            # já em 512 px: bordas suaves de verdade, sem serrilhado.
+            crop = np.asarray(Image.fromarray(crop.astype(np.uint8)).resize((SIZE, SIZE), Image.BICUBIC)).astype(np.float32)
             h, w, _ = crop.shape
             # Cor da pele: mediana de uma faixa da testa
             skin = np.median(crop[int(h * 0.12):int(h * 0.22), int(w * 0.35):int(w * 0.65)].reshape(-1, 3), axis=0)
             dist = np.linalg.norm(crop - skin, axis=2)
-            alpha = np.clip((dist - 14) / 40, 0, 1)
+            alpha = np.clip((dist - 18) / 70, 0, 1)
             yy, xx = np.mgrid[0:h, 0:w]
             inside = ((yy - h / 2) ** 2 + (xx - w / 2) ** 2) < (min(h, w) / 2 * 0.90) ** 2
             alpha *= inside
-            rgba = np.dstack([crop, alpha * 255]).astype(np.uint8)
+            # Contorno claro do kit (halo branco em volta dos traços): pixels claros e pouco saturados
+            # ligados à pele "de fora" saem. Brancos internos (olhos, dentes) ficam: estão cercados de traço escuro.
+            lum = crop.mean(axis=2)
+            escuro = lum < skin.mean() - 25
+            regioes, _ = ndimage.label(~escuro)
+            fora = regioes == regioes[int(h * 0.17), int(w * 0.5)]
+            claro = (lum > skin.mean() + 4) & ((crop.max(axis=2) - crop.min(axis=2)) < 70)
+            # só o que é FINO (contorno); áreas brancas grossas (branco do olho) sobrevivem à abertura
+            claro_fora = fora & claro
+            grosso = ndimage.binary_dilation(ndimage.binary_opening(claro_fora, iterations=4), iterations=2) & claro_fora
+            halo = ndimage.binary_dilation(claro_fora & ~grosso, iterations=1) & fora & ~grosso
+            alpha = np.where(halo, 0, alpha)
+            alpha = ndimage.gaussian_filter(alpha, 0.6)  # borda limpa e macia
+            # Descontamina: tira a mistura com a pele da borda (C = a*F + (1-a)*pele → F).
+            # Sem isso a borda semitransparente carrega pele clara e vira halo.
+            a = np.maximum(alpha, 1e-3)[..., None]
+            cor = np.clip((crop - (1 - a) * skin) / a, 0, 255)
+            cor = np.where(alpha[..., None] > 0, cor, skin)
+            rgba = np.dstack([cor, alpha * 255]).astype(np.uint8)
             name = f"e{k + 1:02d}_{NAMES[k]}.png"
-            Image.fromarray(rgba, "RGBA").resize((SIZE, SIZE), Image.LANCZOS).save(os.path.join(OUT, name))
+            Image.fromarray(rgba, "RGBA").save(os.path.join(OUT, name))
             catalog.append({"id": f"e{k + 1:02d}", "nome": NAMES[k], "arquivo": f"expressions/{name}"})
             k += 1
     os.makedirs(os.path.dirname(CATALOG), exist_ok=True)

@@ -18,8 +18,9 @@ export const PALETA = {
   ceuHorizonte: "#f3e7d6",
   nevoa: "#eadfce",
   gramado: "#8cc36f",
-  gramadoEscuro: "#6ea957",
+  gramadoEscuro: "#5f9a4a",
   caminho: "#e6cfa6",
+  caminhoJunta: "#cdb48a",
   palco: "#f1e4cf",
   folha: "#5f9e4f",
   folhaClara: "#7dbb5e",
@@ -37,11 +38,13 @@ export const PALETA = {
 
 /** Luz suave: céu/chão (hemisfério) + chave quente difusa + preenchimento frio + contorno. */
 export const LUZ = {
-  hemisferio: { ceu: "#fff4e6", chao: "#c9d9b8", intensidade: 1.35 },
+  hemisferio: { ceu: "#fff4e6", chao: "#c9d9b8", intensidade: 1.0 },
+  /** Reflexos suaves (estúdio procedural) nos objetos. Chão usa Lambert (não recebe reflexos) para não apagar as sombras. */
+  reflexos: { intensidade: 0.22 },
   chave: { cor: "#fff0da", intensidade: 2.1, posicao: [5, 8, 6] as [number, number, number] },
   preenchimento: { cor: "#d8e6ff", intensidade: 0.85, posicao: [-6, 3, 3] as [number, number, number] },
-  contorno: { cor: "#ffe0c2", intensidade: 1.1, posicao: [-3, 5, -7] as [number, number, number] },
-  sombra: { mapa: 2048, area: 12, raio: 6, intensidade: 0.55, bias: -0.0004, normalBias: 0.02 },
+  contorno: { cor: "#ffe0c2", intensidade: 1.7, posicao: [-3, 5, -7] as [number, number, number] },
+  sombra: { mapa: 2048, area: 12, raio: 6, intensidade: 0.7, bias: -0.0004, normalBias: 0.02 },
 } as const;
 
 /**

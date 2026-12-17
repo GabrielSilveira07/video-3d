@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { PALETA } from "../estilo/tema";
 import { Modelo, type Vec3 } from "../personagens/Modelo";
 import { entre } from "./aleatorio";
+import { texturaCalcada, texturaGramado } from "./texturas";
 
 const LINHA_Z = -3.6; // linha de postes atrás do personagem
 const POSTES_X = [-17.5, -10.5, -3.5, 3.5, 10.5, 17.5];
@@ -71,16 +72,19 @@ export const Bairro: React.FC = () => {
     [],
   );
 
+  const gramado = useMemo(() => texturaGramado(PALETA.gramado, PALETA.gramadoEscuro), []);
+  const calcada = useMemo(() => texturaCalcada(PALETA.caminho, PALETA.caminhoJunta), []);
+
   return (
     <group>
       {/* Gramado e calçada */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[60, 64]} />
-        <meshStandardMaterial color={PALETA.gramado} roughness={1} />
+        <meshLambertMaterial map={gramado} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, -1.6]} receiveShadow>
         <planeGeometry args={[80, 3.2]} />
-        <meshStandardMaterial color={PALETA.caminho} roughness={0.95} />
+        <meshLambertMaterial map={calcada} />
       </mesh>
 
       {/* Postes com travessa perpendicular à rede, e fios entre eles */}

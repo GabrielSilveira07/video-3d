@@ -1,7 +1,8 @@
 /**
  * Céu em gradiente, névoa atmosférica e rig de luz suave. Toda cena 3D começa com <Ambiente />.
  */
-import { useMemo } from "react";
+import { useThree } from "@react-three/fiber";
+import { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { LUZ, NEVOA, PALETA } from "../estilo/tema";
 
@@ -70,10 +71,50 @@ export const Luzes: React.FC = () => {
   );
 };
 
+/**
+ * Mapa de reflexos: gradiente céu → horizonte → chão em equiretangular, convertido por PMREM.
+ * Gerado de textura (não de cena): gerar de cena (RoomEnvironment) apagava as sombras no render.
+ */
+const texturaReflexo = () => {
+  const L = 64;
+  const A = 32;
+  const dados = new Uint8Array(L * A * 4);
+  const topo = new THREE.Color(PALETA.ceuTopo);
+  const horiz = new THREE.Color(PALETA.ceuHorizonte);
+  const chao = new THREE.Color(LUZ.hemisferio.chao);
+  for (let y = 0; y < A; y++) {
+    const v = 1 - y / (A - 1); // 1 = zênite
+    const c = v > 0.5 ? horiz.clone().lerp(topo, Math.min(1, (v - 0.5) * 3)).multiplyScalar(1.6) : chao.clone().multiplyScalar(0.7);
+    for (let x = 0; x < L; x++) {
+      const i = (y * L + x) * 4;
+      dados.set([c.r * 255, c.g * 255, c.b * 255, 255].map((n) => Math.min(255, n)), i);
+    }
+  }
+  const t = new THREE.DataTexture(dados, L, A);
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  t.magFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
+};
+
+const Reflexos: React.FC = () => {
+  const scene = useThree((s) => s.scene);
+  const textura = useMemo(texturaReflexo, []);
+  useLayoutEffect(() => {
+    scene.environment = textura;
+    scene.environmentIntensity = LUZ.reflexos.intensidade;
+    return () => {
+      scene.environment = null;
+    };
+  }, [scene, textura]);
+  return null;
+};
+
 export const Ambiente: React.FC = () => (
   <>
     <fog attach="fog" args={[PALETA.nevoa, NEVOA.perto, NEVOA.longe]} />
     <Ceu />
     <Luzes />
+    <Reflexos />
   </>
 );
