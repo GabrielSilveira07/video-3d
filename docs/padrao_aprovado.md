@@ -1,0 +1,40 @@
+# Padrão aprovado: base de todos os vídeos
+
+Aprovado em 17/12/2026 com o demo `DemoLucio` (Reels). Todo vídeo novo parte deste padrão. Para mudar qualquer item, é preciso aprovação explícita. A versão de referência no git é a tag `padrao-v1`.
+
+## Personagem
+- **Modelo:** Lúcio (`public/models/lucio.glb`, gerado por `scripts/build_lucio.py`), com 1,76 m de altura.
+- **Equipamento:** capacete branco com verniz e emblema laranja, e óculos de proteção envolventes na altura dos olhos, com aro preto, separados do capacete.
+- **Roupa:** macacão azul com faixas refletivas, luvas brancas e botas.
+- **Rosto:** decal do kit de 50 expressões, em duas camadas (olhos/sobrancelhas e boca). As bordas são limpas, sem halo.
+
+## Rosto animado
+- Nas cenas, o rosto vem sempre de `rostoNoQuadro()`. Ele cuida de:
+  - piscadas espontâneas a cada 2,2–4,2 s;
+  - uma piscada escondendo cada troca de expressão;
+  - boca por sílaba e vogal (`VISEMAS`);
+  - micro-movimento das camadas do rosto.
+- Na pose, entram também `acentosFala()` (cabeça nas palavras de ênfase) e `reacaoTroca()` (squash na troca de expressão).
+
+## Voz
+| Item | Valor |
+|---|---|
+| Voz | "Zel - Hero" (`O4zHchxaTYyyLhoM3tNt`) |
+| Modelo | `eleven_v4` |
+| Tom | `[cheerful]` no início do texto |
+| Entrega | 1 take por bloco do roteiro e timestamps de palavra salvos em `src/audio/<id>.palavras.json` |
+
+Constantes no código: `VOZ_LUCIO`, `MODELO_VOZ` e `TOM_LUCIO` em `src/audio/trilhas.ts`. Toda geração precisa de aprovação prévia, porque gasta créditos.
+
+## Visual
+- **Formato:** Reels 1080×1920, 30 fps. O formato horizontal continua disponível.
+- **Luz:** suave, com hemisférica 1,0, chave 2,1, preenchimento 0,85 e contorno 1,7. Sombra PCF com raio 6 e intensidade 0,7.
+- **Reflexos:** mapa em gradiente com intensidade 0,22. Não usar RoomEnvironment/PMREM de cena, porque apaga as sombras.
+- **Chão:** usa `meshLambertMaterial`, que não recebe reflexos e mantém a sombra legível.
+- **Materiais:** acabamentos em `src/estilo/materiais.ts`: verniz no capacete, tecido no macacão e borracha na bota.
+- **Cenário:** texturas procedurais de gramado e calçada, low-poly flat nas árvores.
+- **Lente:** profundidade de campo no assunto, névoa, N8AO (oclusão de ambiente), SMAA, tone mapping neutro e vinheta leve.
+- **Câmera:** planos via `usePlanos()`. No Reels, o terço superior fica livre para título e UI.
+- **Tipografia:** Nunito 900 (local) e números em pt-BR.
+
+Os tokens ficam em `src/estilo/tema.ts` e `src/estilo/materiais.ts`.

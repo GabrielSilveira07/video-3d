@@ -2,6 +2,8 @@
 
 Vídeos institucionais da Copel recriados em 3D estilizado. Referência atual: `inputs/referencia_beyond_copel_reels.mp4` (decupagem em `docs/decupagem_beyond_copel.md`).
 
+> **Padrão aprovado:** personagem, rosto animado, voz e visual estão fixados em [`docs/padrao_aprovado.md`](docs/padrao_aprovado.md) (tag `padrao-v1`). Todo vídeo novo parte dele; mudanças só com aprovação do usuário.
+
 ## Stack e papéis
 
 | Ferramenta | Papel |
@@ -9,7 +11,7 @@ Vídeos institucionais da Copel recriados em 3D estilizado. Referência atual: `
 | Claude Code (coordenador) | Gerencia o projeto, divide o trabalho entre os agentes, escreve código, valida renders |
 | Three.js (R3F + drei + postprocessing) | Gráficos 3D: ambientes, personagens, objetos, luz, lente |
 | Remotion | Linha do tempo: cenas, sincronização de áudio, overlays, render final |
-| ElevenLabs (MCP) | Áudio: SFX (a referência usa só SFX) e voz opcional do Lúcio |
+| ElevenLabs (MCP) | Áudio: narração do Lúcio (voz oficial) e SFX |
 | Blender (`bpy`, headless) | Modelagem procedural → GLB em `public/models` |
 
 ## Agentes (`.claude/agents/`)
@@ -45,7 +47,7 @@ Fluxo por cena: decupagem → coordenador define a cena em `src/cenas/` → `for
 
 - Gerações gastam créditos do usuário: **pedir aprovação antes**, nunca repetir chamada para "tentar de novo", `generations_count` padrão.
 - Arquivos em `public/audio/`; registrar em `src/audio/trilhas.ts`. Para voz, salvar os timestamps de palavras (`*.palavras.json`): o lip flap usa esses tempos.
-- Voz do Lúcio: "Zel" (`O4zHchxaTYyyLhoM3tNt`, pt-BR).
+- Voz oficial do Lúcio: "Zel - Hero" (`O4zHchxaTYyyLhoM3tNt`), modelo `eleven_v4`, tom `[cheerful]` (`VOZ_LUCIO`, `MODELO_VOZ`, `TOM_LUCIO`). Não trocar sem aprovação.
 
 ## Comandos
 

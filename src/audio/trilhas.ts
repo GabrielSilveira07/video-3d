@@ -16,8 +16,10 @@ export type Fala = {
   modelo: string;
 };
 
-/** Voz oficial do Lúcio (validar): "Zel", pt-BR jovem, expressiva, para animação. */
+/** Voz OFICIAL do Lúcio (aprovada): "Zel - Hero", pt-BR jovem e expressiva. Modelo eleven_v4, tom [cheerful]. */
 export const VOZ_LUCIO = "O4zHchxaTYyyLhoM3tNt";
+export const MODELO_VOZ = "eleven_v4";
+export const TOM_LUCIO = "[cheerful]";
 
 export const FALAS = {
   lucioOla: {
