@@ -1,0 +1,252 @@
+[
+ {
+  "id": "e01",
+  "nome": "neutro",
+  "arquivo": "expressions/e01_neutro.png"
+ },
+ {
+  "id": "e02",
+  "nome": "sorriso_leve",
+  "arquivo": "expressions/e02_sorriso_leve.png"
+ },
+ {
+  "id": "e03",
+  "nome": "sorriso",
+  "arquivo": "expressions/e03_sorriso.png"
+ },
+ {
+  "id": "e04",
+  "nome": "feliz",
+  "arquivo": "expressions/e04_feliz.png"
+ },
+ {
+  "id": "e05",
+  "nome": "rindo",
+  "arquivo": "expressions/e05_rindo.png"
+ },
+ {
+  "id": "e06",
+  "nome": "alegre",
+  "arquivo": "expressions/e06_alegre.png"
+ },
+ {
+  "id": "e07",
+  "nome": "contente",
+  "arquivo": "expressions/e07_contente.png"
+ },
+ {
+  "id": "e08",
+  "nome": "sereno",
+  "arquivo": "expressions/e08_sereno.png"
+ },
+ {
+  "id": "e09",
+  "nome": "meia_piscada",
+  "arquivo": "expressions/e09_meia_piscada.png"
+ },
+ {
+  "id": "e10",
+  "nome": "convencido",
+  "arquivo": "expressions/e10_convencido.png"
+ },
+ {
+  "id": "e11",
+  "nome": "surpreso",
+  "arquivo": "expressions/e11_surpreso.png"
+ },
+ {
+  "id": "e12",
+  "nome": "espantado",
+  "arquivo": "expressions/e12_espantado.png"
+ },
+ {
+  "id": "e13",
+  "nome": "preocupado",
+  "arquivo": "expressions/e13_preocupado.png"
+ },
+ {
+  "id": "e14",
+  "nome": "assustado",
+  "arquivo": "expressions/e14_assustado.png"
+ },
+ {
+  "id": "e15",
+  "nome": "nervoso",
+  "arquivo": "expressions/e15_nervoso.png"
+ },
+ {
+  "id": "e16",
+  "nome": "triste_leve",
+  "arquivo": "expressions/e16_triste_leve.png"
+ },
+ {
+  "id": "e17",
+  "nome": "aflito",
+  "arquivo": "expressions/e17_aflito.png"
+ },
+ {
+  "id": "e18",
+  "nome": "desconfortavel",
+  "arquivo": "expressions/e18_desconfortavel.png"
+ },
+ {
+  "id": "e19",
+  "nome": "serio",
+  "arquivo": "expressions/e19_serio.png"
+ },
+ {
+  "id": "e20",
+  "nome": "desconfiado",
+  "arquivo": "expressions/e20_desconfiado.png"
+ },
+ {
+  "id": "e21",
+  "nome": "bravo",
+  "arquivo": "expressions/e21_bravo.png"
+ },
+ {
+  "id": "e22",
+  "nome": "irritado",
+  "arquivo": "expressions/e22_irritado.png"
+ },
+ {
+  "id": "e23",
+  "nome": "furioso",
+  "arquivo": "expressions/e23_furioso.png"
+ },
+ {
+  "id": "e24",
+  "nome": "raiva",
+  "arquivo": "expressions/e24_raiva.png"
+ },
+ {
+  "id": "e25",
+  "nome": "contrariado",
+  "arquivo": "expressions/e25_contrariado.png"
+ },
+ {
+  "id": "e26",
+  "nome": "entediado",
+  "arquivo": "expressions/e26_entediado.png"
+ },
+ {
+  "id": "e27",
+  "nome": "cansado",
+  "arquivo": "expressions/e27_cansado.png"
+ },
+ {
+  "id": "e28",
+  "nome": "indiferente",
+  "arquivo": "expressions/e28_indiferente.png"
+ },
+ {
+  "id": "e29",
+  "nome": "serio_bravo",
+  "arquivo": "expressions/e29_serio_bravo.png"
+ },
+ {
+  "id": "e30",
+  "nome": "bravo_contido",
+  "arquivo": "expressions/e30_bravo_contido.png"
+ },
+ {
+  "id": "e31",
+  "nome": "pensativo",
+  "arquivo": "expressions/e31_pensativo.png"
+ },
+ {
+  "id": "e32",
+  "nome": "duvida",
+  "arquivo": "expressions/e32_duvida.png"
+ },
+ {
+  "id": "e33",
+  "nome": "sarcastico",
+  "arquivo": "expressions/e33_sarcastico.png"
+ },
+ {
+  "id": "e34",
+  "nome": "piscada",
+  "arquivo": "expressions/e34_piscada.png"
+ },
+ {
+  "id": "e35",
+  "nome": "lingua_piscada",
+  "arquivo": "expressions/e35_lingua_piscada.png"
+ },
+ {
+  "id": "e36",
+  "nome": "lingua",
+  "arquivo": "expressions/e36_lingua.png"
+ },
+ {
+  "id": "e37",
+  "nome": "apaixonado",
+  "arquivo": "expressions/e37_apaixonado.png"
+ },
+ {
+  "id": "e38",
+  "nome": "beijo_coracao",
+  "arquivo": "expressions/e38_beijo_coracao.png"
+ },
+ {
+  "id": "e39",
+  "nome": "beijo",
+  "arquivo": "expressions/e39_beijo.png"
+ },
+ {
+  "id": "e40",
+  "nome": "envergonhado",
+  "arquivo": "expressions/e40_envergonhado.png"
+ },
+ {
+  "id": "e41",
+  "nome": "choroso",
+  "arquivo": "expressions/e41_choroso.png"
+ },
+ {
+  "id": "e42",
+  "nome": "chorando",
+  "arquivo": "expressions/e42_chorando.png"
+ },
+ {
+  "id": "e43",
+  "nome": "emocionado",
+  "arquivo": "expressions/e43_emocionado.png"
+ },
+ {
+  "id": "e44",
+  "nome": "triste",
+  "arquivo": "expressions/e44_triste.png"
+ },
+ {
+  "id": "e45",
+  "nome": "suando",
+  "arquivo": "expressions/e45_suando.png"
+ },
+ {
+  "id": "e46",
+  "nome": "exausto",
+  "arquivo": "expressions/e46_exausto.png"
+ },
+ {
+  "id": "e47",
+  "nome": "sonolento",
+  "arquivo": "expressions/e47_sonolento.png"
+ },
+ {
+  "id": "e48",
+  "nome": "nocauteado",
+  "arquivo": "expressions/e48_nocauteado.png"
+ },
+ {
+  "id": "e49",
+  "nome": "tonto",
+  "arquivo": "expressions/e49_tonto.png"
+ },
+ {
+  "id": "e50",
+  "nome": "inexpressivo",
+  "arquivo": "expressions/e50_inexpressivo.png"
+ }
+]

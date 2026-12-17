@@ -1,0 +1,18 @@
+[
+ {"texto": "Oi!", "inicio": 0.08, "fim": 0.48},
+ {"texto": "Eu", "inicio": 0.64, "fim": 0.8},
+ {"texto": "sou", "inicio": 0.88, "fim": 0.96},
+ {"texto": "o", "inicio": 1.0, "fim": 1.04},
+ {"texto": "Lúcio,", "inicio": 1.12, "fim": 1.48},
+ {"texto": "da", "inicio": 1.52, "fim": 1.56},
+ {"texto": "Copel.", "inicio": 1.6, "fim": 2.24},
+ {"texto": "Hoje", "inicio": 2.48, "fim": 2.72},
+ {"texto": "eu", "inicio": 2.76, "fim": 2.8},
+ {"texto": "vou", "inicio": 2.827, "fim": 2.88},
+ {"texto": "te", "inicio": 2.96, "fim": 3.04},
+ {"texto": "mostrar", "inicio": 3.08, "fim": 3.44},
+ {"texto": "os", "inicio": 3.56, "fim": 3.68},
+ {"texto": "números", "inicio": 3.72, "fim": 4.0},
+ {"texto": "do", "inicio": 4.08, "fim": 4.16},
+ {"texto": "projeto!", "inicio": 4.28, "fim": 4.96}
+]

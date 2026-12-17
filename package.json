@@ -1,0 +1,33 @@
+{
+  "name": "copel-animacoes",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Animações 3D Copel: Three.js (cenas) + Remotion (timeline) + ElevenLabs (áudio)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts",
+    "render": "remotion render src/index.ts",
+    "models": "python3 scripts/build_assets.py && python3 scripts/build_lucio.py",
+    "expressions": "python3 scripts/slice_expressions.py",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "@remotion/three": "^4.0.550",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}
