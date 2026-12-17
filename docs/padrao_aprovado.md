@@ -1,6 +1,6 @@
 # Padrão aprovado: base de todos os vídeos
 
-Aprovado em 17/12/2026 com o demo `DemoLucio` (Reels). Todo vídeo novo parte deste padrão. Para mudar qualquer item, é preciso aprovação explícita. A versão de referência no git é a tag `padrao-v1`.
+Aprovado em 17/12/2026 com o demo `DemoLucio` (Reels). Todo vídeo novo parte deste padrão. Para mudar qualquer item, é preciso aprovação explícita. A versão de referência no git é a branch `padrao-v1`, um retrato congelado do padrão. A `main` continua evoluindo.
 
 ## Personagem
 - **Modelo:** Lúcio (`public/models/lucio.glb`, gerado por `scripts/build_lucio.py`), com 1,76 m de altura.
