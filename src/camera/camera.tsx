@@ -3,12 +3,12 @@
  * Regras: lente longa (fov ~28°), movimentos lentos com easing, foco sempre no assunto principal.
  */
 import { useThree } from "@react-three/fiber";
-import { DepthOfField, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
-import { ToneMappingMode } from "postprocessing";
-import { useLayoutEffect } from "react";
+import { Bloom, DepthOfField, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { BlendFunction, Effect, ToneMappingMode } from "postprocessing";
+import { useLayoutEffect, useMemo } from "react";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { DOF, LENTE, fovDoFormato } from "../estilo/tema";
+import { DOF, FILME, LENTE, fovDoFormato } from "../estilo/tema";
 
 export type Vec3 = [number, number, number];
 export type QuadroCamera = { quadro: number; posicao: Vec3; alvo: Vec3; fov?: number };
@@ -94,16 +94,45 @@ export const CameraRig: React.FC<{ quadros: QuadroCamera[]; respiro?: number }> 
   return null;
 };
 
+/** Granulação de filme determinística: o padrão do grão depende só do frame (renders idênticos). */
+class GraoEfeito extends Effect {
+  constructor(intensidade: number) {
+    super("Grao", /* glsl */ `
+      uniform float semente;
+      uniform float intensidade;
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233)) + semente) * 43758.5453); }
+      void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+        float g = hash(floor(uv * resolution)) - 0.5;
+        float luz = dot(inputColor.rgb, vec3(0.299, 0.587, 0.114));
+        outputColor = vec4(inputColor.rgb + g * intensidade * (1.0 - luz * 0.6), inputColor.a);
+      }`, {
+      blendFunction: BlendFunction.NORMAL,
+      uniforms: new Map<string, THREE.Uniform>([["semente", new THREE.Uniform(0)], ["intensidade", new THREE.Uniform(intensidade)]]),
+    });
+  }
+}
+
+const Grao: React.FC = () => {
+  const frame = useCurrentFrame();
+  const efeito = useMemo(() => new GraoEfeito(FILME.grao), []);
+  useLayoutEffect(() => {
+    (efeito.uniforms.get("semente") as THREE.Uniform).value = (frame % 97) * 1.618;
+  });
+  return <primitive object={efeito} dispose={null} />;
+};
+
 /**
  * Pós-processamento padrão: profundidade de campo no assunto, tone mapping neutro, vinheta leve e
- * SMAA (antisserrilhado). O WebGL por software do render não faz MSAA, então o SMAA é obrigatório.
+ * SMAA (antisserrilhado), bloom leve e granulação fina de filme. O WebGL por software do render não faz MSAA, então o SMAA é obrigatório.
  */
 export const Lente: React.FC<{ foco: Vec3 }> = ({ foco }) => (
   <EffectComposer multisampling={0}>
     <N8AO aoRadius={0.6} distanceFalloff={0.8} intensity={1.6} quality="medium" halfRes color="#3a4a5a" />
     <DepthOfField target={foco} worldFocusRange={DOF.faixaFoco} bokehScale={DOF.bokeh} resolutionScale={DOF.resolucao} />
+    <Bloom intensity={FILME.bloom} luminanceThreshold={FILME.bloomLimiar} luminanceSmoothing={0.2} mipmapBlur />
     <ToneMapping mode={ToneMappingMode.NEUTRAL} />
     <Vignette offset={0.28} darkness={0.32} />
     <SMAA />
+    <Grao />
   </EffectComposer>
 );

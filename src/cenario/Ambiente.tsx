@@ -6,39 +6,49 @@ import { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { LUZ, LUZ_INTERNA, NEVOA, PALETA } from "../estilo/tema";
 
-/** Esfera invertida com gradiente vertical (horizonte quente → céu azul). Não recebe névoa. */
+/**
+ * Céu: gradiente em três faixas (zênite → meio → horizonte quente), sol com halo na direção da luz
+ * chave e faixa baixa que se funde com a névoa (o horizonte não tem "costura"). Não recebe névoa.
+ */
 const Ceu: React.FC = () => {
-  const material = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        side: THREE.BackSide,
-        depthWrite: false,
-        fog: false,
-        uniforms: {
-          topo: { value: new THREE.Color(PALETA.ceuTopo) },
-          horizonte: { value: new THREE.Color(PALETA.ceuHorizonte) },
-        },
-        vertexShader: /* glsl */ `
-          varying vec3 vPos;
-          void main() {
-            vPos = normalize(position);
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }`,
-        fragmentShader: /* glsl */ `
-          uniform vec3 topo;
-          uniform vec3 horizonte;
-          varying vec3 vPos;
-          void main() {
-            float t = smoothstep(-0.05, 0.55, vPos.y);
-            gl_FragColor = vec4(mix(horizonte, topo, t), 1.0);
-            #include <colorspace_fragment>
-          }`,
-      }),
-    [],
-  );
+  const material = useMemo(() => {
+    const sol = new THREE.Vector3(...LUZ.chave.posicao).normalize();
+    return new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+      uniforms: {
+        topo: { value: new THREE.Color(PALETA.ceuTopo) },
+        meio: { value: new THREE.Color(PALETA.ceuMeio) },
+        horizonte: { value: new THREE.Color(PALETA.ceuHorizonte) },
+        nevoa: { value: new THREE.Color(PALETA.nevoa) },
+        corSol: { value: new THREE.Color(PALETA.sol) },
+        dirSol: { value: sol },
+      },
+      vertexShader: /* glsl */ `
+        varying vec3 vPos;
+        void main() {
+          vPos = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: /* glsl */ `
+        uniform vec3 topo, meio, horizonte, nevoa, corSol, dirSol;
+        varying vec3 vPos;
+        void main() {
+          float y = vPos.y;
+          vec3 c = mix(horizonte, meio, smoothstep(0.02, 0.25, y));
+          c = mix(c, topo, smoothstep(0.25, 0.75, y));
+          c = mix(nevoa, c, smoothstep(-0.02, 0.06, y));
+          float d = max(dot(normalize(vPos), dirSol), 0.0);
+          c += corSol * (pow(d, 600.0) * 1.2 + pow(d, 12.0) * 0.28);
+          gl_FragColor = vec4(c, 1.0);
+          #include <colorspace_fragment>
+        }`,
+    });
+  }, []);
   return (
     <mesh material={material} renderOrder={-1}>
-      <sphereGeometry args={[100, 32, 16]} />
+      <sphereGeometry args={[100, 48, 24]} />
     </mesh>
   );
 };

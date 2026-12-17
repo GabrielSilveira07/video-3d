@@ -6,13 +6,15 @@
  */
 import { RoundedBox } from "@react-three/drei";
 import { useMemo } from "react";
-import { PALETA } from "../../estilo/tema";
+import { CASAS_CORES, PALETA } from "../../estilo/tema";
 import type { Vec3 } from "../../personagens/Modelo";
 import { aleatorio, entre } from "../aleatorio";
 import { Casa, pontoRamal } from "../pecas/Casa";
 import { Predios, Nuvem } from "../pecas/Fundo";
 import { Hidrante, Lixeira, PlacaRua } from "../pecas/Mobiliario";
 import { RedeEletrica } from "../pecas/RedeEletrica";
+import { Tufos } from "../pecas/Tufos";
+import { Carro } from "../pecas/Veiculos";
 import { Rua } from "../pecas/Rua";
 import { Arbusto, Arvore, type TipoArvore } from "../pecas/Vegetacao";
 import { texturaGramado } from "../texturas";
@@ -45,6 +47,23 @@ const Muro: React.FC<{ x: number; largura: number }> = ({ x, largura }) => {
           <meshStandardMaterial color={PALETA.muro} roughness={0.9} />
         </RoundedBox>
       ))}
+      {/* portão de grade */}
+      <group position={[0, 0, 0]}>
+        <mesh position={[0, 1.05, 0]} castShadow>
+          <boxGeometry args={[ladoPortao, 0.05, 0.05]} />
+          <meshStandardMaterial color={PALETA.grade} metalness={0.4} roughness={0.4} />
+        </mesh>
+        <mesh position={[0, 0.08, 0]} castShadow>
+          <boxGeometry args={[ladoPortao, 0.05, 0.05]} />
+          <meshStandardMaterial color={PALETA.grade} metalness={0.4} roughness={0.4} />
+        </mesh>
+        {Array.from({ length: 11 }, (_, i) => (
+          <mesh key={i} position={[-ladoPortao / 2 + 0.06 + i * ((ladoPortao - 0.12) / 10), 0.56, 0]} castShadow>
+            <cylinderGeometry args={[0.012, 0.012, 0.98, 5]} />
+            <meshStandardMaterial color={PALETA.grade} metalness={0.4} roughness={0.4} />
+          </mesh>
+        ))}
+      </group>
     </group>
   );
 };
@@ -75,14 +94,14 @@ export const Urbano: React.FC<{ semente?: number }> = ({ semente = 1 }) => {
   return (
     <group>
       {/* base de gramado (lotes e entorno) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.002, -20]} receiveShadow>
-        <planeGeometry args={[120, 60]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.002, (Z_LOTE - 60) / 2]} receiveShadow>
+        <planeGeometry args={[120, 60 + Z_LOTE]} />
         <meshLambertMaterial map={gramado} />
       </mesh>
       <Rua zMeioFio={Z_MEIO_FIO} zFundoCalcada={Z_LOTE} />
       {/* gramado do outro lado da rua */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.002, 25]} receiveShadow>
-        <planeGeometry args={[120, 30]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.002, 27]} receiveShadow>
+        <planeGeometry args={[120, 29]} />
         <meshLambertMaterial map={gramado} />
       </mesh>
 
@@ -98,6 +117,12 @@ export const Urbano: React.FC<{ semente?: number }> = ({ semente = 1 }) => {
       <RedeEletrica postesX={POSTES_X} z={Z_POSTES} transformadorEm={3.5} ramais={ramais} />
 
       {arvores.map((a) => <Arvore key={a.s} posicao={a.p} tipo={a.tipo} escala={a.escala} semente={a.s} />)}
+
+      {/* borda viva: tufos entre muro e calçada e no gramado do outro lado */}
+      <Tufos x0={-40} x1={40} z={Z_LOTE - 0.25} faixa={0.12} densidade={2.5} semente={semente + 300} />
+      <Tufos x0={-40} x1={40} z={Z_MEIO_FIO + 7.5 + 3.4} faixa={0.2} densidade={2} semente={semente + 310} />
+      <Carro posicao={[-9.5, -0.15, Z_MEIO_FIO + 1.25]} />
+      <Carro posicao={[14, -0.15, Z_MEIO_FIO + 6.2]} rotacaoY={Math.PI} cor={CASAS_CORES.telhados[2]} />
 
       <Lixeira posicao={[-1.9, 0, 0.9]} />
       <Hidrante posicao={[-5.2, 0, 0.95]} />

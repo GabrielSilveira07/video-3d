@@ -8,8 +8,8 @@ import { PALETA } from "../../estilo/tema";
 import type { Vec3 } from "../../personagens/Modelo";
 import { Predios } from "../pecas/Fundo";
 import { Arvore } from "../pecas/Vegetacao";
-import { Cadeira, Estante, Luminaria, MESA, Mesa, Monitor, Planta, Quadro } from "../pecas/Escritorio";
-import { texturaPiso } from "../texturas";
+import { Cadeira, Caneca, type ConteudoTela, Estante, Luminaria, MESA, Mesa, Monitor, Papeis, Persiana, Planta, Quadro, QuadroArte } from "../pecas/Escritorio";
+import { compartilhada, texturaPiso, texturaReboco } from "../texturas";
 
 const SALA = { x0: -6, x1: 6, z0: -7, z1: 11, altura: 3.2 } as const; // fundo longo para a câmera ficar sempre dentro
 const JANELA = { z0: -5.5, z1: 0.5, y0: 0.9, y1: 2.7 } as const; // vão na parede esquerda (x = -6)
@@ -25,14 +25,16 @@ export const PONTOS_ESCRITORIO = {
 const Parede: React.FC<{ pos: Vec3; tam: [number, number, number]; cor?: string; sombra?: boolean; brilho?: number }> = ({ pos, tam, cor = PALETA.paredeInterna, sombra = true, brilho = 0 }) => (
   <mesh position={pos} castShadow={sombra} receiveShadow>
     <boxGeometry args={tam} />
-    <meshStandardMaterial color={cor} roughness={0.92} emissive={cor} emissiveIntensity={brilho} />
+    <meshStandardMaterial color={cor} map={compartilhada("reboco", texturaReboco)} roughness={0.92} emissive={cor} emissiveIntensity={brilho} />
   </mesh>
 );
 
-const PostoTrabalho: React.FC<{ posicao: Vec3; rotacaoY?: number; acesa?: boolean }> = ({ posicao, rotacaoY = 0, acesa }) => (
+const PostoTrabalho: React.FC<{ posicao: Vec3; rotacaoY?: number; acesa?: boolean; conteudo?: ConteudoTela; caneca?: string }> = ({ posicao, rotacaoY = 0, acesa, conteudo, caneca }) => (
   <group position={posicao} rotation={[0, rotacaoY, 0]}>
     <Mesa posicao={[0, 0, 0]} />
-    <Monitor posicao={[0.35, MESA.altura + 0.025, -0.15]} acesa={acesa} />
+    <Monitor posicao={[0.35, MESA.altura + 0.025, -0.15]} acesa={acesa} conteudo={conteudo} />
+    <Papeis posicao={[-0.45, MESA.altura + 0.025, 0.05]} semente={posicao[0] + posicao[2]} />
+    <Caneca posicao={[-0.15, MESA.altura + 0.025, 0.2]} cor={caneca} />
     <Cadeira posicao={[0.1, 0, -0.75]} rotacaoY={0} />
   </group>
 );
@@ -73,9 +75,13 @@ export const Escritorio: React.FC = () => {
       </mesh>
 
       {/* mobiliário */}
-      <PostoTrabalho posicao={[0, 0, -1.6]} />
-      <PostoTrabalho posicao={[-2.6, 0, -4.4]} />
-      <PostoTrabalho posicao={[2.6, 0, -4.4]} acesa={false} />
+      <PostoTrabalho posicao={[0, 0, -1.6]} conteudo="painel" />
+      <PostoTrabalho posicao={[-2.6, 0, -4.4]} conteudo="mapa" caneca={PALETA.copelAzul} />
+      <PostoTrabalho posicao={[2.6, 0, -4.4]} conteudo="planilha" caneca={PALETA.branco} />
+      <Persiana x={x0 + 0.12} z0={JANELA.z0} z1={JANELA.z1} y0={JANELA.y0 + 0.5} y1={JANELA.y1} />
+      <QuadroArte posicao={[x1 - 0.03, 1.7, -3.2]} rotacaoY={-Math.PI / 2} semente={2} />
+      <QuadroArte posicao={[x1 - 0.03, 1.6, -1.6]} rotacaoY={-Math.PI / 2} largura={0.6} altura={0.8} semente={5} />
+      <QuadroArte posicao={[2.2, 1.8, z0 + 0.03]} largura={0.7} altura={0.5} semente={8} />
       <Quadro posicao={[-1.2, 1.7, z0 + 0.04]} />
       <Estante posicao={[3.6, 0, z0 + 0.25]} />
       <Planta posicao={[-5.3, 0, -6.3]} escala={1.3} semente={1} />

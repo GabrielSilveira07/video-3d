@@ -8,7 +8,8 @@ import type { Vec3 } from "../../personagens/Modelo";
 import { aleatorio, entre } from "../aleatorio";
 import { Casa, pontoRamal } from "../pecas/Casa";
 import { Morros, Nuvem } from "../pecas/Fundo";
-import { Cerca, Galpao, RedeRural } from "../pecas/Rural";
+import { Cerca, Galpao, Pedra, Porteira, RedeRural, TorreCaixa, Vaca } from "../pecas/Rural";
+import { Tufos } from "../pecas/Tufos";
 import { Arbusto, Arvore, type TipoArvore } from "../pecas/Vegetacao";
 import { texturaGramado, texturaTerra } from "../texturas";
 
@@ -33,11 +34,12 @@ export const Rural: React.FC<{ semente?: number }> = ({ semente = 1 }) => {
   }, []);
   const arvores = useMemo(() => {
     const lista: { p: Vec3; tipo: TipoArvore; escala: number; s: number }[] = [];
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 44; i++) {
       const x = entre(semente + i * 17, -40, 40);
       const z = entre(semente + i * 19, -32, -8);
       if (Math.hypot(x - CASA_SITIO.x, z - CASA_SITIO.z) < 6 || Math.hypot(x - 8, z - 16) < 7) continue;
-      const tipo: TipoArvore = aleatorio(semente + i * 11) > 0.45 ? "araucaria" : "redonda";
+      // mata de araucária mais densa ao fundo
+      const tipo: TipoArvore = z < -18 || aleatorio(semente + i * 11) > 0.45 ? "araucaria" : "redonda";
       lista.push({ p: [x, 0, z], tipo, escala: entre(semente + i * 23, 0.9, 1.4), s: semente + i });
     }
     return lista;
@@ -59,7 +61,16 @@ export const Rural: React.FC<{ semente?: number }> = ({ semente = 1 }) => {
         <planeGeometry args={[140, 0.4]} />
         <meshLambertMaterial map={pasto} transparent opacity={0.7} />
       </mesh>
-      <Cerca x0={-40} x1={40} z={-2.8} />
+      <Cerca x0={-40} x1={-6.4} z={-2.8} />
+      <Porteira posicao={[-4.9, 0, -2.8]} />
+      <Cerca x0={-3.4} x1={40} z={-2.8} />
+      {/* bordas irregulares da estrada e capim alto junto da cerca */}
+      <Tufos x0={-45} x1={45} z={1.15} faixa={0.18} densidade={3} altura={0.28} semente={semente + 400} />
+      <Tufos x0={-45} x1={45} z={-2.35} faixa={0.18} densidade={3} altura={0.28} semente={semente + 410} />
+      <Tufos x0={-40} x1={40} z={-3.1} faixa={0.3} densidade={2.5} altura={0.55} semente={semente + 420} />
+      {[[2.6, 1.6], [-7.5, 1.9], [11, 1.5], [6, -3.4]].map(([x, z], i) => <Pedra key={i} posicao={[x, 0.08, z]} escala={0.7 + i * 0.15} semente={semente + 500 + i} />)}
+      {[[14, -11, 0.6], [17.5, -13, 2.4], [-16, -12, -0.4], [21, -9, 3.6]].map(([x, z, r], i) => <Vaca key={i} posicao={[x, 0, z]} rotacaoY={r} semente={semente + 600 + i} />)}
+      <TorreCaixa posicao={[CASA_SITIO.x - 5, 0, CASA_SITIO.z - 1]} />
 
       <Casa posicao={[CASA_SITIO.x, 0, CASA_SITIO.z]} semente={semente * 7 + 2} largura={CASA_SITIO.largura} profundidade={CASA_SITIO.profundidade} />
       <Galpao posicao={[8, 0, -16]} rotacaoY={-0.2} />

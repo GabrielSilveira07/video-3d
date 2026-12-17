@@ -9,27 +9,57 @@ import * as THREE from "three";
 import { CASAS_CORES, PALETA } from "../../estilo/tema";
 import type { Vec3 } from "../../personagens/Modelo";
 import { aleatorio } from "../aleatorio";
+import { compartilhada, texturaReboco, texturaTelhas } from "../texturas";
 
 const sortear = <T,>(lista: readonly T[], semente: number) => lista[Math.floor(aleatorio(semente) * lista.length)];
 
-const Telhado: React.FC<{ largura: number; profundidade: number; altura: number; cor: string; y: number }> = ({
-  largura, profundidade, altura, cor, y,
+/** Telhado de duas águas: duas placas com telhas em relevo, empenas na cor da parede e calhas. */
+const Telhado: React.FC<{ largura: number; profundidade: number; altura: number; cor: string; corParede: string; y: number; beiral?: number }> = ({
+  largura, profundidade, altura, cor, corParede, y, beiral = 0.45,
 }) => {
-  const geo = useMemo(() => {
-    const forma = new THREE.Shape();
-    forma.moveTo(-largura / 2, 0);
-    forma.lineTo(largura / 2, 0);
-    forma.lineTo(0, altura);
-    forma.closePath();
-    const g = new THREE.ExtrudeGeometry(forma, { depth: profundidade, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 2 });
-    g.translate(0, 0, -profundidade / 2);
+  const telhas = compartilhada("telhas", texturaTelhas);
+  const empena = useMemo(() => {
+    const f = new THREE.Shape();
+    f.moveTo(-largura / 2, 0);
+    f.lineTo(largura / 2, 0);
+    f.lineTo(0, altura);
+    f.closePath();
+    const g = new THREE.ExtrudeGeometry(f, { depth: profundidade - 0.1, bevelEnabled: false });
+    g.translate(0, 0, -(profundidade - 0.1) / 2);
     return g;
   }, [largura, profundidade, altura]);
-  // cumeeira ao longo de Z (empena voltada para a rua)
+  const ang = Math.atan2(altura, largura / 2);
+  const inclinada = Math.hypot(largura / 2, altura) + beiral;
+  const comp = profundidade + beiral * 2;
   return (
-    <mesh geometry={geo} position={[0, y, 0]} castShadow receiveShadow>
-      <meshStandardMaterial color={cor} roughness={0.7} flatShading />
-    </mesh>
+    <group position={[0, y, 0]}>
+      <mesh geometry={empena} castShadow receiveShadow>
+        <meshStandardMaterial color={corParede} roughness={0.9} />
+      </mesh>
+      {[-1, 1].map((s) => (
+        <group key={s}>
+          <mesh
+            position={[s * (largura / 4 + (beiral / 2) * Math.cos(ang)), altura / 2 - (beiral / 2) * Math.sin(ang) + 0.07, 0]}
+            rotation={[0, 0, -s * ang]}
+            castShadow
+            receiveShadow
+          >
+            <boxGeometry args={[inclinada, 0.12, comp]} />
+            <meshStandardMaterial color={cor} map={telhas} bumpMap={telhas} bumpScale={2.5} roughness={0.75} />
+          </mesh>
+          {/* calha na beira do beiral */}
+          <mesh position={[s * (largura / 2 + beiral * Math.cos(ang) + 0.02), -beiral * Math.sin(ang) + 0.02, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+            <cylinderGeometry args={[0.06, 0.06, comp, 8, 1, false, 0, Math.PI]} />
+            <meshStandardMaterial color={PALETA.moldura} roughness={0.5} side={2} />
+          </mesh>
+        </group>
+      ))}
+      {/* cumeeira */}
+      <mesh position={[0, altura + 0.13, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.09, 0.09, comp, 8]} />
+        <meshStandardMaterial color={cor} roughness={0.7} />
+      </mesh>
+    </group>
   );
 };
 
@@ -64,17 +94,44 @@ export const Casa: React.FC<CasaProps> = ({ posicao, rotacaoY = 0, semente, larg
   const alturaParede = 2.8;
   const z = profundidade / 2;
   const portaX = aleatorio(semente + 9) > 0.5 ? 1.2 : -1.2;
+  const reboco = compartilhada("reboco", texturaReboco);
+  const temAntena = aleatorio(semente + 21) > 0.4;
   return (
     <group position={posicao} rotation={[0, rotacaoY, 0]}>
       <RoundedBox args={[largura, alturaParede, profundidade]} radius={0.12} smoothness={3} position={[0, alturaParede / 2, 0]} castShadow receiveShadow>
-        <meshStandardMaterial color={parede} roughness={0.9} />
+        <meshStandardMaterial color={parede} map={reboco} roughness={0.92} />
       </RoundedBox>
       {/* rodapé */}
       <mesh position={[0, 0.15, 0]} receiveShadow>
         <boxGeometry args={[largura + 0.06, 0.3, profundidade + 0.06]} />
         <meshStandardMaterial color={PALETA.concreto} roughness={0.9} />
       </mesh>
-      <Telhado largura={largura + 0.9} profundidade={profundidade + 0.9} altura={1.6} cor={telhado} y={alturaParede} />
+      <Telhado largura={largura} profundidade={profundidade} altura={1.6} cor={telhado} corParede={parede} y={alturaParede} />
+      {/* caixa d'água atrás da cumeeira e antena */}
+      <group position={[0.9, alturaParede + 1.05, -profundidade / 2 + 1.4]}>
+        <mesh castShadow>
+          <cylinderGeometry args={[0.55, 0.48, 0.75, 20]} />
+          <meshStandardMaterial color={PALETA.caixaDagua} roughness={0.45} />
+        </mesh>
+        <mesh position={[0, 0.42, 0]} castShadow>
+          <cylinderGeometry args={[0.58, 0.58, 0.1, 20]} />
+          <meshStandardMaterial color={PALETA.caixaDagua} roughness={0.45} />
+        </mesh>
+      </group>
+      {temAntena && (
+        <group position={[-1.2, alturaParede + 1.2, -0.8]}>
+          <mesh position={[0, 0.9, 0]} castShadow>
+            <cylinderGeometry args={[0.015, 0.015, 1.8, 6]} />
+            <meshStandardMaterial color={PALETA.grade} metalness={0.5} roughness={0.4} />
+          </mesh>
+          {[1.2, 1.45, 1.7].map((h, i) => (
+            <mesh key={h} position={[0, h, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+              <cylinderGeometry args={[0.01, 0.01, 0.9 - i * 0.2, 5]} />
+              <meshStandardMaterial color={PALETA.grade} metalness={0.5} roughness={0.4} />
+            </mesh>
+          ))}
+        </group>
+      )}
       {/* porta */}
       <group position={[portaX, 1.05, z + 0.02]}>
         <RoundedBox args={[1.05, 2.15, 0.08]} radius={0.03} castShadow>

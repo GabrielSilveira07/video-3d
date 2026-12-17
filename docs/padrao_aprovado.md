@@ -28,18 +28,22 @@ Constantes no código: `VOZ_LUCIO`, `MODELO_VOZ` e `TOM_LUCIO` em `src/audio/tri
 
 ## Visual
 - **Formato:** Reels 1080×1920, 30 fps. O formato horizontal continua disponível.
-- **Luz:** suave, com hemisférica 1,0, chave 2,1, preenchimento 0,85 e contorno 1,7. Sombra PCF com raio 6 e intensidade 0,7.
+- **Luz:** suave, com hemisférica 1,0, chave 2,4 (em [8, 5,2, 5], cor quente), preenchimento 0,85 e contorno 1,7. Sombra PCF com raio 6 e intensidade 0,7.
 - **Reflexos:** mapa em gradiente com intensidade 0,22. Não usar RoomEnvironment/PMREM de cena, porque apaga as sombras.
 - **Chão:** usa `meshLambertMaterial`, que não recebe reflexos e mantém a sombra legível.
 - **Materiais:** acabamentos em `src/estilo/materiais.ts`: verniz no capacete, tecido no macacão e borracha na bota.
 - **Cenário:** texturas procedurais de gramado e calçada, low-poly flat nas árvores.
-- **Lente:** profundidade de campo no assunto, névoa, N8AO (oclusão de ambiente), SMAA, tone mapping neutro e vinheta leve.
+- **Lente:** profundidade de campo no assunto (bokeh 4,6), névoa levemente azulada, N8AO (oclusão de ambiente), bloom leve nas áreas claras, SMAA, tone mapping neutro, vinheta leve e granulação fina de filme determinística (`FILME`).
+- **Céu e sol:** gradiente em três faixas, com sol e halo na direção da luz chave. A luz é de fim de tarde (baixa, quente, sombras longas).
 - **Câmera:** planos via `usePlanos()`. No Reels, o terço superior fica livre para título e UI.
 - **Tipografia:** Nunito 900 (local) e números em pt-BR.
 
 Os tokens ficam em `src/estilo/tema.ts` e `src/estilo/materiais.ts`.
 
 ## Cenários base (presets), em validação
+
+Realismo aplicado: paredes com reboco, telhado com telhas em relevo e calhas, caixa d'água e antena, portão de grade, carros, asfalto com remendos e tufos de grama 3D nas bordas. No rural: porteira, pedras, capim alto, gado, torre de caixa d'água e mata de araucária. No escritório: telas com conteúdo (painel, planilha, mapa), canecas, papéis, cabos, quadros e persiana.
+
 Os cenários são montados a partir de peças reutilizáveis (`src/cenario/pecas/`). Cada preset fica em `src/cenario/presets/` e expõe pontos de cena nomeados, para posicionar personagens e câmera sem coordenadas soltas.
 
 | Preset | Componente | Clima | Pontos de cena |

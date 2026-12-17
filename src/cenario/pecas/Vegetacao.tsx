@@ -3,6 +3,7 @@
  * em função do frame (determinístico). Origem no chão.
  */
 import { useCurrentFrame } from "remotion";
+import * as THREE from "three";
 import { PALETA } from "../../estilo/tema";
 import type { Vec3 } from "../../personagens/Modelo";
 import { aleatorio, entre } from "../aleatorio";
@@ -34,8 +35,11 @@ export const Arvore: React.FC<{ posicao: Vec3; tipo?: TipoArvore; escala?: numbe
 }) => {
   const [vx, vz] = useVento(semente);
   const rot = entre(semente, 0, Math.PI * 2);
-  const tom = aleatorio(semente + 2) > 0.5 ? PALETA.folha : PALETA.folhaClara;
-  const outro = tom === PALETA.folha ? PALETA.folhaClara : PALETA.folha;
+  // variação de tom por árvore (matiz e luminosidade), para nenhuma sair igual
+  const variar = (c: string, k: number) =>
+    "#" + new THREE.Color(c).offsetHSL(entre(semente + k, -0.025, 0.025), entre(semente + k * 2, -0.08, 0.08), entre(semente + k * 3, -0.06, 0.05)).getHexString();
+  const tom = variar(aleatorio(semente + 2) > 0.5 ? PALETA.folha : PALETA.folhaClara, 11);
+  const outro = variar(aleatorio(semente + 2) > 0.5 ? PALETA.folhaClara : PALETA.folha, 13);
   return (
     <group position={posicao} scale={escala} rotation={[0, rot, 0]}>
       {tipo === "redonda" && (

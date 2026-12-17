@@ -14,9 +14,11 @@ export const VIDEO = { ...FORMATOS.reels, fps: 30 } as const;
 
 /** Paleta estilizada: saturação moderada, valores claros, sem preto puro no cenário. */
 export const PALETA = {
-  ceuTopo: "#8fbde3",
-  ceuHorizonte: "#f3e7d6",
-  nevoa: "#eadfce",
+  ceuTopo: "#6fa6d8",
+  ceuMeio: "#a9cbe6",
+  ceuHorizonte: "#f2e2cc",
+  sol: "#fff1d6",
+  nevoa: "#dde3e3", // levemente azulada: o fundo "esfria" com a distância
   gramado: "#8cc36f",
   gramadoEscuro: "#5f9a4a",
   caminho: "#e6cfa6",
@@ -43,6 +45,13 @@ export const PALETA = {
   lixeira: "#2f7d4f",
   hidrante: "#d4503f",
   placaRua: "#2c6e49",
+  caixaDagua: "#5b93cf",
+  grade: "#3f464f",
+  pneu: "#2b2e33",
+  carros: "#c94f3d",
+  pedra: "#a9a49b",
+  gado: "#f2efe8",
+  gadoMancha: "#6b4a36",
   // Cenário rural
   terra: "#a85a42", // terra roxa do Paraná
   terraEscura: "#8a4733",
@@ -83,7 +92,7 @@ export const CASAS_CORES = {
  */
 export const LUZ_INTERNA = {
   hemisferio: { ceu: "#fff6ea", chao: "#d9c4a8", intensidade: 1.25 },
-  janela: { cor: "#fff3e0", intensidade: 2.4, posicao: [-9, 6, 3] as [number, number, number] },
+  janela: { cor: "#ffe9c9", intensidade: 3.4, posicao: [-9, 6, 3] as [number, number, number] },
   preenchimento: { cor: "#e6eeff", intensidade: 0.6, posicao: [6, 4, 6] as [number, number, number] },
   luminaria: { cor: "#ffe3bf", intensidade: 6, distancia: 7 },
   nevoa: { perto: 9, longe: 45 },
@@ -94,7 +103,7 @@ export const LUZ = {
   hemisferio: { ceu: "#fff4e6", chao: "#c9d9b8", intensidade: 1.0 },
   /** Reflexos suaves (estúdio procedural) nos objetos. Chão usa Lambert (não recebe reflexos) para não apagar as sombras. */
   reflexos: { intensidade: 0.22 },
-  chave: { cor: "#fff0da", intensidade: 2.1, posicao: [5, 8, 6] as [number, number, number] },
+  chave: { cor: "#ffe2bd", intensidade: 2.4, posicao: [8, 5.2, 5] as [number, number, number] }, // sol de fim de tarde: baixo, quente, sombras longas
   preenchimento: { cor: "#d8e6ff", intensidade: 0.85, posicao: [-6, 3, 3] as [number, number, number] },
   contorno: { cor: "#ffe0c2", intensidade: 1.7, posicao: [-3, 5, -7] as [number, number, number] },
   sombra: { mapa: 2048, area: 16, raio: 6, intensidade: 0.7, bias: -0.0004, normalBias: 0.02 },
@@ -112,7 +121,10 @@ export const fovDoFormato = (largura: number, altura: number) =>
 export const RENDERER = { toneMapping: THREE.NoToneMapping, sombras: "percentage" as const };
 
 /** Profundidade de campo sutil: foco no personagem, fundo levemente desfocado (não é tilt-shift). */
-export const DOF = { bokeh: 3.2, faixaFoco: 2.2, resolucao: 0.5 } as const;
+export const DOF = { bokeh: 4.6, faixaFoco: 1.8, resolucao: 0.5 } as const;
+
+/** Acabamento de lente: brilho leve nas áreas claras e granulação fina de filme (determinística). */
+export const FILME = { bloom: 0.28, bloomLimiar: 0.82, grao: 0.035 } as const;
 
 /** Perspectiva aérea: névoa na cor do horizonte dissolve o fundo e cria escala. */
 export const NEVOA = { perto: 10, longe: 42 } as const;
