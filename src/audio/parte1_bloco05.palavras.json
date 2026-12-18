@@ -1,0 +1,107 @@
+[
+ {
+  "texto": "[cheerful]",
+  "inicio": 0,
+  "fim": 0.12
+ },
+ {
+  "texto": "E",
+  "inicio": 0.14,
+  "fim": 0.16
+ },
+ {
+  "texto": "quando",
+  "inicio": 0.2,
+  "fim": 0.4
+ },
+ {
+  "texto": "o",
+  "inicio": 0.46,
+  "fim": 0.52
+ },
+ {
+  "texto": "projeto",
+  "inicio": 0.58,
+  "fim": 0.88
+ },
+ {
+  "texto": "pede",
+  "inicio": 0.96,
+  "fim": 1.12
+ },
+ {
+  "texto": "obra",
+  "inicio": 1.24,
+  "fim": 1.36
+ },
+ {
+  "texto": "na",
+  "inicio": 1.44,
+  "fim": 1.52
+ },
+ {
+  "texto": "rede?",
+  "inicio": 1.68,
+  "fim": 2.16
+ },
+ {
+  "texto": "Entra",
+  "inicio": 2.28,
+  "fim": 2.48
+ },
+ {
+  "texto": "o",
+  "inicio": 2.56,
+  "fim": 2.64
+ },
+ {
+  "texto": "PO:",
+  "inicio": 2.72,
+  "fim": 3.36
+ },
+ {
+  "texto": "implantação",
+  "inicio": 3.48,
+  "fim": 4
+ },
+ {
+  "texto": "de",
+  "inicio": 4.04,
+  "fim": 4.08
+ },
+ {
+  "texto": "religador,",
+  "inicio": 4.16,
+  "fim": 4.88
+ },
+ {
+  "texto": "regulador",
+  "inicio": 5,
+  "fim": 5.44
+ },
+ {
+  "texto": "de",
+  "inicio": 5.48,
+  "fim": 5.52
+ },
+ {
+  "texto": "tensão",
+  "inicio": 5.6,
+  "fim": 6.16
+ },
+ {
+  "texto": "e",
+  "inicio": 6.2,
+  "fim": 6.24
+ },
+ {
+  "texto": "chave",
+  "inicio": 6.4,
+  "fim": 6.8
+ },
+ {
+  "texto": "SF6.",
+  "inicio": 6.96,
+  "fim": 8.08
+ }
+]

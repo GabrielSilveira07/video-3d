@@ -6,7 +6,7 @@
  * Sem áudio: narração e unificação ficam com a Direção. Tempos marcados para a fala do roteiro:
  * "De volta ao escritório: Fábrica de projetos! Aqui o projeto é montado."
  */
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio, Sequence, staticFile, AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { usePlanos, type Vec3 } from "../../camera/camera";
 import { Escritorio, PONTOS_ESCRITORIO } from "../../cenario/presets/Escritorio";
 import { PALETA } from "../../estilo/tema";
@@ -15,6 +15,9 @@ import { andar, combinar, parado, reacaoTroca, velocidadeAndar } from "../../mov
 import { CartaoCusto, SeloGanho, Titulo, TrilhaEtapas } from "../../numeros/UIParte1";
 import { Lucio } from "../../personagens/Lucio";
 import { rostoNoQuadro } from "../../rostos/animacao";
+import { FALAS } from "../../audio/trilhas";
+import { palavrasEnfase } from "../../rostos/fala";
+import { acentosFala } from "../../movimentos/poses";
 import { quadrosDesdeTroca } from "../../rostos/expressoes";
 import { Cena3D } from "../Cena3D";
 
@@ -79,7 +82,8 @@ export const Bloco04: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
     { de: SELO, expressao: "rindo" },
     { de: VOLTA, expressao: "sorriso" },
   ];
-  const rosto = rostoNoQuadro(frame, fps, { marcas: marcasRosto });
+  const rosto = rostoNoQuadro(frame, fps, { marcas: marcasRosto, fala: { fala: FALAS.parte1Bloco04, inicio: 75, humor: "feliz" } });
+  const acentos = acentosFala(frame, palavrasEnfase(FALAS.parte1Bloco04).map((p) => 75 + Math.round(p.inicio * fps)));
 
   // De frente para a câmera → direção da caminhada (diagonal na sala 3, +X na sala 4) → de frente
   const rotY =
@@ -88,6 +92,7 @@ export const Bloco04: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
       : interpolate(frame, [TROCA, CHEGA - 4, CHEGA + 8], [Math.PI / 2, Math.PI / 2, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   const pose = combinar(
+    acentos,
     poseNoQuadro(frame, marcasPose),
     parado(frame, fps),
     andar(frame, { inicio: ANDA, duracao: ANDA_DUR, passosPorSegundo: PPS, animo: 1.1 }),
@@ -126,6 +131,9 @@ export const Bloco04: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
         ]}
       />
       <SeloGanho base="Projeto com o Elaborador" valor={GANHO} detalhe="por projeto (−55 min, −68,75%)" inicio={SELO} />
+      <Sequence from={75}>
+        <Audio src={staticFile(FALAS.parte1Bloco04.arquivo)} />
+      </Sequence>
     </AbsoluteFill>
   );
 };

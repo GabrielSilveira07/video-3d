@@ -3,7 +3,7 @@
  * e sem fala por enquanto. Sala (Escritório) → clarão → rua (Urbano), equipamentos no poste com etiquetas →
  * cartão de h.h (pendente) → selo GANHO. Começa e termina em `neutro` (pose e expressão), plano `inteiro`.
  */
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio, Sequence, staticFile, AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { usePlanos, type QuadroCamera, type Vec3 } from "../../camera/camera";
 import { Escritorio, PONTOS_ESCRITORIO } from "../../cenario/presets/Escritorio";
 import { Urbano } from "../../cenario/presets/Urbano";
@@ -12,6 +12,9 @@ import { poseNoQuadro, type MarcaPose } from "../../movimentos/pack";
 import { combinar, parado, reacaoTroca } from "../../movimentos/poses";
 import { Lucio } from "../../personagens/Lucio";
 import { rostoNoQuadro } from "../../rostos/animacao";
+import { FALAS } from "../../audio/trilhas";
+import { palavrasEnfase } from "../../rostos/fala";
+import { acentosFala } from "../../movimentos/poses";
 import { quadrosDesdeTroca } from "../../rostos/expressoes";
 import { Cena3D } from "../Cena3D";
 import { EquipamentosPoste, EtiquetaEquip } from "./equipamentos";
@@ -61,8 +64,10 @@ export const Bloco05: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
     { de: SELO + 4, expressao: "rindo" },
     { de: VOLTA, expressao: "neutro" },
   ];
-  const rosto = rostoNoQuadro(frame, fps, { marcas: marcasRosto });
-  const pose = combinar(poseNoQuadro(frame, marcasPose), parado(frame, fps), reacaoTroca(frame, quadrosDesdeTroca(frame, marcasRosto)));
+  const rosto = rostoNoQuadro(frame, fps, { marcas: marcasRosto, fala: { fala: FALAS.parte1Bloco05, inicio: 6, humor: "feliz" } });
+  const acentos = acentosFala(frame, palavrasEnfase(FALAS.parte1Bloco05).map((p) => 6 + Math.round(p.inicio * fps)));
+  const pose = combinar(
+    acentos,poseNoQuadro(frame, marcasPose), parado(frame, fps), reacaoTroca(frame, quadrosDesdeTroca(frame, marcasRosto)));
 
   const camSala: QuadroCamera[] = [P.inteiro(SALA, 0), P.inteiro(SALA, RUA - 20), P.medio(SALA, RUA)];
   const topo: QuadroCamera = { quadro: SOBE + 24, posicao: [POSTE_X - 0.3, 3.2, 11], alvo: [POSTE_X, 4.6, 0.9] };
@@ -109,6 +114,9 @@ export const Bloco05: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
       <CartaoCusto titulo="Obras do PO" linhas={linhas} inicio={CARTAO} />
       <SeloGanho base="h.h da equipe do PO" valor={VALORES.ganho} unidade="h" inicio={SELO} />
       <Clarao centro={RUA} />
+      <Sequence from={6}>
+        <Audio src={staticFile(FALAS.parte1Bloco05.arquivo)} />
+      </Sequence>
     </AbsoluteFill>
   );
 };

@@ -7,6 +7,8 @@ import lucioOlaPalavras from "./lucio_ola.palavras.json";
 import parte1Bloco01Palavras from "./parte1_bloco01.palavras.json";
 import parte1Bloco02Palavras from "./parte1_bloco02.palavras.json";
 import parte1Bloco03Palavras from "./parte1_bloco03.palavras.json";
+import parte1Bloco04Palavras from "./parte1_bloco04.palavras.json";
+import parte1Bloco05Palavras from "./parte1_bloco05.palavras.json";
 import parte1Bloco06Palavras from "./parte1_bloco06.palavras.json";
 
 /** Timestamp de palavra retornado pelo ElevenLabs (segundos, relativos ao início do áudio). */
@@ -44,6 +46,20 @@ export const FALAS = {
     arquivo: "audio/parte1_bloco02.mp3",
     palavras: parte1Bloco02Palavras,
     texto: "[cheerful] Faltou informação? Então ele vai pro BackOffice. O BackOffice liga pro cliente e busca as coordenadas.",
+    vozId: VOZ_LUCIO,
+    modelo: "eleven_v4",
+  },
+  parte1Bloco04: {
+    arquivo: "audio/parte1_bloco04.mp3",
+    palavras: parte1Bloco04Palavras,
+    texto: "[cheerful] De volta ao escritório: Fábrica de projetos! Aqui o projeto é montado.",
+    vozId: VOZ_LUCIO,
+    modelo: "eleven_v4",
+  },
+  parte1Bloco05: {
+    arquivo: "audio/parte1_bloco05.mp3",
+    palavras: parte1Bloco05Palavras,
+    texto: "[cheerful] E quando o projeto pede obra na rede? Entra o PO: implantação de religador, regulador de tensão e chave SF6.",
     vozId: VOZ_LUCIO,
     modelo: "eleven_v4",
   },
