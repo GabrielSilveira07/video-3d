@@ -73,9 +73,14 @@ Divida o trabalho entre eles e siga as regras de cada um:
 
 ## 6. Ordem do storytelling
 
-O protocolo percorre os setores nesta ordem. Em cada setor mostre **o tempo na atividade e o valor**, e o **GANHO com o Elaborador**.
+O protocolo percorre os setores nesta ordem. **A narrativa de cada setor é de h.h (homem-hora):**
+- o tempo que o protocolo fica naquela atividade;
+- quem trabalha nela e o valor da hora;
+- quais h.h o Elaborador economiza ali.
 
-| # | Setor | O que acontece | Custo mostrado | Saving com o Elaborador |
+> 🚫 **Números grandes de resultado ficam com o Vini (parte 2).** Isso inclui totais por protocolo, economia anual, percentuais de redução e valores em milhões. Nos blocos da parte 1 **não entram** "R$ 2.069.850,81", "R$ 5.366.264,88", "−78,3%", "R$ 338,50 → R$ 73,46" nem nada parecido. Só no fim do vídeo aparece o número grande, e quem faz é o Vini.
+
+| # | Setor | O que acontece | h.h mostrado no cartão | Saving de h.h com o Elaborador (selo) |
 |---|---|---|---|---|
 | 1 | **Análise técnica** | Todo protocolo começa aqui. Com todas as informações, o Elaborador resolve sozinho. | Tempo na atividade + valor da hora do Analista | **Saving total** de hh: só o valor da hora do Analista |
 | 2 | **BackOffice** | Faltou informação: o BackOffice liga para o cliente e busca as **coordenadas**. O protocolo vem da Análise técnica por falta de dados. | Hora do Analista + BackOffice | **Saving parcial**: (hora do Analista + BackOffice) |
@@ -90,14 +95,16 @@ O cenário é um **prédio em corte**, com uma sala para cada setor. O Lúcio an
 
 | Bloco | Tempo | Cena | Fala do Lúcio | Na tela |
 |---|---|---|---|---|
-| **1. Análise técnica** | 0–9 s | Lúcio na primeira sala | "Todo protocolo começa aqui, na Análise técnica. Se tiver todas as informações, o Elaborador resolve sozinho!" | Título "Tudo começa na **Análise técnica**". Cartão: tempo na atividade e valor da hora do Analista. Selo GANHO (hora do Analista). |
-| **2. BackOffice** | 9,5–20 s | Aparece o balão "Faltou informação?" e ele anda até a segunda sala | "Faltou informação? Então ele vai pro BackOffice. O BackOffice liga pro cliente e busca as coordenadas." | Cartão: Levantamento BackOffice R$ 27,00 + Projeto com o Elaborador R$ 46,46 = **R$ 73,46** por protocolo (hoje: R$ 338,50). Selo: **GANHO de R$ 265,04 por protocolo (−78,3%)**. |
-| **3. Viabilidade em campo** | 20,5–37 s | Balão "Ainda faltou?". Ele vai até a janela, a câmera atravessa o vidro e ele aparece na rua, perto do poste. Depois a câmera volta pela janela até a sala. | "Ainda faltou? Bora pra campo! O projetista vai até o local e levanta as coordenadas." | Cartão: Viabilidade de Campo R$ 189,81 + Projeto com o Elaborador R$ 46,46 = **R$ 236,27** por protocolo (hoje: R$ 338,50). Selo: **GANHO de R$ 102,23 por protocolo (−30,2%)**. |
-| **4. Fábrica de projetos** | 37–48 s | Ele anda até a última sala | "De volta ao escritório: Fábrica de projetos! Aqui o projeto é montado." | Cartão: Projeto hoje (80 min) R$ 148,69 → com o Elaborador (25 min) R$ 46,46. Selo: **GANHO de R$ 102,23 por projeto (−55 min, −68,75%)**. |
+| **1. Análise técnica** | 0–9 s | Lúcio na primeira sala | "Todo protocolo começa aqui, na Análise técnica. Se tiver todas as informações, o Elaborador resolve sozinho!" | Título "Tudo começa na **Análise técnica**". Cartão de h.h: tempo na atividade (h) e valor da hora do Analista. Selo GANHO: "h.h do Analista". |
+| **2. BackOffice** | 9,5–20 s | Aparece o balão "Faltou informação?" e ele anda até a segunda sala | "Faltou informação? Então ele vai pro BackOffice. O BackOffice liga pro cliente e busca as coordenadas." | Cartão de h.h: tempo na atividade (h), hora do Analista e hora do BackOffice. Selo GANHO: "h.h do Analista + BackOffice". |
+| **3. Viabilidade em campo** | 20,5–37 s | Balão "Ainda faltou?". Ele vai até a janela, a câmera atravessa o vidro e ele aparece na rua, perto do poste. Depois a câmera volta pela janela até a sala. | "Ainda faltou? Bora pra campo! O projetista vai até o local e levanta as coordenadas." | Cartão de h.h: tempo na atividade (h), hora do Analista, HH do Projetista e ida a campo. Selo GANHO: "h.h do Analista + Projetista". |
+| **4. Fábrica de projetos** | 37–48 s | Ele anda até a última sala | "De volta ao escritório: Fábrica de projetos! Aqui o projeto é montado." | Cartão de h.h: tempo por projeto, **80 min hoje → 25 min com o Elaborador**, com a barra das atividades (desenhar, orçar, interpretar...). Selo GANHO: "−55 min por projeto". |
 | **5. Obras do PO** | a definir | Implantação de RA / BRT / SF6 | a definir | a definir |
 | **6. Melhorias de BT** | a definir | Troca do TR | a definir | a definir |
 
 ## 8. Números de referência (anexos 01 e 02)
+
+> Use esta seção **só como fonte dos valores de h.h por setor** (tempo e valor/hora). Os totais e as economias anuais abaixo são **contexto e ficam com o Vini**. Não os coloque na tela dos blocos.
 
 Base do cálculo: **20.247** processos de atendimento ao consumidor com até 3 postes, respondidos em 2026.
 
@@ -122,15 +129,15 @@ Economia: R$ 102,22 por orçamento, **R$ 112.135,34 por mês** e **R$ 1.345.624,
 > ⚠️ **Divergências para confirmar com o usuário antes de fixar na tela** (não invente valores):
 > - O custo com o App aparece como **R$ 46,47** no anexo 02 e como **R$ 46,46** no roteiro e no anexo 01.
 > - O ganho aparece como **R$ 102,22** e como **R$ 102,23**.
-> - **Análise técnica:** tempo e valor da hora do Analista não foram informados. A referência usa "— h" e "R$ —". Peça os números.
+> - **Faltam os valores de h.h de todos os setores:** tempo na atividade e valor/hora do Analista, do BackOffice e do Projetista, além do custo da ida a campo. A referência usa "— h" e "R$ —". Peça os números ao usuário. Os anexos trazem custos por protocolo, não h.h.
 > - **Blocos 5 e 6:** sem roteiro nem valores. Proponha o roteiro e peça aprovação.
 
 ## 9. Linguagem visual (siga a referência `anexos/04` e `anexos/05`)
 
 - **Trilha de etapas no topo:** círculos numerados de 1 a 4, um por setor. A etapa atual fica em **amarelo**, as concluídas em **verde** com check.
 - **Título:** branco, com a palavra-chave em destaque **amarelo**. Exemplos: "Tudo começa na **Análise técnica**", "**BackOffice:** contato com o cliente".
-- **Cartão de custo:** cabeçalho escuro com o nome do setor e linhas "Tempo na atividade — h" e "Valor/Hora … R$". Os valores em laranja entram com contagem animada.
-- **Selo GANHO:** verde, no rodapé. Texto "COM O ELABORADOR · **GANHO** · [base do saving] · R$ valor".
+- **Cartão de h.h:** cabeçalho escuro com o nome do setor e linhas "Tempo na atividade — h" e "Hora do [quem trabalha] … R$/h". Os valores entram com contagem animada e são **pequenos**: valores por hora, não totais.
+- **Selo GANHO:** verde, no rodapé. Texto "COM O ELABORADOR · **GANHO** · [h.h economizado: de quem / quanto tempo]". Sem valores grandes em reais, que ficam no final do Vini.
 - **Balões de pergunta:** "Faltou informação?" e "Ainda faltou?", em laranja e com entrada com molejo.
 - **Cenário:** preset `Escritorio` para as salas e preset `Urbano` para o campo (rua, poste, coordenadas). A transição entre os dois passa pela janela.
 - **Atuação:**
