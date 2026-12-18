@@ -1,6 +1,7 @@
 import { loadFont } from "@remotion/fonts";
 import { Composition, staticFile } from "remotion";
 import { DEMO_DURACAO, DemoLucio } from "./cenas/DemoLucio";
+import { LAB_DURACAO, LabMax } from "./cenas/LabMax";
 import { FONTE, FORMATOS, VIDEO } from "./estilo/tema";
 import { PREVIEW_DURACAO, PreviewPreset } from "./cenas/PreviewPresets";
 import { PACK_DURACAO, PackPoses } from "./cenas/PackPoses";
@@ -27,6 +28,8 @@ export const Root: React.FC = () => (
       width={VIDEO.largura}
       height={VIDEO.altura}
     />
+    {/* Laboratório (fora do padrão): comparação padrão × tudo no máximo */}
+    <Composition id="LabMax" component={LabMax} defaultProps={{ max: true }} durationInFrames={LAB_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
     <Composition
       id="DemoLucioHorizontal"
       component={DemoLucio}

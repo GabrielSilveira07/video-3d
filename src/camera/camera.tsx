@@ -112,7 +112,7 @@ class GraoEfeito extends Effect {
   }
 }
 
-const Grao: React.FC = () => {
+export const Grao: React.FC = () => {
   const frame = useCurrentFrame();
   const efeito = useMemo(() => new GraoEfeito(FILME.grao), []);
   useLayoutEffect(() => {

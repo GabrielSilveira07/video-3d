@@ -40,8 +40,9 @@ export const Lucio: React.FC<{
   posicao?: Vec3;
   rotacaoY?: number;
   escala?: number;
-}> = ({ pose = {}, expressao = "neutro", boca = null, rosto: estado, posicao = [0, 0, 0], rotacaoY = 0, escala = 1 }) => {
-  const objeto = useModelo("lucio");
+  modelo?: string; // GLB em public/models (padrão "lucio"; "lucio_max" é experimental)
+}> = ({ pose = {}, expressao = "neutro", boca = null, rosto: estado, posicao = [0, 0, 0], rotacaoY = 0, escala = 1, modelo = "lucio" }) => {
+  const objeto = useModelo(modelo);
   const texturas = useTexture(EXPRESSOES.map((e) => staticFile(e.arquivo)));
 
   const { nos, repouso, rosto, mapBoca, tCima, tBaixo } = useMemo(() => {
