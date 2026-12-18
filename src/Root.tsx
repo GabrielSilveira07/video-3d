@@ -8,6 +8,7 @@ import { BLOCO04_DURACAO, Bloco04 } from "./cenas/parte1/Bloco04";
 import { BLOCO01_DURACAO, Bloco01 } from "./cenas/parte1/Bloco01";
 import { TESTE_DURACAO, TesteAnimacoes } from "./cenas/TesteAnimacoes";
 import { BLOCO02_DURACAO, Bloco02 } from "./cenas/parte1/Bloco02";
+import { BLOCO05_DURACAO, Bloco05 } from "./cenas/parte1/Bloco05";
 import { BLOCO03_DURACAO, Bloco03 } from "./cenas/parte1/Bloco03";
 import { CHAVES_DURACAO, CicloAndarChaves, CicloAndarPreview, PREVIEW_ANDAR } from "./cenas/CicloAndar";
 
@@ -57,5 +58,7 @@ export const Root: React.FC = () => (
     {/* Parte 1 "Como é hoje" */}
     <Composition id="Parte1-Bloco02" component={Bloco02} defaultProps={{ rascunho: false }} durationInFrames={BLOCO02_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
     <Composition id="Parte1-Bloco02-rascunho" component={Bloco02} defaultProps={{ rascunho: true }} durationInFrames={BLOCO02_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
+    <Composition id="Parte1-Bloco05" component={Bloco05} defaultProps={{ rascunho: false }} durationInFrames={BLOCO05_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
+    <Composition id="Parte1-Bloco05-rascunho" component={Bloco05} defaultProps={{ rascunho: true }} durationInFrames={BLOCO05_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
   </>
 );
