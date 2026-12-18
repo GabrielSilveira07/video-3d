@@ -3,6 +3,7 @@ import { Composition, staticFile } from "remotion";
 import { DEMO_DURACAO, DemoLucio } from "./cenas/DemoLucio";
 import { FONTE, FORMATOS, VIDEO } from "./estilo/tema";
 import { PREVIEW_DURACAO, PreviewPreset } from "./cenas/PreviewPresets";
+import { PACK_DURACAO, PackPoses } from "./cenas/PackPoses";
 
 // Fonte empacotada em public/fonts (render offline e determinístico; o Chrome do render não acessa a web)
 loadFont({ family: FONTE.familia, url: staticFile("fonts/Nunito-Black.woff2"), weight: String(FONTE.peso) });
@@ -39,5 +40,6 @@ export const Root: React.FC = () => (
         height={VIDEO.altura}
       />
     ))}
+    <Composition id="PackPoses" component={PackPoses} durationInFrames={PACK_DURACAO} fps={VIDEO.fps} width={900} height={1200} />
   </>
 );
