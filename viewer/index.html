@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualizador do Lúcio</title>
+<meta name="claude:search" content="Visualizador 3D interativo do modelo do Lúcio, eletricista de capacete branco, óculos de proteção e macacão azul. Gire, aproxime e troque entre vistas de frente, 3/4, perfil e costas, ligue a malha de arame e a rotação automática. Turntable de personagem em Three.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#5b6570,#9aa4ae);--line:light-dark(#e3e7eb,#252c33);--acc:#1a4fae;--chip:light-dark(#f2f4f6,#1a2026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;padding:16px clamp(16px,4vw,32px);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.05;margin:0;font-weight:700}
+header p{margin:0;color:var(--muted);font-size:14px}
+#palco{position:relative;min-height:0}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#carregando{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px clamp(16px,4vw,32px);border-top:1px solid var(--line)}
+button{font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sep{flex:1}
+#info{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lúcio · modelo 3D</h1>
+  <p>Arraste para girar, role ou faça pinça para aproximar.</p>
+</header>
+<div id="palco"><div id="carregando">Carregando modelo…</div></div>
+<footer>
+  <button data-v="frente" aria-pressed="true">Frente</button>
+  <button data-v="34">3/4</button>
+  <button data-v="perfil">Perfil</button>
+  <button data-v="costas">Costas</button>
+  <button data-v="rosto">Rosto</button>
+  <span class="sep"></span>
+  <button id="girar" aria-pressed="false">Girar</button>
+  <button id="arame" aria-pressed="false">Malha</button>
+  <span id="info"></span>
+</footer>
+<script src="./modelo.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+{
+  const palco = document.getElementById("palco");
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  palco.appendChild(renderer.domElement);
+
+  const cena = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(28, 1, 0.05, 50);
+  const ctl = new OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true; ctl.minDistance = 0.8; ctl.maxDistance = 9;
+  ctl.target.set(0, 0.85, 0); ctl.autoRotateSpeed = 2;
+
+  // Luz do padrão: hemisférica forte + chave quente com sombra suave + contorno
+  cena.add(new THREE.HemisphereLight(0xeaf2ff, 0xb9a98e, 1.0));
+  const chave = new THREE.DirectionalLight(0xffe2c4, 2.4);
+  chave.position.set(4, 5.2, 5); chave.castShadow = true;
+  chave.shadow.mapSize.set(2048, 2048); chave.shadow.radius = 6; chave.shadow.bias = -0.0004;
+  Object.assign(chave.shadow.camera, { left: -2, right: 2, top: 3, bottom: -1 });
+  cena.add(chave);
+  const pre = new THREE.DirectionalLight(0xcfe0ff, 0.85); pre.position.set(-5, 3, 3); cena.add(pre);
+  const contorno = new THREE.DirectionalLight(0xffffff, 1.7); contorno.position.set(-2, 4, -6); cena.add(contorno);
+
+  const chao = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.ShadowMaterial({ opacity: 0.25 }));
+  chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; cena.add(chao);
+
+  const VISTAS = {
+    frente: [[0, 1.0, 5.2], [0, 0.85, 0]],
+    "34": [[3.4, 1.2, 3.9], [0, 0.85, 0]],
+    perfil: [[5.2, 1.0, 0], [0, 0.85, 0]],
+    costas: [[0, 1.2, -5.2], [0, 0.85, 0]],
+    rosto: [[0.5, 1.4, 2.0], [0, 1.28, 0]],
+  };
+  const botoes = [...document.querySelectorAll("[data-v]")];
+  const ir = (v) => {
+    const [p, t] = VISTAS[v];
+    cam.position.set(...p); ctl.target.set(...t); ctl.update();
+    botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  };
+  botoes.forEach((b) => b.addEventListener("click", () => ir(b.dataset.v)));
+  ir("frente");
+
+  const girar = document.getElementById("girar");
+  girar.addEventListener("click", () => {
+    ctl.autoRotate = !ctl.autoRotate; girar.setAttribute("aria-pressed", String(ctl.autoRotate));
+  });
+
+  const mats = [];
+  const arame = document.getElementById("arame");
+  arame.addEventListener("click", () => {
+    const on = arame.getAttribute("aria-pressed") !== "true";
+    mats.forEach((m) => (m.wireframe = on)); arame.setAttribute("aria-pressed", String(on));
+  });
+
+  // modelo.js (gerado por scripts/viewer_modelo.py) traz o GLB em base64
+  const bin = Uint8Array.from(atob(window.LUCIO_GLB || ""), (c) => c.charCodeAt(0)).buffer;
+  new GLTFLoader().parse(bin, "", (g) => {
+    let tris = 0;
+    g.scene.traverse((o) => {
+      if (!o.isMesh) return;
+      o.castShadow = true;
+      if (o.material.name === "lente") o.renderOrder = 2;
+      if (o.material.name === "rosto") { o.renderOrder = 1; o.material.depthWrite = false; }
+      mats.push(o.material);
+      tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    });
+    cena.add(g.scene);
+    document.getElementById("carregando").remove();
+    document.getElementById("info").textContent = `${Math.round(tris / 1000)} mil triângulos · ${new Set(mats.map((m) => m.name)).size} materiais`;
+  }, () => { document.getElementById("carregando").textContent = "Não foi possível carregar o modelo (rode scripts/viewer_modelo.py)."; });
+
+  const tamanho = new ResizeObserver(() => {
+    const { clientWidth: w, clientHeight: h } = palco;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  });
+  tamanho.observe(palco);
+  renderer.setAnimationLoop(() => { ctl.update(); renderer.render(cena, cam); });
+}
+</script>
+</body>
+</html>

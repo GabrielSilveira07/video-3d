@@ -3,3 +3,4 @@ out/
 __pycache__/
 *.blend1
 .DS_Store
+viewer/modelo.js
