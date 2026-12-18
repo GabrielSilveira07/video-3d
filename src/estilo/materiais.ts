@@ -18,6 +18,8 @@ export const ACABAMENTOS: Record<string, Acabamento> = {
   capacete: { rugosidade: 0.38, verniz: 0.8, vernizRugosidade: 0.18 },
   logo: { rugosidade: 0.4, verniz: 0.6, vernizRugosidade: 0.2 },
   macacao: { rugosidade: 0.88, tecido: 0.45, tecidoCor: "#9cc4ff" },
+  uniforme: { rugosidade: 0.88, tecido: 0.45, tecidoCor: "#9cc4ff" },
+  sola: { rugosidade: 0.8 },
   camiseta: { rugosidade: 0.9, tecido: 0.6, tecidoCor: "#ffffff" },
   refletivo: { rugosidade: 0.35, emissivo: 0.25 },
   luva: { rugosidade: 0.75, tecido: 0.5, tecidoCor: "#ffffff" },
