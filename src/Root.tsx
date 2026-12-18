@@ -9,6 +9,7 @@ import { BLOCO01_DURACAO, Bloco01 } from "./cenas/parte1/Bloco01";
 import { TESTE_DURACAO, TesteAnimacoes } from "./cenas/TesteAnimacoes";
 import { BLOCO02_DURACAO, Bloco02 } from "./cenas/parte1/Bloco02";
 import { BLOCO05_DURACAO, Bloco05 } from "./cenas/parte1/Bloco05";
+import { BLOCO06_DURACAO, Bloco06 } from "./cenas/parte1/Bloco06";
 import { BLOCO03_DURACAO, Bloco03 } from "./cenas/parte1/Bloco03";
 import { CHAVES_DURACAO, CicloAndarChaves, CicloAndarPreview, PREVIEW_ANDAR } from "./cenas/CicloAndar";
 
@@ -47,6 +48,7 @@ export const Root: React.FC = () => (
         height={VIDEO.altura}
       />
     ))}
+    <Composition id="Parte1-Bloco06" component={Bloco06} defaultProps={{ rascunho: false }} durationInFrames={BLOCO06_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
     <Composition id="Parte1-Bloco03" component={Bloco03} defaultProps={{ rascunho: false }} durationInFrames={BLOCO03_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
     <Composition id="PackPoses" component={PackPoses} durationInFrames={PACK_DURACAO} fps={VIDEO.fps} width={900} height={1200} />
     <Composition id="AndarChavesLateral" component={CicloAndarChaves} defaultProps={{ vista: "lateral" as const }} durationInFrames={CHAVES_DURACAO} fps={VIDEO.fps} width={700} height={900} />

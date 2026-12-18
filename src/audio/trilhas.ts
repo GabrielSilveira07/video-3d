@@ -7,6 +7,7 @@ import lucioOlaPalavras from "./lucio_ola.palavras.json";
 import parte1Bloco01Palavras from "./parte1_bloco01.palavras.json";
 import parte1Bloco02Palavras from "./parte1_bloco02.palavras.json";
 import parte1Bloco03Palavras from "./parte1_bloco03.palavras.json";
+import parte1Bloco06Palavras from "./parte1_bloco06.palavras.json";
 
 /** Timestamp de palavra retornado pelo ElevenLabs (segundos, relativos ao início do áudio). */
 export type Palavra = { texto: string; inicio: number; fim: number };
@@ -50,6 +51,13 @@ export const FALAS = {
     arquivo: "audio/parte1_bloco03.mp3",
     palavras: parte1Bloco03Palavras,
     texto: "[cheerful] Ainda faltou? Bora pra campo! O projetista vai até o local e levanta as coordenadas.",
+    vozId: VOZ_LUCIO,
+    modelo: "eleven_v4",
+  },
+  parte1Bloco06: {
+    arquivo: "audio/parte1_bloco06.mp3",
+    palavras: parte1Bloco06Palavras,
+    texto: "[cheerful] E nas melhorias de BT? Onde a rede precisa trocar o transformador, o projeto também passa por aqui!",
     vozId: VOZ_LUCIO,
     modelo: "eleven_v4",
   },
