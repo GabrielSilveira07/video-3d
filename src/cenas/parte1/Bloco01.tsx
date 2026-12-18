@@ -82,17 +82,17 @@ export const Bloco01: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
         <Escritorio />
         <Lucio pose={pose} rosto={rosto} posicao={LUCIO} />
       </Cena3D>
-      <TrilhaEtapas atual={1} inicio={4} />
-      <Titulo antes="Tudo começa na " destaque="Análise técnica" inicio={ANALISE - 6} />
+      <TrilhaEtapas atual={1} />
+      <Titulo inicio={ANALISE - 6} partes={[{ t: "Tudo começa na " }, { t: "Análise técnica", destaque: true }]} />
       <CartaoCusto
-        setor="Análise técnica"
+        titulo="Análise técnica"
         inicio={INFORMACOES - 6}
         linhas={[
-          { rotulo: "Tempo na atividade", valor: TEMPO_ATIVIDADE_H, unidade: "h" },
-          { rotulo: "Valor/Hora Analista", valor: VALOR_HORA_ANALISTA, unidade: "R$" },
+          { rotulo: "Tempo na atividade", valor: TEMPO_ATIVIDADE_H, unidade: "h", de: INFORMACOES + 2 },
+          { rotulo: "Valor/Hora Analista", valor: VALOR_HORA_ANALISTA, unidade: "R$", de: INFORMACOES + 10 },
         ]}
       />
-      <SeloGanho base="hora do Analista" valor={GANHO} inicio={SOZINHO} />
+      <SeloGanho base="hora do Analista" valor={GANHO} detalhe="por protocolo" inicio={SOZINHO} />
       {COM_AUDIO && (
         <Sequence from={INICIO_FALA}>
           <Audio src={staticFile(FALA.arquivo)} />

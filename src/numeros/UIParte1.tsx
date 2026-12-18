@@ -1,89 +1,140 @@
 /**
- * UI da Parte 1 ("Como é hoje"): trilha de etapas, título com destaque, cartão de custo e selo GANHO.
- * Camada 2D sobre o 3D, reutilizável pelos blocos 1–4. Cores só de PALETA; tudo função do frame.
+ * UI 2D da Parte 1 ("Como é hoje"): trilha de etapas, título com destaque, balão de pergunta,
+ * cartão de custo e selo GANHO. Linguagem visual de docs/briefing/anexos/05.
+ * UI ÚNICA da Parte 1, compartilhada por todos os blocos (unificada a partir dos blocos 1 e 3).
+ * Valor `null` aparece como "—" (dado ainda não definido).
  */
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONTE, PALETA } from "../estilo/tema";
+import { completo } from "./formato";
 
-const fonte: React.CSSProperties = { fontFamily: FONTE.familia, fontWeight: FONTE.peso };
-const sombra = `0 6px 18px ${PALETA.marinho}55`;
+const fonte = { fontFamily: FONTE.familia, fontWeight: FONTE.peso } as const;
+const sombra = "0 6px 18px rgba(0,0,0,0.25)";
+const contorno = `-3px -3px 0 ${PALETA.texto}, 3px -3px 0 ${PALETA.texto}, -3px 3px 0 ${PALETA.texto}, 3px 3px 0 ${PALETA.texto}, 0 6px 10px rgba(0,0,0,0.35)`;
 
-/** Entrada com molejo (0→1) a partir de `inicio`. */
-const usePop = (inicio: number) => {
+/** Entrada com molejo (0→1) a partir de `inicio`; sai em `fim` (opcional). */
+const usePop = (inicio: number, fim?: number) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  return spring({ frame: frame - inicio, fps, config: { damping: 12, stiffness: 150, mass: 0.7 } });
+  if (frame < inicio) return 0;
+  const entra = spring({ frame: frame - inicio, fps, config: { damping: 10, stiffness: 170, mass: 0.7 } });
+  const sai = fim === undefined ? 1 : interpolate(frame, [fim, fim + 8], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return entra * sai;
 };
 
-/** Trilha de etapas no topo: atual em amarelo, concluídas em verde com check. */
-export const TrilhaEtapas: React.FC<{ total?: number; atual: number; inicio?: number }> = ({ total = 4, atual, inicio = 0 }) => {
-  const p = usePop(inicio);
+export const ETAPAS = ["Análise técnica", "BackOffice", "Viabilidade em campo", "Fábrica de projetos"];
+
+/** Trilha no topo: concluídas em verde com check, atual em amarelo. */
+export const TrilhaEtapas: React.FC<{ atual: number }> = ({ atual }) => (
+  <div style={{ position: "absolute", top: 40, left: 60, right: 60, display: "flex", justifyContent: "space-between", ...fonte }}>
+    <div style={{ position: "absolute", top: 28, left: 60, right: 60, height: 6, background: "rgba(255,255,255,0.55)", borderRadius: 3 }} />
+    <div style={{ position: "absolute", top: 28, left: 60, width: `calc((100% - 120px) * ${(atual - 1) / (ETAPAS.length - 1)})`, height: 6, background: PALETA.verde, borderRadius: 3 }} />
+    {ETAPAS.map((nome, i) => {
+      const n = i + 1;
+      const feita = n < atual;
+      const cor = feita ? PALETA.verde : n === atual ? PALETA.amarelo : PALETA.branco;
+      return (
+        <div key={nome} style={{ width: 140, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, zIndex: 1 }}>
+          <div style={{ width: 62, height: 62, borderRadius: 31, background: cor, color: feita ? PALETA.branco : PALETA.texto, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, boxShadow: sombra }}>
+            {feita ? "✓" : n}
+          </div>
+          <div style={{ fontSize: 22, color: PALETA.texto, textAlign: "center", lineHeight: 1.05 }}>{nome}</div>
+        </div>
+      );
+    })}
+  </div>
+);
+
+/** Título branco com contorno; `destaque` em amarelo. */
+export const Titulo: React.FC<{ partes: { t: string; destaque?: boolean }[]; inicio: number; fim?: number; y?: number }> = ({ partes, inicio, fim, y = 230 }) => {
+  const p = usePop(inicio, fim);
+  if (p <= 0) return null;
   return (
-    <div style={{ position: "absolute", top: 90, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", opacity: p, transform: `translateY(${(1 - p) * -30}px)` }}>
-      {Array.from({ length: total }, (_, i) => {
-        const n = i + 1;
-        const feito = n < atual;
-        const cor = n === atual ? PALETA.amarelo : feito ? PALETA.verde : PALETA.branco;
+    <div style={{ position: "absolute", top: y, left: 70, right: 70, textAlign: "center", fontSize: 66, lineHeight: 1.1, color: PALETA.branco, textShadow: contorno, transform: `scale(${p})`, opacity: Math.min(1, p * 1.5), ...fonte }}>
+      {partes.map((s, i) => <span key={i} style={{ color: s.destaque ? PALETA.amarelo : PALETA.branco }}>{s.t}</span>)}
+    </div>
+  );
+};
+
+/** Balão de pergunta laranja, com molejo. */
+export const Balao: React.FC<{ texto: string; inicio: number; fim: number; x?: number; y?: number }> = ({ texto, inicio, fim, x = 50, y = 33 }) => {
+  const p = usePop(inicio, fim);
+  if (p <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: `${x}%`, top: `${y}%`, transform: `translate(-50%, -50%) scale(${p}) rotate(${-4 + (1 - p) * -8}deg)`, ...fonte }}>
+      <div style={{ background: PALETA.copelLaranja, color: PALETA.branco, fontSize: 60, padding: "20px 40px", borderRadius: 28, boxShadow: sombra, whiteSpace: "nowrap" }}>{texto}</div>
+      <div style={{ position: "absolute", left: "50%", bottom: -22, width: 0, height: 0, borderLeft: "20px solid transparent", borderRight: "20px solid transparent", borderTop: `26px solid ${PALETA.copelLaranja}` }} />
+    </div>
+  );
+};
+
+export type Unidade = "R$" | "h";
+
+/** Valor que conta de 0 até `valor` (pt-BR). Em reais com centavos; em horas com 1 casa. `null` mostra "—". */
+const Valor: React.FC<{ valor: number | null; inicio: number; dur?: number; unidade?: Unidade }> = ({ valor, inicio, dur = 30, unidade = "R$" }) => {
+  const frame = useCurrentFrame();
+  if (valor === null) return <>{unidade === "R$" ? "R$ —" : "— h"}</>;
+  const v = interpolate(frame, [inicio, inicio + dur], [0, valor], { easing: Easing.out(Easing.cubic), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const n = frame >= inicio + dur ? valor : v;
+  return <>{unidade === "R$" ? completo(n, { moeda: true }) : `${n.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} h`}</>;
+};
+
+export type LinhaCusto = { rotulo: string; valor: number | null; de: number; total?: boolean; unidade?: Unidade };
+
+/** Cartão de custo: cabeçalho escuro + linhas com valores laranja animados. */
+export const CartaoCusto: React.FC<{ titulo: string; linhas: LinhaCusto[]; rodape?: string; inicio: number; fim?: number; y?: number }> = ({ titulo, linhas, rodape, inicio, fim, y = 400 }) => {
+  const frame = useCurrentFrame();
+  const p = usePop(inicio, fim);
+  if (p <= 0) return null;
+  return (
+    <div style={{ position: "absolute", top: y, left: 150, right: 150, transform: `scale(${0.85 + 0.15 * p})`, opacity: Math.min(1, p * 1.4), borderRadius: 22, overflow: "hidden", boxShadow: sombra, background: PALETA.branco, ...fonte }}>
+      <div style={{ background: PALETA.marinho, color: PALETA.branco, fontSize: 32, padding: "16px 30px", letterSpacing: 1 }}>{titulo.toUpperCase()}</div>
+      {linhas.map((l) => {
+        const a = interpolate(frame, [l.de, l.de + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
         return (
-          <div key={n} style={{ display: "flex", alignItems: "center" }}>
-            {i > 0 && <div style={{ width: 90, height: 8, background: feito || n === atual ? PALETA.verde : `${PALETA.branco}aa` }} />}
-            <div style={{ ...fonte, width: 84, height: 84, borderRadius: 42, background: cor, color: PALETA.texto, fontSize: 44, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: sombra, border: `5px solid ${PALETA.marinho}` }}>
-              {feito ? "✓" : n}
-            </div>
+          <div key={l.rotulo} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 30px", fontSize: l.total ? 38 : 30, color: PALETA.texto, borderTop: l.total ? `3px solid ${PALETA.marinho}` : "none", opacity: a, transform: `translateX(${(1 - a) * 30}px)` }}>
+            <span>{l.rotulo}</span>
+            <span style={{ color: PALETA.copelLaranja }}><Valor valor={l.valor} inicio={l.de} unidade={l.unidade} /></span>
           </div>
         );
       })}
+      {rodape && <div style={{ padding: "0 30px 16px", fontSize: 24, color: PALETA.marinho, opacity: 0.7, textAlign: "right" }}>{rodape}</div>}
     </div>
   );
 };
 
-/** Título branco com a palavra-chave em amarelo. */
-export const Titulo: React.FC<{ antes: string; destaque: string; depois?: string; inicio: number; y?: number }> = ({ antes, destaque, depois = "", inicio, y = 210 }) => {
-  const p = usePop(inicio);
+/** Selo verde de GANHO no rodapé. */
+export const SeloGanho: React.FC<{ base: string; valor: number | null; detalhe?: string; inicio: number; fim?: number }> = ({ base, valor, detalhe, inicio, fim }) => {
+  const p = usePop(inicio, fim);
+  if (p <= 0) return null;
   return (
-    <div style={{ ...fonte, position: "absolute", top: y, left: 60, right: 60, textAlign: "center", fontSize: 68, lineHeight: 1.08, color: PALETA.branco, textShadow: `0 4px 0 ${PALETA.marinho}, 0 8px 22px ${PALETA.marinho}88`, opacity: p, transform: `scale(${0.85 + 0.15 * p})` }}>
-      {antes}
-      <span style={{ color: PALETA.amarelo }}>{destaque}</span>
-      {depois}
+    <div style={{ position: "absolute", bottom: 110, left: "50%", transform: `translateX(-50%) scale(${p}) rotate(${(1 - p) * 6}deg)`, background: PALETA.verde, color: PALETA.branco, borderRadius: 26, padding: "22px 54px", textAlign: "center", boxShadow: sombra, border: `5px solid ${PALETA.branco}`, minWidth: 600, ...fonte }}>
+      <div style={{ fontSize: 26, letterSpacing: 2, opacity: 0.9 }}>COM O ELABORADOR</div>
+      <div style={{ fontSize: 64, lineHeight: 1.05 }}>GANHO</div>
+      <div style={{ fontSize: 26, opacity: 0.9 }}>{base}</div>
+      <div style={{ fontSize: 58, lineHeight: 1.15 }}><Valor valor={valor} inicio={inicio + 6} /></div>
+      {detalhe && <div style={{ fontSize: 28 }}>{detalhe}</div>}
     </div>
   );
 };
 
-export type LinhaCusto = { rotulo: string; valor: number | null; unidade: "h" | "R$" };
+/** Pin de localização simples (sem coordenadas: dado não informado). */
+export const Pin: React.FC<{ x: number; y: number; inicio: number; fim?: number }> = ({ x, y, inicio, fim }) => {
+  const p = usePop(inicio, fim);
+  if (p <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: `${x}%`, top: `${y}%`, transform: `translate(-50%, -100%) scale(${p})`, transformOrigin: "50% 100%" }}>
+      <div style={{ width: 90, height: 90, borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", background: PALETA.copelLaranja, border: `6px solid ${PALETA.branco}`, boxShadow: sombra, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ width: 28, height: 28, borderRadius: 14, background: PALETA.branco }} />
+      </div>
+    </div>
+  );
+};
 
-/** Cartão de custo: cabeçalho escuro + linhas com valor laranja em contagem. `null` mostra "—". */
-export const CartaoCusto: React.FC<{ setor: string; linhas: LinhaCusto[]; inicio: number; y?: number }> = ({ setor, linhas, inicio, y = 380 }) => {
+/** Clarão que esconde a travessia pela janela (pico em `centro`). */
+export const Clarao: React.FC<{ centro: number; meia?: number }> = ({ centro, meia = 9 }) => {
   const frame = useCurrentFrame();
-  const p = usePop(inicio);
-  if (frame < inicio) return null;
-  const valorTela = (l: LinhaCusto, i: number) => {
-    if (l.valor === null) return l.unidade === "R$" ? "R$ —" : "— h";
-    const v = interpolate(frame, [inicio + 8 + i * 8, inicio + 38 + i * 8], [0, l.valor], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-    return l.unidade === "R$" ? v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : `${v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} h`;
-  };
-  return (
-    <div style={{ ...fonte, position: "absolute", top: y, left: 150, right: 150, borderRadius: 28, overflow: "hidden", background: PALETA.branco, boxShadow: sombra, opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.9 + 0.1 * p})` }}>
-      <div style={{ background: PALETA.marinho, color: PALETA.branco, fontSize: 38, padding: "14px 30px" }}>{setor}</div>
-      {linhas.map((l, i) => (
-        <div key={l.rotulo} style={{ display: "flex", justifyContent: "space-between", padding: "12px 30px", fontSize: 34, color: PALETA.texto, borderTop: i ? `3px solid ${PALETA.paredeInterna}` : undefined }}>
-          <span>{l.rotulo}</span>
-          <span style={{ color: PALETA.copelLaranja }}>{valorTela(l, i)}</span>
-        </div>
-      ))}
-    </div>
-  );
-};
-
-/** Selo verde GANHO no rodapé. `valor` null mostra "R$ —". */
-export const SeloGanho: React.FC<{ base: string; valor: number | null; inicio: number }> = ({ base, valor, inicio }) => {
-  const frame = useCurrentFrame();
-  const p = usePop(inicio);
-  if (frame < inicio) return null;
-  const texto = valor === null ? "R$ —" : valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  return (
-    <div style={{ ...fonte, position: "absolute", bottom: 120, left: 70, right: 70, borderRadius: 30, background: PALETA.verde, color: PALETA.branco, padding: "22px 30px", textAlign: "center", boxShadow: sombra, border: `5px solid ${PALETA.branco}`, transform: `scale(${p})` }}>
-      <div style={{ fontSize: 30, opacity: 0.9 }}>COM O ELABORADOR · {base}</div>
-      <div style={{ fontSize: 64 }}>GANHO · {texto}</div>
-    </div>
-  );
+  const o = interpolate(frame, [centro - meia, centro, centro + meia], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (o <= 0) return null;
+  return <div style={{ position: "absolute", inset: 0, background: PALETA.sol, opacity: o }} />;
 };

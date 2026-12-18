@@ -17,7 +17,7 @@ import { rostoNoQuadro } from "../../rostos/animacao";
 import { quadrosDesdeTroca } from "../../rostos/expressoes";
 import { palavrasEnfase } from "../../rostos/fala";
 import { Cena3D } from "../Cena3D";
-import { Balao, CartaoCusto, Clarao, Pin, SeloGanho, Titulo, TrilhaEtapas } from "./ui";
+import { Balao, CartaoCusto, Clarao, Pin, SeloGanho, Titulo, TrilhaEtapas } from "../../numeros/UIParte1";
 
 export const BLOCO03_DURACAO = 495;
 
