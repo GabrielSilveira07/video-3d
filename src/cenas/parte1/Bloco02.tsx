@@ -2,7 +2,7 @@
  * PARTE 1 · BLOCO 2 · BackOffice (9,5–20 s do roteiro).
  * "Faltou informação?" → Lúcio anda da sala 1 (Análise técnica) até a sala 2 (BackOffice) do prédio
  * em corte → título, cartão de h.h e selo GANHO. Sem fala por enquanto (áudio entra quando os valores
- * estiverem fechados). Começa e termina em `neutro` + `sorriso`, plano `inteiro`.
+ * estiverem fechados). Começa e termina em `neutro` (pose e expressão), plano `inteiro`.
  */
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { usePlanos } from "../../camera/camera";
@@ -51,7 +51,7 @@ const BALAO = 8;
 const TITULO = CHEGA + 4;
 const CARTAO = CHEGA + 22;
 const SELO = 238;
-const VOLTA = 288;
+const VOLTA = 278; // assenta em neutro até ~294; segura parado até o fim (315)
 
 export const Bloco02: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) => {
   const frame = useCurrentFrame();
@@ -68,12 +68,12 @@ export const Bloco02: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
     { de: VOLTA, pose: "neutro", transicao: 16 },
   ];
   const marcasRosto = [
-    { de: 0, expressao: "sorriso" },
+    { de: 0, expressao: "neutro" },
     { de: BALAO + 8, expressao: "pensativo" },
     { de: VIRA, expressao: "contente" },
     { de: CHEGA + 6, expressao: "feliz" },
     { de: SELO + 4, expressao: "rindo" },
-    { de: VOLTA, expressao: "sorriso" },
+    { de: VOLTA, expressao: "neutro" },
   ];
   const rosto = rostoNoQuadro(frame, fps, { marcas: marcasRosto });
 
