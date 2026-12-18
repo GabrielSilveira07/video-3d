@@ -5,10 +5,10 @@ Parte 1 ("Como é hoje"). Composição `Parte1-Bloco01`, 1080×1920, 30 fps, **9
 ## Arquivos
 | Arquivo | O que é |
 |---|---|
-| `parte1_bloco01.mp4` | Render final (com narração, valores em "—") |
+| `parte1_bloco01.mp4` | Render final (sem áudio, valores em "—") |
 | `rascunho_bloco01.mp4` | Rascunho 540×960 sem pós-processamento |
 | `stills/` | Quadros-chave. `u*.png` e `ui_unificada.png` mostram a versão com a UI unificada (a atual); `f*.png` são da 1ª versão |
-| `parte1_bloco01.mp3` | Narração (take 1), ligada na cena (`COM_AUDIO = true`) |
+| `narracao_take1_nao_usado.mp3` | Take 1 da fala (guardado; entra quando os valores forem definidos) |
 
 ## Fala (roteiro)
 "Todo protocolo começa aqui, na Análise técnica. Se tiver todas as informações, o Elaborador resolve sozinho!": 7,3 s.
@@ -25,5 +25,5 @@ Parte 1 ("Como é hoje"). Composição `Parte1-Bloco01`, 1080×1920, 30 fps, **9
 
 ## Pendências
 - Tempo na atividade, valor/hora do Analista e GANHO (hoje "—").
-- Refazer o render final quando os valores forem definidos.
+- Ligar o áudio (`COM_AUDIO = true`) e refazer o render final quando os valores forem definidos.
 - Prédio com salas repetidas (caminho alternando esquerda/direita) para os blocos 2–4: a cargo do coordenador.
