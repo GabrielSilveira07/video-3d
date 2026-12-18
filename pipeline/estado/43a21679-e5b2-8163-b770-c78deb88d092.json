@@ -1,0 +1,85 @@
+{
+  "projeto": "Parte 1 — Como é hoje",
+  "notion_page_id": "43a21679-e5b2-8163-b770-c78deb88d092",
+  "slug": "parte1",
+  "fase": "produzir",
+  "briefing": "docs/briefing/PROMPT_VIDEOS.md",
+  "pasta_cenas": "src/cenas/parte1",
+  "prefixo_composicao": "Parte1",
+  "ui_padrao": "src/numeros/UIParte1.tsx",
+  "respostas_lidas": [],
+  "pendencias": [
+    "Análise técnica: tempo na atividade e valor/hora do Analista (hoje aparecem \"—\").",
+    "Blocos 5 e 6: roteiro e valores.",
+    "Custo com o Elaborador: R$ 46,46 (roteiro e anexo 01) ou R$ 46,47 (anexo 02)?",
+    "Fim de cada bloco: título, cartão e selo saem de cena antes do corte (fica só a trilha), para a emenda não ter salto?"
+  ],
+  "versao_unificada": 0,
+  "blocos": [
+    {
+      "numero": 1, "setor": "Análise técnica", "slug": "analise",
+      "duracao_s": 9,
+      "fala": "Todo protocolo começa aqui, na Análise técnica. Se tiver todas as informações, o Elaborador resolve sozinho!",
+      "valores": { "tempo_atividade_h": null, "valor_hora_analista": null, "ganho": null },
+      "arquivo": "src/cenas/parte1/Bloco01.tsx", "composicao": "Parte1-Bloco01",
+      "pasta_entrega": "Bloco 1", "video_final": "Bloco 1/parte1_bloco01.mp4",
+      "audio": "public/audio/parte1_bloco01.mp3",
+      "situacao": "refazer",
+      "motivo": "Expressão de início e fim mudou para neutro (render atual termina em sorriso). Valores pendentes: sai como provisório.",
+      "tentativas": 0, "ultimo_check": "estático aprovado em 18/12/2026 (3 valores null)"
+    },
+    {
+      "numero": 2, "setor": "BackOffice", "slug": "backoffice",
+      "duracao_s": 10.5,
+      "fala": "Faltou informação? Então ele vai pro BackOffice. O BackOffice liga pro cliente e busca as coordenadas.",
+      "valores": { "tempo_atividade_hh": 27, "hora_analista": 84, "hora_backoffice": 84 },
+      "arquivo": "src/cenas/parte1/Bloco02.tsx", "composicao": "Parte1-Bloco02",
+      "pasta_entrega": "Bloco 2", "video_final": "Bloco 2/bloco02_final.mp4",
+      "audio": "public/audio/parte1_bloco02.mp3",
+      "situacao": "refazer",
+      "motivo": "Usa src/numeros/Parte1UI.tsx; os blocos 1 e 3 usam UIParte1.tsx (trilha com rótulos). Migrar para UIParte1 para a trilha não mudar de estilo na emenda. Plano de saída mais aberto que o início do bloco 3. Unidade do tempo: 27 h.h (confirmado).",
+      "tentativas": 0, "ultimo_check": "estático aprovado em 18/12/2026"
+    },
+    {
+      "numero": 3, "setor": "Viabilidade em campo", "slug": "campo",
+      "duracao_s": 16.5,
+      "fala": "Ainda faltou? Bora pra campo! O projetista vai até o local e levanta as coordenadas.",
+      "valores": { "viabilidade": 189.81, "elaborador": 46.46, "total": 236.27, "hoje": 338.50, "ganho": 102.23, "reducao_pct": 30.2 },
+      "arquivo": "src/cenas/parte1/Bloco03.tsx", "composicao": "Parte1-Bloco03",
+      "pasta_entrega": "Bloco 3", "video_final": "Bloco 3/bloco03_final.mp4",
+      "audio": "public/audio/parte1_bloco03.mp3",
+      "situacao": "refazer",
+      "motivo": "Expressão de início e fim mudou para neutro (render atual em sorriso).",
+      "tentativas": 0, "ultimo_check": "estático aprovado em 18/12/2026"
+    },
+    {
+      "numero": 4, "setor": "Fábrica de projetos", "slug": "fabrica",
+      "duracao_s": 11,
+      "fala": "De volta ao escritório: Fábrica de projetos! Aqui o projeto é montado.",
+      "tela": "Cartão: Projeto hoje (80 min) R$ 148,69 → com o Elaborador (25 min) R$ 46,46. Selo: GANHO de R$ 102,23 por projeto (−55 min, −68,75%). Trilha na etapa 4.",
+      "valores": { "projeto_hoje": 148.69, "minutos_hoje": 80, "projeto_elaborador": 46.46, "minutos_elaborador": 25, "ganho": 102.23, "minutos_a_menos": 55, "reducao_pct": 68.75 },
+      "arquivo": "src/cenas/parte1/Bloco04.tsx", "composicao": "Parte1-Bloco04",
+      "pasta_entrega": "Bloco 4", "video_final": null, "audio": null,
+      "situacao": "a_fazer", "motivo": "", "tentativas": 0, "ultimo_check": ""
+    },
+    {
+      "numero": 5, "setor": "Obras do PO", "slug": "obras-po",
+      "duracao_s": null, "fala": null, "valores": {},
+      "arquivo": "src/cenas/parte1/Bloco05.tsx", "composicao": "Parte1-Bloco05",
+      "pasta_entrega": "Bloco 5", "video_final": null, "audio": null,
+      "situacao": "bloqueado", "motivo": "Sem roteiro e sem valores (implantação de RA / BRT / SF6).",
+      "tentativas": 0, "ultimo_check": ""
+    },
+    {
+      "numero": 6, "setor": "Melhorias de BT", "slug": "melhorias-bt",
+      "duracao_s": null, "fala": null, "valores": {},
+      "arquivo": "src/cenas/parte1/Bloco06.tsx", "composicao": "Parte1-Bloco06",
+      "pasta_entrega": "Bloco 6", "video_final": null, "audio": null,
+      "situacao": "bloqueado", "motivo": "Sem roteiro e sem valores (troca do TR).",
+      "tentativas": 0, "ultimo_check": ""
+    }
+  ],
+  "historico": [
+    "18/12/2026: projeto migrado para o pipeline. Continuidade padronizada em neutro + neutro (código dos blocos 1 e 3 e briefing ajustados). Teste de emendas dos blocos 1–3 mostrou: UI fica na tela no corte, estilo da trilha muda no bloco 2, enquadramento muda entre blocos."
+  ]
+}

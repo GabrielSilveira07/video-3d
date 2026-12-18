@@ -1,0 +1,33 @@
+{
+  "projeto": "Nome do projeto (igual ao Notion)",
+  "notion_page_id": "id-da-pagina",
+  "slug": "nome-curto",
+  "fase": "planejar | produzir | voz | unificar | concluido",
+  "briefing": "projetos/<slug>/BRIEFING.md",
+  "pasta_cenas": "src/cenas/<slug>",
+  "prefixo_composicao": "Slug",
+  "respostas_lidas": [],
+  "pendencias": [],
+  "versao_unificada": 0,
+  "blocos": [
+    {
+      "numero": 1,
+      "setor": "",
+      "slug": "",
+      "duracao_s": 0,
+      "fala": "",
+      "tela": "",
+      "valores": {},
+      "arquivo": "src/cenas/<slug>/Bloco01.tsx",
+      "composicao": "Slug-Bloco01",
+      "pasta_entrega": "entregas/<slug>/bloco01",
+      "video_final": null,
+      "audio": null,
+      "situacao": "a_fazer | bloqueado | em_producao | aprovado_sem_voz | aprovado | provisorio | final | refazer | erro",
+      "motivo": "",
+      "tentativas": 0,
+      "ultimo_check": ""
+    }
+  ],
+  "historico": []
+}

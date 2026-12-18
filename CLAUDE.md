@@ -2,6 +2,8 @@
 
 Vídeos institucionais da Copel recriados em 3D estilizado. Referência atual: `inputs/referencia_beyond_copel_reels.mp4` (decupagem em `docs/decupagem_beyond_copel.md`).
 
+> **Pipeline automático:** produção disparada pelo Notion, ver [`pipeline/README.md`](pipeline/README.md).
+
 > **Padrão aprovado:** personagem, rosto animado, voz e visual estão fixados em [`docs/padrao_aprovado.md`](docs/padrao_aprovado.md) (branch `padrao-v1`, congelada). Todo vídeo novo parte dele; mudanças só com aprovação do usuário.
 
 ## Stack e papéis

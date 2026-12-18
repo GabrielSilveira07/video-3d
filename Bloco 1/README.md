@@ -16,7 +16,7 @@ Parte 1 ("Como é hoje"). Composição `Parte1-Bloco01`, 1080×1920, 30 fps, **9
 ## Atuação
 - Poses: `neutro` → `apresentando` ("aqui") → `explicando` ("informações") → `comemorando` ("sozinho!") → `neutro`.
 - Câmera: plano `inteiro` o bloco inteiro, com leve variação lateral.
-- **Começa e termina** em pose `neutro`, expressão `sorriso`, plano `inteiro` (continuidade com o Bloco 2).
+- **Começa e termina** em pose `neutro`, expressão `neutro`, plano `inteiro` (continuidade com o Bloco 2).
 
 ## Código
 - Cena: `src/cenas/parte1/Bloco01.tsx` (valores no topo: `TEMPO_ATIVIDADE_H`, `VALOR_HORA_ANALISTA`, `GANHO`; áudio em `COM_AUDIO`).

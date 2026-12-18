@@ -162,7 +162,7 @@ Economia: R$ 102,22 por orçamento, **R$ 112.135,34 por mês** e **R$ 1.345.624,
    - a pose e a expressão em que o Lúcio **termina**, para o bloco seguinte começar igual e a montagem ficar contínua;
    - as pendências.
 
-**Continuidade entre blocos:** cada bloco começa na pose `neutro` e com a expressão `sorriso`, com a câmera no plano `inteiro` da sala do setor. Termina igual, exceto quando o roteiro mandar outra coisa. Isso permite emendar os blocos sem corte seco.
+**Continuidade entre blocos:** cada bloco começa na pose `neutro` e com a expressão `neutro`, com a câmera no plano `inteiro` da sala do setor. Termina igual, exceto quando o roteiro mandar outra coisa. Isso permite emendar os blocos sem corte seco.
 
 ---
 

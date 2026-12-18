@@ -20,8 +20,8 @@ Parte 1 ("Como é hoje"), 20,5–37 s do roteiro. Composição `Parte1-Bloco03` 
 6. Clarão de volta à sala, plano `inteiro`.
 
 ## Continuidade
-- **Início:** pose `neutro`, expressão `sorriso`, plano `inteiro`.
-- **Fim:** pose `neutro`, expressão `sorriso`, de frente para a câmera, em `PONTOS_ESCRITORIO.janela`, plano `inteiro`. A trilha mostra a etapa 3 em amarelo.
+- **Início:** pose `neutro`, expressão `neutro`, plano `inteiro`.
+- **Fim:** pose `neutro`, expressão `neutro`, de frente para a câmera, em `PONTOS_ESCRITORIO.janela`, plano `inteiro`. A trilha mostra a etapa 3 em amarelo.
 
 ## Decisões aprovadas
 - Valores do roteiro (R$ 102,23, não R$ 102,22).

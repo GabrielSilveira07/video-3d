@@ -2,7 +2,7 @@
  * PARTE 1, BLOCO 3: Viabilidade em campo (20,5–37 s do roteiro, 16,5 s).
  * Sala (Escritorio) → Lúcio anda até a janela → câmera atravessa o vidro (clarão) → rua (Urbano),
  * pé do poste, cartão de custo + selo GANHO → câmera volta pela janela → sala, plano inteiro.
- * Começa e termina em pose "neutro" + expressão "sorriso" (continuidade entre blocos).
+ * Começa e termina em pose "neutro" + expressão "neutro" (continuidade entre blocos).
  */
 import { AbsoluteFill, Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FALAS, type Fala } from "../../audio/trilhas";
@@ -51,12 +51,12 @@ const CARTAO = Q_LOCAL - 10;
 const SELO = Q_COORD + 50;
 
 const MARCAS_ROSTO = [
-  { de: 0, expressao: "sorriso" },
+  { de: 0, expressao: "neutro" },
   { de: FALA_A + 2, expressao: "surpreso" },
   { de: FALA_A + 34, expressao: "feliz" },
   { de: RUA + 8, expressao: "alegre" },
   { de: SELO, expressao: "rindo" },
-  { de: VOLTA + 30, expressao: "sorriso" },
+  { de: VOLTA + 30, expressao: "neutro" },
 ];
 
 const MARCAS_POSE = [

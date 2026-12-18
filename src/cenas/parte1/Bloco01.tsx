@@ -46,10 +46,10 @@ export const Bloco01: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
   const PLANOS = usePlanos();
 
   const marcasRosto = [
-    { de: 0, expressao: "sorriso" },
+    { de: 0, expressao: "neutro" },
     { de: ELABORADOR, expressao: "alegre" },
     { de: SOZINHO, expressao: "rindo" },
-    { de: FIM_FALA + 25, expressao: "sorriso" },
+    { de: FIM_FALA + 25, expressao: "neutro" },
   ];
   const rosto = rostoNoQuadro(frame, fps, { marcas: marcasRosto, fala: { fala: FALA, inicio: INICIO_FALA, humor: "feliz" } });
 

@@ -1,0 +1,28 @@
+{
+  "repositorio": "GabrielSilveira07/video-3d",
+  "branch_principal": "main",
+  "notion": {
+    "database_url": "https://app.notion.com/p/43a21679e5b281448e99f359aa87aa33",
+    "data_source": "collection://43a21679-e5b2-8186-b7f7-000b204b5f4c",
+    "template_id": "43a21679-e5b2-8156-84d5-cd9661ebcfaf"
+  },
+  "drive": {
+    "pasta_renders_id": "1eq-4_9STi9VFaYwfaKNRUgTwwu6lyMFf",
+    "pasta_renders_url": "https://drive.google.com/drive/folders/1eq-4_9STi9VFaYwfaKNRUgTwwu6lyMFf",
+    "limite_upload_mb": 6.5
+  },
+  "video": { "largura": 1080, "altura": 1920, "fps": 30 },
+  "continuidade": { "pose": "neutro", "expressao": "neutro", "plano": "inteiro" },
+  "voz": {
+    "voice_id": "O4zHchxaTYyyLhoM3tNt",
+    "nome": "Zel - Hero",
+    "modelo": "eleven_v4",
+    "tom": "[cheerful]",
+    "takes_por_bloco": 1
+  },
+  "limites": {
+    "tentativas_de_correcao_por_bloco": 1,
+    "trava_expira_horas": 3,
+    "renders_finais_por_execucao": 3
+  }
+}
