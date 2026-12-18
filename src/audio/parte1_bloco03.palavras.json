@@ -1,0 +1,17 @@
+[
+ {"texto": "Ainda", "inicio": 0.08, "fim": 0.32},
+ {"texto": "faltou?", "inicio": 0.36, "fim": 0.92},
+ {"texto": "Bora", "inicio": 1.12, "fim": 1.28},
+ {"texto": "pra", "inicio": 1.36, "fim": 1.52},
+ {"texto": "campo!", "inicio": 1.72, "fim": 2.24},
+ {"texto": "O", "inicio": 2.32, "fim": 2.4},
+ {"texto": "projetista", "inicio": 2.48, "fim": 2.96},
+ {"texto": "vai", "inicio": 3.04, "fim": 3.12},
+ {"texto": "até", "inicio": 3.2, "fim": 3.32},
+ {"texto": "o", "inicio": 3.36, "fim": 3.52},
+ {"texto": "local", "inicio": 3.68, "fim": 3.84},
+ {"texto": "e", "inicio": 3.92, "fim": 4.0},
+ {"texto": "levanta", "inicio": 4.12, "fim": 4.4},
+ {"texto": "as", "inicio": 4.48, "fim": 4.56},
+ {"texto": "coordenadas.", "inicio": 4.64, "fim": 5.44}
+]
