@@ -16,6 +16,12 @@ Aprovado em 17/12/2026 com o demo `DemoLucio` (Reels). Todo vídeo novo parte de
   - micro-movimento das camadas do rosto.
 - Na pose, entram também `acentosFala()` (cabeça nas palavras de ênfase) e `reacaoTroca()` (squash na troca de expressão).
 
+## Corpo e poses
+- O braço tem cotovelo e as mãos ficam relaxadas, sem joinha fixo.
+- O pack tem 18 poses com mistura entre elas (`poseNoQuadro`).
+- A caminhada usa poses-chave (`andar` + `velocidadeAndar`).
+- Guia de uso: [`docs/poses.md`](poses.md).
+
 ## Voz
 | Item | Valor |
 |---|---|

@@ -22,7 +22,7 @@ Vídeos institucionais da Copel recriados em 3D estilizado. Referência atual: `
 | `cenario-luz` | Ambientes, luz, céu, névoa, materiais | `src/cenario`, `LUZ/PALETA/NEVOA` em `src/estilo/tema.ts` |
 | `numeros` | Contadores, formatação pt-BR, UI de texto/progresso | `src/numeros` |
 | `rostos` | Expressões (decal) e lip flap | `src/rostos`, `scripts/slice_expressions.py`, `public/expressions` |
-| `movimentos` | Poses e animação dos personagens | `src/movimentos` |
+| `movimentos` | Poses e animação dos personagens (pack + caminhada, ver `docs/poses.md`) | `src/movimentos` |
 | `camera` | Planos, keyframes, lente e profundidade de campo | `src/camera`, `LENTE/DOF` em `src/estilo/tema.ts` |
 
 Fluxo por cena: decupagem → coordenador define a cena em `src/cenas/` → `forma` entrega assets → `cenario-luz` monta o ambiente → `movimentos` + `rostos` atuam o personagem → `camera` enquadra → `numeros` sobrepõe UI → coordenador sincroniza áudio e valida render.

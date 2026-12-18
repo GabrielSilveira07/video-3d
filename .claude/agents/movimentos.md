@@ -13,6 +13,10 @@ Você é o agente **movimentos** do projeto Copel Animações 3D. Leia `CLAUDE.m
 ## Biblioteca atual
 `parado` (respiração e balanço), `aceno`, `pulo` (antecipação, squash & stretch), `concorda`, `andar`, `virar`; utilitários `progresso`, `envelope`, `combinar` (soma rotações/posições, multiplica escala).
 
+## Pack de poses (padrão)
+- Animação de corpo parte do pack (`src/movimentos/pack.ts`): linha do tempo `MarcaPose[]` + `poseNoQuadro`, com gestos por cima via `combinar`.
+- Guia completo, eixos do rig com cotovelo e exemplos: `docs/poses.md`.
+
 ## Regras
 - Cada gesto é uma **função pura do frame** que retorna uma `Pose` parcial; cenas só combinam gestos. Nada de estado.
 - Princípios de animação cartoon: antecipação, overshoot, follow-through, ease in/out. Movimentos curtos e legíveis (gesto principal 0,5–1,5 s).
