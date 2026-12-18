@@ -21,7 +21,6 @@ import { Cena3D } from "../Cena3D";
 export const BLOCO01_DURACAO = 270; // 9 s
 const FPS = 30;
 const COM_AUDIO = false; // ligar quando os valores forem definidos e o áudio aprovado
-const RASCUNHO = false;
 
 // Valores pendentes (null = "—"): preencher quando o usuário informar
 const TEMPO_ATIVIDADE_H: number | null = null;
@@ -40,7 +39,8 @@ const FIM_FALA = INICIO_FALA + Math.round(FALA.palavras[FALA.palavras.length - 1
 
 const LUCIO = PONTOS_ESCRITORIO.centro;
 
-export const Bloco01: React.FC = () => {
+/** `rascunho`: sem pós-processamento, só para conferência (render com --props='{"rascunho":true}'). */
+export const Bloco01: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const PLANOS = usePlanos();
@@ -78,7 +78,7 @@ export const Bloco01: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: PALETA.paredeInterna }}>
-      <Cena3D camera={camera} foco={[0, 1.25, 0]} clima="interno" rascunho={RASCUNHO}>
+      <Cena3D camera={camera} foco={[0, 1.25, 0]} clima="interno" rascunho={rascunho}>
         <Escritorio />
         <Lucio pose={pose} rosto={rosto} posicao={LUCIO} />
       </Cena3D>
