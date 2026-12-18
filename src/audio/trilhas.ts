@@ -4,6 +4,7 @@
  * o link gerado (host elevenlabsusercontent.com) para public/audio/<id>.mp3.
  */
 import lucioOlaPalavras from "./lucio_ola.palavras.json";
+import parte1Bloco03Palavras from "./parte1_bloco03.palavras.json";
 
 /** Timestamp de palavra retornado pelo ElevenLabs (segundos, relativos ao início do áudio). */
 export type Palavra = { texto: string; inicio: number; fim: number };
@@ -26,6 +27,13 @@ export const FALAS = {
     arquivo: "audio/lucio_ola.mp3",
     palavras: lucioOlaPalavras,
     texto: "[cheerful] Oi! Eu sou o Lúcio, da Copel. Hoje eu vou te mostrar os números do projeto!",
+    vozId: VOZ_LUCIO,
+    modelo: "eleven_v4",
+  },
+  parte1Bloco03: {
+    arquivo: "audio/parte1_bloco03.mp3",
+    palavras: parte1Bloco03Palavras,
+    texto: "[cheerful] Ainda faltou? Bora pra campo! O projetista vai até o local e levanta as coordenadas.",
     vozId: VOZ_LUCIO,
     modelo: "eleven_v4",
   },

@@ -5,6 +5,7 @@ import { FONTE, FORMATOS, VIDEO } from "./estilo/tema";
 import { PREVIEW_DURACAO, PreviewPreset } from "./cenas/PreviewPresets";
 import { PACK_DURACAO, PackPoses } from "./cenas/PackPoses";
 import { TESTE_DURACAO, TesteAnimacoes } from "./cenas/TesteAnimacoes";
+import { BLOCO03_DURACAO, Bloco03 } from "./cenas/parte1/Bloco03";
 import { CHAVES_DURACAO, CicloAndarChaves, CicloAndarPreview, PREVIEW_ANDAR } from "./cenas/CicloAndar";
 
 // Fonte empacotada em public/fonts (render offline e determinístico; o Chrome do render não acessa a web)
@@ -42,6 +43,7 @@ export const Root: React.FC = () => (
         height={VIDEO.altura}
       />
     ))}
+    <Composition id="Parte1-Bloco03" component={Bloco03} defaultProps={{ rascunho: false }} durationInFrames={BLOCO03_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
     <Composition id="PackPoses" component={PackPoses} durationInFrames={PACK_DURACAO} fps={VIDEO.fps} width={900} height={1200} />
     <Composition id="AndarChavesLateral" component={CicloAndarChaves} defaultProps={{ vista: "lateral" as const }} durationInFrames={CHAVES_DURACAO} fps={VIDEO.fps} width={700} height={900} />
     <Composition id="AndarChaves34" component={CicloAndarChaves} defaultProps={{ vista: "tres_quartos" as const }} durationInFrames={CHAVES_DURACAO} fps={VIDEO.fps} width={700} height={900} />
