@@ -5,6 +5,7 @@ import { FONTE, FORMATOS, VIDEO } from "./estilo/tema";
 import { PREVIEW_DURACAO, PreviewPreset } from "./cenas/PreviewPresets";
 import { PACK_DURACAO, PackPoses } from "./cenas/PackPoses";
 import { TESTE_DURACAO, TesteAnimacoes } from "./cenas/TesteAnimacoes";
+import { BLOCO02_DURACAO, Bloco02 } from "./cenas/parte1/Bloco02";
 import { BLOCO03_DURACAO, Bloco03 } from "./cenas/parte1/Bloco03";
 import { CHAVES_DURACAO, CicloAndarChaves, CicloAndarPreview, PREVIEW_ANDAR } from "./cenas/CicloAndar";
 
@@ -49,5 +50,8 @@ export const Root: React.FC = () => (
     <Composition id="AndarChaves34" component={CicloAndarChaves} defaultProps={{ vista: "tres_quartos" as const }} durationInFrames={CHAVES_DURACAO} fps={VIDEO.fps} width={700} height={900} />
     <Composition id="AndarPreview" component={CicloAndarPreview} durationInFrames={PREVIEW_ANDAR} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
     <Composition id="TesteAnimacoes" component={TesteAnimacoes} durationInFrames={TESTE_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
+    {/* Parte 1 "Como é hoje" */}
+    <Composition id="Parte1-Bloco02" component={Bloco02} defaultProps={{ rascunho: false }} durationInFrames={BLOCO02_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
+    <Composition id="Parte1-Bloco02-rascunho" component={Bloco02} defaultProps={{ rascunho: true }} durationInFrames={BLOCO02_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
   </>
 );
