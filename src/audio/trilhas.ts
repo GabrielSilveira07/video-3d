@@ -5,6 +5,7 @@
  */
 import lucioOlaPalavras from "./lucio_ola.palavras.json";
 import parte1Bloco01Palavras from "./parte1_bloco01.palavras.json";
+import parte1Bloco02Palavras from "./parte1_bloco02.palavras.json";
 import parte1Bloco03Palavras from "./parte1_bloco03.palavras.json";
 
 /** Timestamp de palavra retornado pelo ElevenLabs (segundos, relativos ao início do áudio). */
@@ -35,6 +36,13 @@ export const FALAS = {
     arquivo: "audio/parte1_bloco01.mp3",
     palavras: parte1Bloco01Palavras,
     texto: "[cheerful] Todo protocolo começa aqui, na Análise técnica. Se tiver todas as informações, o Elaborador resolve sozinho!",
+    vozId: VOZ_LUCIO,
+    modelo: "eleven_v4",
+  },
+  parte1Bloco02: {
+    arquivo: "audio/parte1_bloco02.mp3",
+    palavras: parte1Bloco02Palavras,
+    texto: "[cheerful] Faltou informação? Então ele vai pro BackOffice. O BackOffice liga pro cliente e busca as coordenadas.",
     vozId: VOZ_LUCIO,
     modelo: "eleven_v4",
   },

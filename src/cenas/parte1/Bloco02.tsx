@@ -1,19 +1,20 @@
 /**
  * PARTE 1 · BLOCO 2 · BackOffice (9,5–20 s do roteiro).
  * "Faltou informação?" → Lúcio anda da sala 1 (Análise técnica) até a sala 2 (BackOffice) do prédio
- * em corte → título, cartão de h.h e selo GANHO. Sem fala por enquanto (áudio entra quando os valores
- * estiverem fechados). Começa e termina em `neutro` (pose e expressão), plano `inteiro`.
+ * em corte → título, cartão de h.h e selo GANHO. Fala do Lúcio (FALAS.parte1Bloco02) com lip sync. Começa e termina em `neutro` (pose e expressão), plano `inteiro`.
  */
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { FALAS } from "../../audio/trilhas";
 import { usePlanos } from "../../camera/camera";
 import { Escritorio, PONTOS_ESCRITORIO } from "../../cenario/presets/Escritorio";
 import { PALETA } from "../../estilo/tema";
 import { poseNoQuadro, type MarcaPose } from "../../movimentos/pack";
-import { andar, combinar, parado, reacaoTroca, velocidadeAndar } from "../../movimentos/poses";
+import { acentosFala, andar, combinar, parado, reacaoTroca, velocidadeAndar } from "../../movimentos/poses";
 import { BalaoPergunta, CartaoHH, SeloGanho, Titulo, TrilhaEtapas, type LinhaHH } from "../../numeros/Parte1UI";
 import { Lucio } from "../../personagens/Lucio";
 import { rostoNoQuadro } from "../../rostos/animacao";
 import { quadrosDesdeTroca } from "../../rostos/expressoes";
+import { palavrasEnfase } from "../../rostos/fala";
 import { Cena3D } from "../Cena3D";
 
 export const BLOCO02_DURACAO = 315; // 10,5 s
@@ -47,6 +48,8 @@ const xLucio = (frame: number, fps: number) => {
 };
 
 // Marcas
+const FALA = FALAS.parte1Bloco02;
+const INICIO_FALA = 6; // "Faltou informação?" junto com o balão
 const BALAO = 8;
 const TITULO = CHEGA + 4;
 const CARTAO = CHEGA + 22;
@@ -75,7 +78,8 @@ export const Bloco02: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
     { de: SELO + 4, expressao: "rindo" },
     { de: VOLTA, expressao: "neutro" },
   ];
-  const rosto = rostoNoQuadro(frame, fps, { marcas: marcasRosto });
+  const rosto = rostoNoQuadro(frame, fps, { marcas: marcasRosto, fala: { fala: FALA, inicio: INICIO_FALA, humor: "feliz" } });
+  const enfases = palavrasEnfase(FALA).map((p) => INICIO_FALA + Math.round(p.inicio * fps));
 
   // Giro: 0 → +90° (de frente para +X) antes de andar; volta para a câmera ao chegar
   const rotY = interpolate(frame, [VIRA, VIRA + 10, CHEGA - 4, CHEGA + 8], [0, Math.PI / 2, Math.PI / 2, 0], {
@@ -86,6 +90,7 @@ export const Bloco02: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
     parado(frame, fps),
     andar(frame, { inicio: ANDA, duracao: ANDA_DUR, passosPorSegundo: PPS, animo: 1.1 }),
     reacaoTroca(frame, quadrosDesdeTroca(frame, marcasRosto)),
+    acentosFala(frame, enfases),
   );
   const pos: [number, number, number] = [xLucio(frame, fps), 0, SALA1[2]];
 
@@ -123,6 +128,9 @@ export const Bloco02: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
       <Titulo destaque="BackOffice:" resto="contato com o cliente" inicio={TITULO} y={10} />
       <CartaoHH setor="BackOffice" linhas={linhas} inicio={CARTAO} y={22} />
       <SeloGanho base="h.h do Analista + BackOffice" valor={VALORES.ganho} inicio={SELO} />
+      <Sequence from={INICIO_FALA}>
+        <Audio src={staticFile(FALA.arquivo)} />
+      </Sequence>
     </AbsoluteFill>
   );
 };
