@@ -23,18 +23,20 @@ const usePop = (inicio: number, fim?: number) => {
 };
 
 export const ETAPAS = ["Análise técnica", "BackOffice", "Viabilidade em campo", "Fábrica de projetos"];
+/** Trilha estendida dos blocos 5 e 6. */
+export const ETAPAS_6 = [...ETAPAS, "Obras do PO", "Melhorias de BT"];
 
 /** Trilha no topo: concluídas em verde com check, atual em amarelo. */
-export const TrilhaEtapas: React.FC<{ atual: number }> = ({ atual }) => (
+export const TrilhaEtapas: React.FC<{ atual: number; etapas?: string[] }> = ({ atual, etapas = ETAPAS }) => (
   <div style={{ position: "absolute", top: 40, left: 60, right: 60, display: "flex", justifyContent: "space-between", ...fonte }}>
     <div style={{ position: "absolute", top: 28, left: 60, right: 60, height: 6, background: "rgba(255,255,255,0.55)", borderRadius: 3 }} />
-    <div style={{ position: "absolute", top: 28, left: 60, width: `calc((100% - 120px) * ${(atual - 1) / (ETAPAS.length - 1)})`, height: 6, background: PALETA.verde, borderRadius: 3 }} />
-    {ETAPAS.map((nome, i) => {
+    <div style={{ position: "absolute", top: 28, left: 60, width: `calc((100% - 120px) * ${(atual - 1) / (etapas.length - 1)})`, height: 6, background: PALETA.verde, borderRadius: 3 }} />
+    {etapas.map((nome, i) => {
       const n = i + 1;
       const feita = n < atual;
       const cor = feita ? PALETA.verde : n === atual ? PALETA.amarelo : PALETA.branco;
       return (
-        <div key={nome} style={{ width: 140, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, zIndex: 1 }}>
+        <div key={nome} style={{ width: etapas.length > 4 ? 120 : 140, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, zIndex: 1 }}>
           <div style={{ width: 62, height: 62, borderRadius: 31, background: cor, color: feita ? PALETA.branco : PALETA.texto, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, boxShadow: sombra }}>
             {feita ? "✓" : n}
           </div>
@@ -104,7 +106,7 @@ export const CartaoCusto: React.FC<{ titulo: string; linhas: LinhaCusto[]; rodap
 };
 
 /** Selo verde de GANHO no rodapé. */
-export const SeloGanho: React.FC<{ base: string; valor: number | null; detalhe?: string; inicio: number; fim?: number }> = ({ base, valor, detalhe, inicio, fim }) => {
+export const SeloGanho: React.FC<{ base: string; valor: number | null; detalhe?: string; inicio: number; fim?: number; unidade?: Unidade }> = ({ base, valor, detalhe, inicio, fim, unidade }) => {
   const p = usePop(inicio, fim);
   if (p <= 0) return null;
   return (
@@ -112,7 +114,7 @@ export const SeloGanho: React.FC<{ base: string; valor: number | null; detalhe?:
       <div style={{ fontSize: 26, letterSpacing: 2, opacity: 0.9 }}>COM O ELABORADOR</div>
       <div style={{ fontSize: 64, lineHeight: 1.05 }}>GANHO</div>
       <div style={{ fontSize: 26, opacity: 0.9 }}>{base}</div>
-      <div style={{ fontSize: 58, lineHeight: 1.15 }}><Valor valor={valor} inicio={inicio + 6} /></div>
+      <div style={{ fontSize: 58, lineHeight: 1.15 }}><Valor valor={valor} inicio={inicio + 6} unidade={unidade} /></div>
       {detalhe && <div style={{ fontSize: 28 }}>{detalhe}</div>}
     </div>
   );

@@ -10,7 +10,7 @@ import { Escritorio, PONTOS_ESCRITORIO } from "../../cenario/presets/Escritorio"
 import { PALETA } from "../../estilo/tema";
 import { poseNoQuadro, type MarcaPose } from "../../movimentos/pack";
 import { acentosFala, andar, combinar, parado, reacaoTroca, velocidadeAndar } from "../../movimentos/poses";
-import { BalaoPergunta, CartaoHH, SeloGanho, Titulo, TrilhaEtapas, type LinhaHH } from "../../numeros/Parte1UI";
+import { Balao, CartaoCusto, SeloGanho, Titulo, TrilhaEtapas, type LinhaCusto } from "../../numeros/UIParte1";
 import { Lucio } from "../../personagens/Lucio";
 import { rostoNoQuadro } from "../../rostos/animacao";
 import { quadrosDesdeTroca } from "../../rostos/expressoes";
@@ -24,7 +24,7 @@ const VALORES = {
   tempoAtividade: 27, // h (confirmar unidade)
   horaAnalista: 84, // R$/h
   horaBackOffice: 84 as number | null, // R$/h
-  ganho: "— h",
+  ganho: null as number | null, // h
 };
 
 // Prédio em corte: sala 2 é outro Escritório deslocado em X (paredes encostadas)
@@ -107,10 +107,10 @@ export const Bloco02: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
   ];
   const foco: [number, number, number] = [pos[0], 1.25, pos[2]];
 
-  const linhas: LinhaHH[] = [
-    { rotulo: "Tempo na atividade", valor: VALORES.tempoAtividade, sufixo: "h" },
-    { rotulo: "Hora do Analista", valor: VALORES.horaAnalista, prefixo: "R$ ", sufixo: "/h" },
-    { rotulo: "Hora do BackOffice", valor: VALORES.horaBackOffice, prefixo: "R$ ", sufixo: "/h" },
+  const linhas: LinhaCusto[] = [
+    { rotulo: "Tempo na atividade", valor: VALORES.tempoAtividade, de: CARTAO + 8, unidade: "h" },
+    { rotulo: "Hora do Analista (/h)", valor: VALORES.horaAnalista, de: CARTAO + 18 },
+    { rotulo: "Hora do BackOffice (/h)", valor: VALORES.horaBackOffice, de: CARTAO + 28 },
   ];
 
   return (
@@ -123,11 +123,11 @@ export const Bloco02: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
         <Lucio pose={pose} rosto={rosto} posicao={pos} rotacaoY={rotY} />
       </Cena3D>
 
-      <TrilhaEtapas atual={2} trocaEm={CHEGA - 10} />
-      <BalaoPergunta texto="Faltou informação?" inicio={BALAO} saida={ANDA + 20} y={24} />
-      <Titulo destaque="BackOffice:" resto="contato com o cliente" inicio={TITULO} y={10} />
-      <CartaoHH setor="BackOffice" linhas={linhas} inicio={CARTAO} y={22} />
-      <SeloGanho base="h.h do Analista + BackOffice" valor={VALORES.ganho} inicio={SELO} />
+      <TrilhaEtapas atual={frame >= CHEGA - 10 ? 2 : 1} />
+      <Balao texto="Faltou informação?" inicio={BALAO} fim={ANDA + 20} />
+      <Titulo partes={[{ t: "BackOffice:", destaque: true }, { t: " contato com o cliente" }]} inicio={TITULO} />
+      <CartaoCusto titulo="BackOffice" linhas={linhas} inicio={CARTAO} />
+      <SeloGanho base="h.h do Analista + BackOffice" valor={VALORES.ganho} unidade="h" inicio={SELO} />
       <Sequence from={INICIO_FALA}>
         <Audio src={staticFile(FALA.arquivo)} />
       </Sequence>

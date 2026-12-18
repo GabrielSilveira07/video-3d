@@ -10,18 +10,17 @@ import { Urbano } from "../../cenario/presets/Urbano";
 import { PALETA } from "../../estilo/tema";
 import { poseNoQuadro, type MarcaPose } from "../../movimentos/pack";
 import { combinar, parado, reacaoTroca } from "../../movimentos/poses";
-import { BalaoPergunta, CartaoHH, SeloGanho, Titulo, TrilhaEtapas, type LinhaHH } from "../../numeros/Parte1UI";
 import { Lucio } from "../../personagens/Lucio";
 import { rostoNoQuadro } from "../../rostos/animacao";
 import { quadrosDesdeTroca } from "../../rostos/expressoes";
 import { Cena3D } from "../Cena3D";
 import { EquipamentosPoste, EtiquetaEquip } from "./equipamentos";
-import { Clarao } from "../../numeros/UIParte1";
+import { Balao, CartaoCusto, Clarao, ETAPAS_6, SeloGanho, Titulo, TrilhaEtapas, type LinhaCusto } from "../../numeros/UIParte1";
 
 export const BLOCO05_DURACAO = 360; // 12 s
 
 /** Valores de tela: pendentes (null = "—"). */
-const VALORES = { tempoAtividade: null as number | null, horaPO: null as number | null, ganho: "— h" };
+const VALORES = { tempoAtividade: null as number | null, horaPO: null as number | null, ganho: null as number | null };
 
 // --- Tempos
 const BALAO = 6;
@@ -76,9 +75,9 @@ export const Bloco05: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
     P.inteiro(RUA_L, BLOCO05_DURACAO, 0),
   ];
   const naRua = frame >= RUA;
-  const linhas: LinhaHH[] = [
-    { rotulo: "Tempo na atividade", valor: VALORES.tempoAtividade, sufixo: "h" },
-    { rotulo: "Hora da equipe do PO", valor: VALORES.horaPO, prefixo: "R$ ", sufixo: "/h" },
+  const linhas: LinhaCusto[] = [
+    { rotulo: "Tempo na atividade", valor: VALORES.tempoAtividade, de: CARTAO + 8, unidade: "h" },
+    { rotulo: "Hora da equipe do PO (/h)", valor: VALORES.horaPO, de: CARTAO + 18 },
   ];
   const mostraEtiquetas = frame >= ETIQUETAS[0] && frame < DESCE + 6;
 
@@ -97,9 +96,9 @@ export const Bloco05: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
         </Cena3D>
       )}
 
-      <TrilhaEtapas total={6} atual={5} trocaEm={RUA} />
-      <BalaoPergunta texto="E quando precisa de obra?" inicio={BALAO} saida={RUA - 16} y={24} />
-      <Titulo destaque="Obras do PO:" resto="RA, BRT e SF6" inicio={TITULO} y={10} />
+      <TrilhaEtapas etapas={ETAPAS_6} atual={frame >= RUA ? 5 : 4} />
+      <Balao texto="E quando precisa de obra?" inicio={BALAO} fim={RUA - 16} />
+      <Titulo partes={[{ t: "Obras do PO:", destaque: true }, { t: " RA, BRT e SF6" }]} inicio={TITULO} />
       {mostraEtiquetas && (
         <>
           <EtiquetaEquip sigla="SF6" nome="Chave a gás SF6" inicio={ETIQUETAS[2]} x={74} y={22} />
@@ -107,8 +106,8 @@ export const Bloco05: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
           <EtiquetaEquip sigla="BRT" nome="Banco de reguladores" inicio={ETIQUETAS[1]} x={74} y={54} />
         </>
       )}
-      <CartaoHH setor="Obras do PO" linhas={linhas} inicio={CARTAO} y={22} />
-      <SeloGanho base="h.h da equipe do PO" valor={VALORES.ganho} inicio={SELO} />
+      <CartaoCusto titulo="Obras do PO" linhas={linhas} inicio={CARTAO} />
+      <SeloGanho base="h.h da equipe do PO" valor={VALORES.ganho} unidade="h" inicio={SELO} />
       <Clarao centro={RUA} />
     </AbsoluteFill>
   );

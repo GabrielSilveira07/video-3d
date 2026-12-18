@@ -5,7 +5,7 @@ Parte 1 ("Como é hoje"). Branch `bloco-05-obras-po`. Roteiro proposto e aprovad
 | Item | Valor |
 |---|---|
 | Composição | `Parte1-Bloco05` (final, a cargo do diretor) · `Parte1-Bloco05-rascunho` |
-| Código | `src/cenas/parte1/Bloco05.tsx` · equipamentos em `src/cenas/parte1/equipamentos.tsx` (novo) · UI de `src/numeros/Parte1UI.tsx` |
+| Código | `src/cenas/parte1/Bloco05.tsx` · equipamentos em `src/cenas/parte1/equipamentos.tsx` (novo) · UI de `src/numeros/UIParte1.tsx` |
 | Formato | 1080×1920, 30 fps, **360 frames (12 s)** |
 | Início / fim | pose `neutro` + expressão `neutro`. Começa na sala (plano `inteiro`), termina na rua junto ao poste (plano `inteiro`) |
 
@@ -35,3 +35,4 @@ Parte 1 ("Como é hoje"). Branch `bloco-05-obras-po`. Roteiro proposto e aprovad
 
 ## Histórico
 - v1: cena, equipamentos, UI e rascunho.
+- v2: UI migrada para `src/numeros/UIParte1.tsx`; trilha com 6 etapas via `ETAPAS_6` (não renderizado).

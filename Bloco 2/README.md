@@ -5,7 +5,7 @@ Parte 1 ("Como é hoje"), 9,5–20 s do roteiro. Branch `bloco-02-backoffice`.
 | Item | Valor |
 |---|---|
 | Composição | `Parte1-Bloco02` (final) · `Parte1-Bloco02-rascunho` (sem pós) |
-| Código | `src/cenas/parte1/Bloco02.tsx` · UI em `src/numeros/Parte1UI.tsx` (arquivo novo, reutilizável nos blocos 1–4) |
+| Código | `src/cenas/parte1/Bloco02.tsx` · UI em `src/numeros/UIParte1.tsx` (UI única da Parte 1) |
 | Formato | 1080×1920, 30 fps, **315 frames (10,5 s)** |
 | Áudio | sem fala por enquanto (gravar quando os valores estiverem fechados) |
 | Início / fim | pose `neutro` + expressão `neutro`, plano `inteiro` |
@@ -49,3 +49,4 @@ Para trocar: objeto `VALORES` no topo de `Bloco02.tsx`.
 - v1: cena, UI e composições; rascunho.
 - v2: começa e termina neutro (pose e expressão).
 - v3: hora do BackOffice R$ 84,00/h; render final.
+- v4: UI migrada para `src/numeros/UIParte1.tsx` (não renderizado).
