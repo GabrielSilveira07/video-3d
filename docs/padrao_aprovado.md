@@ -3,9 +3,11 @@
 Aprovado em 17/12/2026 com o demo `DemoLucio` (Reels). Todo vídeo novo parte deste padrão. Para mudar qualquer item, é preciso aprovação explícita. A versão de referência no git é a branch `padrao-v1`, um retrato congelado do padrão. A `main` continua evoluindo.
 
 ## Personagem
-- **Modelo:** Lúcio (`public/models/lucio.glb`, gerado por `scripts/build_lucio.py`), com 1,76 m de altura.
-- **Equipamento:** capacete branco com verniz e emblema laranja, e óculos de proteção envolventes na altura dos olhos, com aro preto, separados do capacete.
-- **Roupa:** macacão azul com faixas refletivas, luvas brancas e botas.
+- **Modelo:** Lúcio (`public/models/lucio.glb`, gerado por `scripts/build_lucio.py`), com 1,76 m de altura. Revisão de acabamento aprovada em 18/12/2026 (pivôs inalterados).
+- **Equipamento:** capacete branco com verniz, emblema laranja, pala frontal e nervura central; jugular preta descendo pela lateral até o queixo; óculos de proteção envolventes na altura dos olhos, com aro preto, separados do capacete.
+- **Roupa:** macacão azul com silhueta lisa e detalhes em textura (`scripts/textura_uniforme.py` → `blender/texturas/`): zíper, costuras, bolsos com lapela, cinto com fivela, faixa refletiva no peito e pala nas costas. Membros afunilados com trama de tecido e faixas refletivas em relevo leve. Regra: detalhe de roupa vai para a textura, não para a geometria.
+- **Mãos:** luvas brancas em peça única (remesh em voxel), com cano, palma, quatro dedos levemente curvados e polegar.
+- **Botas:** pretas, com cano, biqueira e sola separada.
 - **Rosto:** decal do kit de 50 expressões, em duas camadas (olhos/sobrancelhas e boca). As bordas são limpas, sem halo.
 
 ## Rosto animado
@@ -37,7 +39,7 @@ Constantes no código: `VOZ_LUCIO`, `MODELO_VOZ` e `TOM_LUCIO` em `src/audio/tri
 - **Luz:** suave, com hemisférica 1,0, chave 2,4 (em [8, 5,2, 5], cor quente), preenchimento 0,85 e contorno 1,7. Sombra PCF com raio 6 e intensidade 0,7.
 - **Reflexos:** mapa em gradiente com intensidade 0,22. Não usar RoomEnvironment/PMREM de cena, porque apaga as sombras.
 - **Chão:** usa `meshLambertMaterial`, que não recebe reflexos e mantém a sombra legível.
-- **Materiais:** acabamentos em `src/estilo/materiais.ts`: verniz no capacete, tecido no macacão e borracha na bota.
+- **Materiais:** acabamentos em `src/estilo/materiais.ts`: verniz no capacete, tecido no macacão e no uniforme, e borracha na bota e na sola.
 - **Cenário:** texturas procedurais de gramado e calçada, low-poly flat nas árvores.
 - **Lente:** profundidade de campo no assunto (bokeh 4,6), névoa levemente azulada, N8AO (oclusão de ambiente), bloom leve nas áreas claras, SMAA, tone mapping neutro, vinheta leve e granulação fina de filme determinística (`FILME`).
 - **Céu e sol:** gradiente em três faixas, com sol e halo na direção da luz chave. A luz é de fim de tarde (baixa, quente, sombras longas).
