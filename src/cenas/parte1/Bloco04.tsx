@@ -126,11 +126,12 @@ export const Bloco04: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
         titulo="Fábrica de projetos"
         inicio={CARTAO}
         linhas={[
-          { rotulo: `Projeto hoje (${HOJE.minutos} min)`, valor: HOJE.valor, de: CARTAO + 6 },
-          { rotulo: `Com o Elaborador (${ELABORADOR.minutos} min)`, valor: ELABORADOR.valor, de: CARTAO + 26 },
+          { rotulo: "Fábrica de Projetos", valor: 148.69, de: CARTAO + 6 },
+          { rotulo: "Etapas anteriores", valor: 235.04, de: CARTAO + 16 },
+          { rotulo: "Por protocolo", valor: 383.73, de: CARTAO + 26, total: true },
         ]}
       />
-      <SeloGanho base="Projeto com o Elaborador" valor={GANHO} detalhe="por projeto (−55 min, −68,75%)" inicio={SELO} />
+      <SeloGanho base="Projeto com o Elaborador" valor={383.73} detalhe="por protocolo × 3.037" inicio={SELO} />
       <Sequence from={75}>
         <Audio src={staticFile(FALAS.parte1Bloco04.arquivo)} />
       </Sequence>

@@ -142,12 +142,12 @@ export const Bloco03: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
         fim={VOLTA - 12}
         linhas={[
           { rotulo: "Viabilidade de Campo", valor: 189.81, de: CARTAO + 6 },
-          { rotulo: "Projeto com o Elaborador", valor: 46.46, de: CARTAO + 18 },
-          { rotulo: "Por protocolo", valor: 236.27, de: CARTAO + 34, total: true },
+          { rotulo: "BackOffice + Análise técnica", valor: 45.23, de: CARTAO + 18 },
+          { rotulo: "Por protocolo", valor: 235.04, de: CARTAO + 34, total: true },
         ]}
         rodape="hoje: R$ 338,50"
       />
-      <SeloGanho base="Viabilidade de Campo + Elaborador" valor={102.23} detalhe="por protocolo (−30,2%)" inicio={SELO} fim={BLOCO03_DURACAO - 20} />
+      <SeloGanho base="Viabilidade de Campo + Elaborador" valor={103.46} detalhe="por protocolo × 5.062" inicio={SELO} fim={BLOCO03_DURACAO - 20} />
       <Clarao centro={RUA} />
       <Clarao centro={VOLTA} />
 

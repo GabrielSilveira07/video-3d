@@ -108,9 +108,9 @@ export const Bloco02: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
   const foco: [number, number, number] = [pos[0], 1.25, pos[2]];
 
   const linhas: LinhaCusto[] = [
-    { rotulo: "Tempo na atividade", valor: VALORES.tempoAtividade, de: CARTAO + 8, unidade: "h" },
-    { rotulo: "Hora do Analista (/h)", valor: VALORES.horaAnalista, de: CARTAO + 18 },
-    { rotulo: "Hora do BackOffice (/h)", valor: VALORES.horaBackOffice, de: CARTAO + 28 },
+    { rotulo: "Levantamento BackOffice", valor: 27.0, de: CARTAO + 8 },
+    { rotulo: "Análise técnica", valor: 18.23, de: CARTAO + 18 },
+    { rotulo: "Por protocolo", valor: 45.23, de: CARTAO + 28, total: true },
   ];
 
   return (
@@ -127,7 +127,7 @@ export const Bloco02: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
       <Balao texto="Faltou informação?" inicio={BALAO} fim={ANDA + 20} />
       <Titulo partes={[{ t: "BackOffice:", destaque: true }, { t: " contato com o cliente" }]} inicio={TITULO} />
       <CartaoCusto titulo="BackOffice" linhas={linhas} inicio={CARTAO} />
-      <SeloGanho base="h.h do Analista + BackOffice" valor={VALORES.ganho} unidade="h" inicio={SELO} />
+      <SeloGanho base="BackOffice com o Elaborador" valor={293.27} detalhe="por protocolo × 6.074" inicio={SELO} />
       <Sequence from={INICIO_FALA}>
         <Audio src={staticFile(FALA.arquivo)} />
       </Sequence>

@@ -23,9 +23,6 @@ const FPS = 30;
 const COM_AUDIO = true; // ligar quando os valores forem definidos e o áudio aprovado
 
 // Valores pendentes (null = "—"): preencher quando o usuário informar
-const TEMPO_ATIVIDADE_H: number | null = null;
-const VALOR_HORA_ANALISTA: number | null = null;
-const GANHO: number | null = null;
 
 const FALA = FALAS.parte1Bloco01;
 const INICIO_FALA = 15;
@@ -88,11 +85,10 @@ export const Bloco01: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
         titulo="Análise técnica"
         inicio={INFORMACOES - 6}
         linhas={[
-          { rotulo: "Tempo na atividade", valor: TEMPO_ATIVIDADE_H, unidade: "h", de: INFORMACOES + 2 },
-          { rotulo: "Valor/Hora Analista", valor: VALOR_HORA_ANALISTA, unidade: "R$", de: INFORMACOES + 10 },
+          { rotulo: "Por protocolo", valor: 18.23, de: INFORMACOES + 2, total: true },
         ]}
       />
-      <SeloGanho base="hora do Analista" valor={GANHO} detalhe="por protocolo" inicio={SOZINHO} />
+      <SeloGanho base="Análise técnica com o Elaborador" valor={320.27} detalhe="por protocolo × 6.074" inicio={SOZINHO} />
       {COM_AUDIO && (
         <Sequence from={INICIO_FALA}>
           <Audio src={staticFile(FALA.arquivo)} />
