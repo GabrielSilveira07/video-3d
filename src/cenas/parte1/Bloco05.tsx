@@ -16,7 +16,7 @@ import { rostoNoQuadro } from "../../rostos/animacao";
 import { quadrosDesdeTroca } from "../../rostos/expressoes";
 import { Cena3D } from "../Cena3D";
 import { EquipamentosPoste, EtiquetaEquip } from "./equipamentos";
-import { Clarao } from "./ui";
+import { Clarao } from "../../numeros/UIParte1";
 
 export const BLOCO05_DURACAO = 360; // 12 s
 
