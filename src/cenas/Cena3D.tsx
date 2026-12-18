@@ -13,8 +13,9 @@ export const Cena3D: React.FC<{
   camera: QuadroCamera[];
   foco: Vec3; // ponto em foco (normalmente a cabeça do personagem)
   clima?: Clima; // "externo" (urbano/rural) ou "interno" (escritório)
+  rascunho?: boolean; // sem pós-processamento: render rápido para testes (não usar em entrega)
   children: React.ReactNode;
-}> = ({ camera, foco, clima = "externo", children }) => {
+}> = ({ camera, foco, clima = "externo", rascunho = false, children }) => {
   const { width, height } = useVideoConfig();
   return (
     <ThreeCanvas
@@ -28,7 +29,7 @@ export const Cena3D: React.FC<{
       <Ambiente clima={clima} />
       <CameraRig quadros={camera} />
       {children}
-      <Lente foco={foco} />
+      {!rascunho && <Lente foco={foco} />}
     </ThreeCanvas>
   );
 };

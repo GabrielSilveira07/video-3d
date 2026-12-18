@@ -1,11 +1,12 @@
 /**
  * Vídeo de teste (sem som) de todas as animações: pack de poses em sequência com transição suave,
  * caminhada, aceno, pulo, concordar e fala com lip sync. Rótulo mostra o que está tocando.
+ * Modo rascunho (sem pós-processamento, cenário neutro) para render rápido.
  */
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { FALAS } from "../audio/trilhas";
 import { usePlanos } from "../camera/camera";
-import { PONTOS_URBANO, Urbano } from "../cenario/presets/Urbano";
+import { PONTOS_URBANO } from "../cenario/presets/Urbano";
 import { FONTE, PALETA } from "../estilo/tema";
 import { NOMES_POSES, poseNoQuadro, type MarcaPose, type NomePose } from "../movimentos/pack";
 import { acentosFala, aceno, andar, combinar, concorda, parado, pulo, reacaoTroca, velocidadeAndar } from "../movimentos/poses";
@@ -78,8 +79,11 @@ export const TesteAnimacoes: React.FC = () => {
   const camera = [PLANOS.inteiro(alvo, 0, 0.8)];
   return (
     <AbsoluteFill style={{ backgroundColor: PALETA.ceuHorizonte }}>
-      <Cena3D camera={camera} foco={[pos[0], 1.2, pos[2]]}>
-        <Urbano />
+      <Cena3D camera={camera} foco={[pos[0], 1.2, pos[2]]} rascunho>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <planeGeometry args={[60, 60]} />
+          <meshLambertMaterial color={PALETA.palco} />
+        </mesh>
         <Lucio pose={pose} rosto={rosto} posicao={pos} />
       </Cena3D>
       <div style={{ position: "absolute", top: 90, width: "100%", textAlign: "center" }}>
