@@ -15,7 +15,7 @@ import { quadrosDesdeTroca, type MarcaExpressao } from "../rostos/expressoes";
 import { palavrasEnfase } from "../rostos/fala";
 import { Cena3D } from "./Cena3D";
 
-const SEGURA = 42; // frames por pose
+const SEGURA = 30; // frames por pose
 const INTRO = 20;
 const EXPRESSAO_DA_POSE: Partial<Record<NomePose, string>> = {
   confiante: "convencido", explicando: "feliz", apontando: "sorriso", apontando_cima: "surpreso", apresentando: "alegre",
