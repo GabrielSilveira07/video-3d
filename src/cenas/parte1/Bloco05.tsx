@@ -18,7 +18,7 @@ import { acentosFala } from "../../movimentos/poses";
 import { quadrosDesdeTroca } from "../../rostos/expressoes";
 import { Cena3D } from "../Cena3D";
 import { EquipamentosPoste, EtiquetaEquip } from "./equipamentos";
-import { Balao, CartaoCusto, Clarao, ETAPAS_6, SeloGanho, Titulo, TrilhaEtapas, type LinhaCusto } from "../../numeros/UIParte1";
+import { Balao, CartaoCusto, Clarao, ETAPAS_6, SeloFuturo, SeloGanho, Titulo, TrilhaEtapas, type LinhaCusto } from "../../numeros/UIParte1";
 
 export const BLOCO05_DURACAO = 360; // 12 s
 
@@ -111,8 +111,7 @@ export const Bloco05: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
           <EtiquetaEquip sigla="BRT" nome="Banco de reguladores" inicio={ETIQUETAS[1]} x={74} y={54} />
         </>
       )}
-      <CartaoCusto titulo="Obras do PO" linhas={linhas} inicio={CARTAO} />
-      <SeloGanho base="h.h da equipe do PO" valor={VALORES.ganho} unidade="h" inicio={SELO} />
+      <SeloFuturo texto="com o White Rabbit" inicio={CARTAO} />
       <Clarao centro={RUA} />
       <Sequence from={6}>
         <Audio src={staticFile(FALAS.parte1Bloco05.arquivo)} />

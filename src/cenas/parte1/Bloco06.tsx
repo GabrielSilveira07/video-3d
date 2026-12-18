@@ -11,7 +11,7 @@ import { PONTOS_URBANO, Urbano } from "../../cenario/presets/Urbano";
 import { PALETA } from "../../estilo/tema";
 import { poseNoQuadro } from "../../movimentos/pack";
 import { acentosFala, combinar, parado, reacaoTroca } from "../../movimentos/poses";
-import { CartaoCusto, ETAPAS_6, SeloGanho, Titulo, TrilhaEtapas } from "../../numeros/UIParte1";
+import { CartaoCusto, ETAPAS_6, SeloFuturo, SeloGanho, Titulo, TrilhaEtapas } from "../../numeros/UIParte1";
 import { Lucio } from "../../personagens/Lucio";
 import { rostoNoQuadro } from "../../rostos/animacao";
 import { quadrosDesdeTroca } from "../../rostos/expressoes";
@@ -83,16 +83,7 @@ export const Bloco06: React.FC<{ rascunho?: boolean }> = ({ rascunho = false }) 
       </Cena3D>
       <TrilhaEtapas etapas={ETAPAS_6} atual={6} />
       <Titulo partes={[{ t: "Melhorias de " }, { t: "BT", destaque: true }, { t: ": troca do TR" }]} inicio={FALA + 10} />
-      <CartaoCusto
-        titulo="Melhorias de BT"
-        inicio={CARTAO}
-        linhas={[
-          { rotulo: "Tempo na atividade", valor: null, unidade: "h", de: CARTAO + 6 },
-          { rotulo: "Custo hoje", valor: null, unidade: "R$", de: CARTAO + 14 },
-          { rotulo: "Com o Elaborador", valor: null, unidade: "R$", de: CARTAO + 22 },
-        ]}
-      />
-      <SeloGanho base="Troca do TR" valor={null} inicio={SELO} />
+      <SeloFuturo texto="com o White Rabbit" inicio={CARTAO} />
       <Sequence from={FALA}>
         <Audio src={staticFile(fala.arquivo)} />
       </Sequence>

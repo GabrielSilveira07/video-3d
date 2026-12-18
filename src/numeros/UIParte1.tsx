@@ -120,6 +120,19 @@ export const SeloGanho: React.FC<{ base: string; valor: number | null; detalhe?:
   );
 };
 
+/** Selo de função futura (sem dados): etapa que poderá ser coberta pelo White Rabbit. */
+export const SeloFuturo: React.FC<{ texto: string; inicio: number; fim?: number }> = ({ texto, inicio, fim }) => {
+  const p = usePop(inicio, fim);
+  if (p <= 0) return null;
+  return (
+    <div style={{ position: "absolute", bottom: 110, left: "50%", transform: `translateX(-50%) scale(${p}) rotate(${(1 - p) * 6}deg)`, background: PALETA.marinho, color: PALETA.branco, borderRadius: 26, padding: "22px 54px", textAlign: "center", boxShadow: sombra, border: `5px solid ${PALETA.amarelo}`, minWidth: 600, ...fonte }}>
+      <div style={{ fontSize: 26, letterSpacing: 2, color: PALETA.amarelo }}>EM BREVE</div>
+      <div style={{ fontSize: 56, lineHeight: 1.1 }}>Função futura</div>
+      <div style={{ fontSize: 28, opacity: 0.9 }}>{texto}</div>
+    </div>
+  );
+};
+
 /** Pin de localização simples (sem coordenadas: dado não informado). */
 export const Pin: React.FC<{ x: number; y: number; inicio: number; fim?: number }> = ({ x, y, inicio, fim }) => {
   const p = usePop(inicio, fim);
