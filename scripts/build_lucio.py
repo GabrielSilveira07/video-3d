@@ -164,10 +164,13 @@ PIVOTS = {
     "cabeca": (0, 0.01, 0.88),
     "braco_esq": (0.24, 0.02, 0.80),
     "braco_dir": (-0.24, 0.02, 0.80),
+    "antebraco_esq": (0.305, 0.03, 0.575),
+    "antebraco_dir": (-0.305, 0.03, 0.575),
     "perna_esq": (0.11, 0.02, 0.40),
     "perna_dir": (-0.11, 0.02, 0.40),
 }
 PARENT = {"cabeca": "tronco", "braco_esq": "tronco", "braco_dir": "tronco",
+          "antebraco_esq": "braco_esq", "antebraco_dir": "braco_dir",
           "tronco": "lucio", "perna_esq": "lucio", "perna_dir": "lucio"}
 
 
@@ -214,27 +217,28 @@ def build():
     lente = mat("lente")
     lente.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.12
     lente.surface_render_method = "BLENDED"
-    g["cabeca"].append(head_shell(head, 1.05, 1.06, 1.0,  # elástico atrás
-                                  lambda co: abs(co.z - eye_c) < 0.03 and co.y >= -0.12, "preto", "elastico"))
+    # sem elástico: cruzava com a jugular e formava um "X" na lateral da cabeça
 
     # --- Tronco: macacão azul + gola branca
     g["tronco"].append(sphere("tronco", "macacao", (0, 0.02, 0.62), 0.25, scale=(1.0, 0.75, 1.3), seg=32, rings=20))
     g["tronco"].append(torus("gola", "camiseta", (0, 0.01, 0.88), 1.0, 0.035, scale=(0.13, 0.11, 1)))
 
     for sx in (-1, 1):
-        arm, leg = g[f"braco_{side(sx)}"], g[f"perna_{side(sx)}"]
-        # Braço dobrado para a frente, luva em joinha
-        sh, el, wr = (sx * 0.24, 0.02, 0.80), (sx * 0.30, -0.05, 0.56), (sx * 0.22, -0.22, 0.58)
+        arm, fore, leg = g[f"braco_{side(sx)}"], g[f"antebraco_{side(sx)}"], g[f"perna_{side(sx)}"]
+        # Braço relaxado ao lado do corpo, com cotovelo (antebraço é peça própria, pivô no cotovelo)
+        sh, el, wr = (sx * 0.24, 0.02, 0.80), (sx * 0.305, 0.03, 0.575), (sx * 0.325, 0.0, 0.37)
         capsule(arm, f"braco{sx}", "macacao", sh, el, 0.07)
-        capsule(arm, f"antebraco{sx}", "macacao", el, wr, 0.065)
+        arm.append(sphere(f"cotovelo{sx}", "macacao", el, 0.066, seg=20, rings=12))
+        capsule(fore, f"antebraco{sx}", "macacao", el, wr, 0.064)
         mid = (Vector(sh) + Vector(el)) / 2
         arm.append(torus(f"faixa_braco{sx}", "refletivo", mid, 0.072, 0.012, rot=(0, math.radians(sx * 14), 0)))
-        hand = Vector((sx * 0.20, -0.30, 0.59))
-        arm.append(sphere(f"punho{sx}", "punho", Vector(wr) + Vector((0, -0.02, 0)), 0.075,
-                          scale=(1, 0.7, 1), seg=20, rings=12))
-        arm.append(sphere(f"luva{sx}", "luva", hand, 0.085, scale=(0.9, 1.0, 1.0), seg=24, rings=16))
-        capsule(arm, f"polegar{sx}", "luva", hand + Vector((-sx * 0.02, -0.01, 0.06)),
-                hand + Vector((-sx * 0.02, -0.01, 0.14)), 0.03)
+        # Luva relaxada: mão fechada arredondada (palma para dentro) e polegar junto, à frente
+        punho = Vector(wr) + Vector((sx * 0.003, 0, -0.01))
+        fore.append(sphere(f"punho{sx}", "punho", punho, 0.074, scale=(1, 1, 0.65), seg=20, rings=12))
+        mao = Vector((sx * 0.33, -0.005, 0.29))
+        fore.append(sphere(f"luva{sx}", "luva", mao + Vector((0, 0, -0.015)), 0.092, scale=(0.72, 0.95, 1.12), seg=24, rings=16))
+        capsule(fore, f"polegar{sx}", "luva", mao + Vector((-sx * 0.02, -0.075, 0.03)),
+                mao + Vector((-sx * 0.012, -0.09, -0.02)), 0.03)
         # Perna com faixa refletiva e bota
         capsule(leg, f"perna{sx}", "macacao", (sx * 0.11, 0.02, 0.40), (sx * 0.11, 0.02, 0.10), 0.085)
         leg.append(torus(f"faixa_perna{sx}", "refletivo", (sx * 0.11, 0.02, 0.22), 0.087, 0.012))

@@ -21,6 +21,8 @@ const NO_GLB: Record<Parte, string> = {
   cabeca: "cabeca",
   braco_esq: "braco_esq",
   braco_dir: "braco_dir",
+  antebraco_esq: "antebraco_esq",
+  antebraco_dir: "antebraco_dir",
   perna_esq: "perna_esq",
   perna_dir: "perna_dir",
 };
