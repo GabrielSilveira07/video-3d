@@ -1,0 +1,18 @@
+[
+ {"texto": "Todo", "inicio": 0.21, "fim": 0.24},
+ {"texto": "protocolo", "inicio": 0.48, "fim": 0.8},
+ {"texto": "começa", "inicio": 0.92, "fim": 1.2},
+ {"texto": "aqui,", "inicio": 1.28, "fim": 1.76},
+ {"texto": "na", "inicio": 1.84, "fim": 1.92},
+ {"texto": "Análise", "inicio": 2.04, "fim": 2.4},
+ {"texto": "técnica.", "inicio": 2.56, "fim": 3.36},
+ {"texto": "Se", "inicio": 3.4, "fim": 3.44},
+ {"texto": "tiver", "inicio": 3.52, "fim": 3.84},
+ {"texto": "todas", "inicio": 3.92, "fim": 4.16},
+ {"texto": "as", "inicio": 4.2, "fim": 4.24},
+ {"texto": "informações,", "inicio": 4.32, "fim": 5.2},
+ {"texto": "o", "inicio": 5.24, "fim": 5.28},
+ {"texto": "Elaborador", "inicio": 5.36, "fim": 5.84},
+ {"texto": "resolve", "inicio": 6.04, "fim": 6.24},
+ {"texto": "sozinho!", "inicio": 6.32, "fim": 7.28}
+]
