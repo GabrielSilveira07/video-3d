@@ -22,7 +22,7 @@ export const BLOCO02_DURACAO = 315; // 10,5 s
 const VALORES = {
   tempoAtividade: 27, // h (confirmar unidade)
   horaAnalista: 84, // R$/h
-  horaBackOffice: null as number | null, // R$/h
+  horaBackOffice: 84 as number | null, // R$/h
   ganho: "— h",
 };
 
