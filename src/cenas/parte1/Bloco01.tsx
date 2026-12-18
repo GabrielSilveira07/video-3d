@@ -20,7 +20,7 @@ import { Cena3D } from "../Cena3D";
 
 export const BLOCO01_DURACAO = 270; // 9 s
 const FPS = 30;
-const COM_AUDIO = false; // ligar quando os valores forem definidos e o áudio aprovado
+const COM_AUDIO = true; // ligar quando os valores forem definidos e o áudio aprovado
 
 // Valores pendentes (null = "—"): preencher quando o usuário informar
 const TEMPO_ATIVIDADE_H: number | null = null;
