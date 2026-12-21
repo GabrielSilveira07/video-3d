@@ -62,5 +62,11 @@ export const Root: React.FC = () => (
     <Composition id="Parte1-Bloco02-rascunho" component={Bloco02} defaultProps={{ rascunho: true }} durationInFrames={BLOCO02_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
     <Composition id="Parte1-Bloco05" component={Bloco05} defaultProps={{ rascunho: false }} durationInFrames={BLOCO05_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
     <Composition id="Parte1-Bloco05-rascunho" component={Bloco05} defaultProps={{ rascunho: true }} durationInFrames={BLOCO05_DURACAO} fps={VIDEO.fps} width={VIDEO.largura} height={VIDEO.altura} />
+      <Composition id="Parte1-Bloco01-H" component={Bloco01} durationInFrames={BLOCO01_DURACAO} fps={VIDEO.fps} width={FORMATOS.horizontal.largura} height={FORMATOS.horizontal.altura} />
+    <Composition id="Parte1-Bloco02-H" component={Bloco02} defaultProps={{ rascunho: false }} durationInFrames={BLOCO02_DURACAO} fps={VIDEO.fps} width={FORMATOS.horizontal.largura} height={FORMATOS.horizontal.altura} />
+    <Composition id="Parte1-Bloco03-H" component={Bloco03} defaultProps={{ rascunho: false }} durationInFrames={BLOCO03_DURACAO} fps={VIDEO.fps} width={FORMATOS.horizontal.largura} height={FORMATOS.horizontal.altura} />
+    <Composition id="Parte1-Bloco04-H" component={Bloco04} defaultProps={{ rascunho: false }} durationInFrames={BLOCO04_DURACAO} fps={VIDEO.fps} width={FORMATOS.horizontal.largura} height={FORMATOS.horizontal.altura} />
+    <Composition id="Parte1-Bloco05-H" component={Bloco05} defaultProps={{ rascunho: false }} durationInFrames={BLOCO05_DURACAO} fps={VIDEO.fps} width={FORMATOS.horizontal.largura} height={FORMATOS.horizontal.altura} />
+    <Composition id="Parte1-Bloco06-H" component={Bloco06} defaultProps={{ rascunho: false }} durationInFrames={BLOCO06_DURACAO} fps={VIDEO.fps} width={FORMATOS.horizontal.largura} height={FORMATOS.horizontal.altura} />
   </>
 );

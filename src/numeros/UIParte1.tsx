@@ -1,3 +1,4 @@
+import { useVideoConfig as usePalcoConfig } from "remotion";
 /**
  * UI 2D da Parte 1 ("Como é hoje"): trilha de etapas, título com destaque, balão de pergunta,
  * cartão de custo e selo GANHO. Linguagem visual de docs/briefing/anexos/05.
@@ -27,7 +28,7 @@ export const ETAPAS = ["Análise técnica", "BackOffice", "Viabilidade em campo"
 export const ETAPAS_6 = [...ETAPAS, "Obras do PO", "Melhorias de BT"];
 
 /** Trilha no topo: concluídas em verde com check, atual em amarelo. */
-export const TrilhaEtapas: React.FC<{ atual: number; etapas?: string[] }> = ({ atual, etapas = ETAPAS }) => (
+const TrilhaEtapasBase: React.FC<{ atual: number; etapas?: string[] }> = ({ atual, etapas = ETAPAS }) => (
   <div style={{ position: "absolute", top: 40, left: 60, right: 60, display: "flex", justifyContent: "space-between", ...fonte }}>
     <div style={{ position: "absolute", top: 28, left: 60, right: 60, height: 6, background: "rgba(255,255,255,0.55)", borderRadius: 3 }} />
     <div style={{ position: "absolute", top: 28, left: 60, width: `calc((100% - 120px) * ${(atual - 1) / (etapas.length - 1)})`, height: 6, background: PALETA.verde, borderRadius: 3 }} />
@@ -48,7 +49,7 @@ export const TrilhaEtapas: React.FC<{ atual: number; etapas?: string[] }> = ({ a
 );
 
 /** Título branco com contorno; `destaque` em amarelo. */
-export const Titulo: React.FC<{ partes: { t: string; destaque?: boolean }[]; inicio: number; fim?: number; y?: number }> = ({ partes, inicio, fim, y = 230 }) => {
+const TituloBase: React.FC<{ partes: { t: string; destaque?: boolean }[]; inicio: number; fim?: number; y?: number }> = ({ partes, inicio, fim, y = 230 }) => {
   const p = usePop(inicio, fim);
   if (p <= 0) return null;
   return (
@@ -59,7 +60,7 @@ export const Titulo: React.FC<{ partes: { t: string; destaque?: boolean }[]; ini
 };
 
 /** Balão de pergunta laranja, com molejo. */
-export const Balao: React.FC<{ texto: string; inicio: number; fim: number; x?: number; y?: number }> = ({ texto, inicio, fim, x = 50, y = 33 }) => {
+const BalaoBase: React.FC<{ texto: string; inicio: number; fim: number; x?: number; y?: number }> = ({ texto, inicio, fim, x = 50, y = 33 }) => {
   const p = usePop(inicio, fim);
   if (p <= 0) return null;
   return (
@@ -84,7 +85,7 @@ const Valor: React.FC<{ valor: number | null; inicio: number; dur?: number; unid
 export type LinhaCusto = { rotulo: string; valor: number | null; de: number; total?: boolean; unidade?: Unidade };
 
 /** Cartão de custo: cabeçalho escuro + linhas com valores laranja animados. */
-export const CartaoCusto: React.FC<{ titulo: string; linhas: LinhaCusto[]; rodape?: string; inicio: number; fim?: number; y?: number }> = ({ titulo, linhas, rodape, inicio, fim, y = 400 }) => {
+const CartaoCustoBase: React.FC<{ titulo: string; linhas: LinhaCusto[]; rodape?: string; inicio: number; fim?: number; y?: number }> = ({ titulo, linhas, rodape, inicio, fim, y = 400 }) => {
   const frame = useCurrentFrame();
   const p = usePop(inicio, fim);
   if (p <= 0) return null;
@@ -106,7 +107,7 @@ export const CartaoCusto: React.FC<{ titulo: string; linhas: LinhaCusto[]; rodap
 };
 
 /** Selo verde de GANHO no rodapé. */
-export const SeloGanho: React.FC<{ base: string; valor: number | null; detalhe?: string; inicio: number; fim?: number; unidade?: Unidade }> = ({ base, valor, detalhe, inicio, fim, unidade }) => {
+const SeloGanhoBase: React.FC<{ base: string; valor: number | null; detalhe?: string; inicio: number; fim?: number; unidade?: Unidade }> = ({ base, valor, detalhe, inicio, fim, unidade }) => {
   const p = usePop(inicio, fim);
   if (p <= 0) return null;
   return (
@@ -121,7 +122,7 @@ export const SeloGanho: React.FC<{ base: string; valor: number | null; detalhe?:
 };
 
 /** Selo de função futura (sem dados): etapa que poderá ser coberta pelo White Rabbit. */
-export const SeloFuturo: React.FC<{ texto: string; inicio: number; fim?: number }> = ({ texto, inicio, fim }) => {
+const SeloFuturoBase: React.FC<{ texto: string; inicio: number; fim?: number }> = ({ texto, inicio, fim }) => {
   const p = usePop(inicio, fim);
   if (p <= 0) return null;
   return (
@@ -134,7 +135,7 @@ export const SeloFuturo: React.FC<{ texto: string; inicio: number; fim?: number 
 };
 
 /** Pin de localização simples (sem coordenadas: dado não informado). */
-export const Pin: React.FC<{ x: number; y: number; inicio: number; fim?: number }> = ({ x, y, inicio, fim }) => {
+const PinBase: React.FC<{ x: number; y: number; inicio: number; fim?: number }> = ({ x, y, inicio, fim }) => {
   const p = usePop(inicio, fim);
   if (p <= 0) return null;
   return (
@@ -153,3 +154,25 @@ export const Clarao: React.FC<{ centro: number; meia?: number }> = ({ centro, me
   if (o <= 0) return null;
   return <div style={{ position: "absolute", inset: 0, background: PALETA.sol, opacity: o }} />;
 };
+
+/**
+ * Palco da UI: no Reels, nada muda. No horizontal, a UI vive numa coluna central com as proporções do
+ * Reels (1080×1920 escalado para a altura do quadro), mantendo posições e tamanhos relativos.
+ */
+const Palco: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { width, height } = usePalcoConfig();
+  if (height >= width) return <>{children}</>;
+  const s = height / 1920;
+  return (
+    <div style={{ position: "absolute", top: 0, left: (width - 1080 * s) / 2, width: 1080, height: 1920, transform: `scale(${s})`, transformOrigin: "0 0", pointerEvents: "none" }}>
+      {children}
+    </div>
+  );
+};
+export const TrilhaEtapas: React.FC<React.ComponentProps<typeof TrilhaEtapasBase>> = (p) => <Palco><TrilhaEtapasBase {...p} /></Palco>;
+export const Titulo: React.FC<React.ComponentProps<typeof TituloBase>> = (p) => <Palco><TituloBase {...p} /></Palco>;
+export const Balao: React.FC<React.ComponentProps<typeof BalaoBase>> = (p) => <Palco><BalaoBase {...p} /></Palco>;
+export const CartaoCusto: React.FC<React.ComponentProps<typeof CartaoCustoBase>> = (p) => <Palco><CartaoCustoBase {...p} /></Palco>;
+export const SeloGanho: React.FC<React.ComponentProps<typeof SeloGanhoBase>> = (p) => <Palco><SeloGanhoBase {...p} /></Palco>;
+export const SeloFuturo: React.FC<React.ComponentProps<typeof SeloFuturoBase>> = (p) => <Palco><SeloFuturoBase {...p} /></Palco>;
+export const Pin: React.FC<React.ComponentProps<typeof PinBase>> = (p) => <Palco><PinBase {...p} /></Palco>;

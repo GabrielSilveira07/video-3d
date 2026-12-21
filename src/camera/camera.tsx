@@ -69,7 +69,7 @@ export const criarPlanos = (fov: number, retrato = false) => {
 /** Planos ajustados ao formato da composição atual (Reels ou horizontal). */
 export const usePlanos = () => {
   const { width, height } = useVideoConfig();
-  return criarPlanos(fovDoFormato(width, height), height > width);
+  return criarPlanos(fovDoFormato(width, height), true); // mesmo enquadramento do Reels em qualquer formato
 };
 
 /** Aplica os keyframes na câmera da cena. `respiro` adiciona micro-movimento de câmera na mão (determinístico). */

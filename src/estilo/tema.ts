@@ -114,8 +114,8 @@ export const LUZ = {
  * fov é vertical (graus): 28° no horizontal; 40° no vertical (mantém um campo horizontal útil no Reels).
  */
 export const LENTE = { fovHorizontal: 28, fovVertical: 40, perto: 0.1, longe: 120 } as const;
-export const fovDoFormato = (largura: number, altura: number) =>
-  largura >= altura ? LENTE.fovHorizontal : LENTE.fovVertical;
+// Horizontal "nativo" mantém o mesmo enquadramento vertical do Reels: mesmo fov vertical, só ganha laterais.
+export const fovDoFormato = (_largura: number, _altura: number) => LENTE.fovVertical;
 
 /** Tone mapping Neutral (Khronos) preserva as cores estilizadas. Aplicado no pós (src/camera/camera.tsx). */
 export const RENDERER = { toneMapping: THREE.NoToneMapping, sombras: "percentage" as const };
